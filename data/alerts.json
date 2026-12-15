@@ -1,0 +1,590 @@
+{
+  "_about": "Curated CAISO grid emergency notices. Times are Pacific with offset. Primary source: CAISO Grid Emergencies History Report. Kept by hand; see docs/data-notes.md.",
+  "alerts": [
+    {
+      "id": "2020-08-14-restricted-maintenance-operations-0600",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2020-08-14T06:00:00-07:00",
+      "end": "2020-08-17T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2020-08-14-warning-1200",
+      "level": "eea_watch",
+      "label": "Warning",
+      "start": "2020-08-14T12:00:00-07:00",
+      "end": "2020-08-14T23:59:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-14-flex-alert-1500",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2020-08-14T15:00:00-07:00",
+      "end": "2020-08-14T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/Documents/Final-Root-Cause-Analysis-Mid-August-2020-Extreme-Heat-Wave.pdf"
+    },
+    {
+      "id": "2020-08-14-stage-2-emergency-1520",
+      "level": "eea_2",
+      "label": "Stage 2 Emergency",
+      "start": "2020-08-14T15:20:00-07:00",
+      "end": "2020-08-14T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-14-alert-1700",
+      "level": "eea_watch",
+      "label": "Alert",
+      "start": "2020-08-14T17:00:00-07:00",
+      "end": "2020-08-14T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-14-stage-3-emergency-1836",
+      "level": "eea_3",
+      "label": "Stage 3 Emergency",
+      "start": "2020-08-14T18:36:00-07:00",
+      "end": "2020-08-14T20:38:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping. Rotating outages began about 18:36 (RCA)."
+    },
+    {
+      "id": "2020-08-15-warning-1200",
+      "level": "eea_watch",
+      "label": "Warning",
+      "start": "2020-08-15T12:00:00-07:00",
+      "end": "2020-08-15T23:59:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-15-alert-1700",
+      "level": "eea_watch",
+      "label": "Alert",
+      "start": "2020-08-15T17:00:00-07:00",
+      "end": "2020-08-15T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-15-stage-2-emergency-1815",
+      "level": "eea_2",
+      "label": "Stage 2 Emergency",
+      "start": "2020-08-15T18:15:00-07:00",
+      "end": "2020-08-15T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-15-stage-3-emergency-1827",
+      "level": "eea_3",
+      "label": "Stage 3 Emergency",
+      "start": "2020-08-15T18:27:00-07:00",
+      "end": "2020-08-15T18:48:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping. About 470 to 500 MW of load shed for 20 minutes (RCA)."
+    },
+    {
+      "id": "2020-08-16-warning-1200",
+      "level": "eea_watch",
+      "label": "Warning",
+      "start": "2020-08-16T12:00:00-07:00",
+      "end": "2020-08-16T23:59:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-16-flex-alert-1500",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2020-08-16T15:00:00-07:00",
+      "end": "2020-08-16T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/Documents/Final-Root-Cause-Analysis-Mid-August-2020-Extreme-Heat-Wave.pdf"
+    },
+    {
+      "id": "2020-08-16-alert-1700",
+      "level": "eea_watch",
+      "label": "Alert",
+      "start": "2020-08-16T17:00:00-07:00",
+      "end": "2020-08-16T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-16-restricted-maintenance-operations-1916",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2020-08-16T19:16:00-07:00",
+      "end": "2020-08-19T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2020-08-17-warning-1200",
+      "level": "eea_watch",
+      "label": "Warning",
+      "start": "2020-08-17T12:00:00-07:00",
+      "end": "2020-08-17T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-17-alert-1400",
+      "level": "eea_watch",
+      "label": "Alert",
+      "start": "2020-08-17T14:00:00-07:00",
+      "end": "2020-08-17T21:30:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-17-flex-alert-1500",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2020-08-17T15:00:00-07:00",
+      "end": "2020-08-17T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/Documents/Final-Root-Cause-Analysis-Mid-August-2020-Extreme-Heat-Wave.pdf"
+    },
+    {
+      "id": "2020-08-17-stage-2-emergency-1530",
+      "level": "eea_2",
+      "label": "Stage 2 Emergency",
+      "start": "2020-08-17T15:30:00-07:00",
+      "end": "2020-08-17T19:30:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-18-warning-1130",
+      "level": "eea_watch",
+      "label": "Warning",
+      "start": "2020-08-18T11:30:00-07:00",
+      "end": "2020-08-18T20:30:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-18-stage-2-emergency-1400",
+      "level": "eea_2",
+      "label": "Stage 2 Emergency",
+      "start": "2020-08-18T14:00:00-07:00",
+      "end": "2020-08-18T19:45:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-18-alert-1500",
+      "level": "eea_watch",
+      "label": "Alert",
+      "start": "2020-08-18T15:00:00-07:00",
+      "end": "2020-08-18T20:45:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2020-08-18-flex-alert-1500",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2020-08-18T15:00:00-07:00",
+      "end": "2020-08-18T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/Documents/Final-Root-Cause-Analysis-Mid-August-2020-Extreme-Heat-Wave.pdf"
+    },
+    {
+      "id": "2020-08-18-1-hour-notification-of-probable-load-interruptions-1610",
+      "level": "other",
+      "label": "1-Hour Notification of Probable Load Interruptions",
+      "start": "2020-08-18T16:10:00-07:00",
+      "end": "2020-08-18T17:40:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2020-08-19-flex-alert-1500",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2020-08-19T15:00:00-07:00",
+      "end": "2020-08-19T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/Documents/Final-Root-Cause-Analysis-Mid-August-2020-Extreme-Heat-Wave.pdf"
+    },
+    {
+      "id": "2020-08-19-alert-1700",
+      "level": "eea_watch",
+      "label": "Alert",
+      "start": "2020-08-19T17:00:00-07:00",
+      "end": "2020-08-19T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Pre-2022 term. Level mapped approximately (Stage n ~ EEA n, Alert/Warning ~ EEA Watch); CAISO publishes no official mapping."
+    },
+    {
+      "id": "2022-08-31-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-08-31T12:00:00-07:00",
+      "end": "2022-08-31T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-08-31-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-08-31T16:00:00-07:00",
+      "end": "2022-08-31T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-08-31-eea-1-1700",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2022-08-31T17:00:00-07:00",
+      "end": "2022-08-31T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-08-31-eea-watch-1700",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-08-31T17:00:00-07:00",
+      "end": "2022-08-31T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-01-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-01T12:00:00-07:00",
+      "end": "2022-09-01T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-01-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-01T16:00:00-07:00",
+      "end": "2022-09-01T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-01-eea-watch-1800",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-01T18:00:00-07:00",
+      "end": "2022-09-01T19:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-02-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-02T12:00:00-07:00",
+      "end": "2022-09-02T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-02-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-02T16:00:00-07:00",
+      "end": "2022-09-02T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-03-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-03T12:00:00-07:00",
+      "end": "2022-09-03T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-03-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-03T16:00:00-07:00",
+      "end": "2022-09-03T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-03-eea-watch-1800",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-03T18:00:00-07:00",
+      "end": "2022-09-03T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-04-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-04T12:00:00-07:00",
+      "end": "2022-09-04T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-04-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-04T16:00:00-07:00",
+      "end": "2022-09-04T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-04-eea-watch-1700",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-04T17:00:00-07:00",
+      "end": "2022-09-04T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-05-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-05T12:00:00-07:00",
+      "end": "2022-09-05T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-05-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-05T16:00:00-07:00",
+      "end": "2022-09-05T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-05-eea-1-1700",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2022-09-05T17:00:00-07:00",
+      "end": "2022-09-05T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-05-eea-watch-1700",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-05T17:00:00-07:00",
+      "end": "2022-09-05T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-05-transmission-emergency-1758",
+      "level": "other",
+      "label": "Transmission Emergency",
+      "start": "2022-09-05T17:58:00-07:00",
+      "end": "2022-09-05T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Northern California (Palermo area), not system-wide."
+    },
+    {
+      "id": "2022-09-05-eea-2-1830",
+      "level": "eea_2",
+      "label": "EEA 2",
+      "start": "2022-09-05T18:30:00-07:00",
+      "end": "2022-09-05T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-06-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-06T12:00:00-07:00",
+      "end": "2022-09-06T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-06-transmission-emergency-1329",
+      "level": "other",
+      "label": "Transmission Emergency",
+      "start": "2022-09-06T13:29:00-07:00",
+      "end": "2022-09-06T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Northern California (Palermo area), not system-wide."
+    },
+    {
+      "id": "2022-09-06-eea-1-1600",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2022-09-06T16:00:00-07:00",
+      "end": "2022-09-06T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-06-eea-2-1600",
+      "level": "eea_2",
+      "label": "EEA 2",
+      "start": "2022-09-06T16:00:00-07:00",
+      "end": "2022-09-06T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-06-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-06T16:00:00-07:00",
+      "end": "2022-09-06T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-06-eea-watch-1700",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-06T17:00:00-07:00",
+      "end": "2022-09-06T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-06-eea-3-1717",
+      "level": "eea_3",
+      "label": "EEA 3",
+      "start": "2022-09-06T17:17:00-07:00",
+      "end": "2022-09-06T20:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Effective window from the notice (issued 17:26). Actual end time not confirmed."
+    },
+    {
+      "id": "2022-09-07-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-07T12:00:00-07:00",
+      "end": "2022-09-07T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-07-transmission-emergency-1525",
+      "level": "other",
+      "label": "Transmission Emergency",
+      "start": "2022-09-07T15:25:00-07:00",
+      "end": "2022-09-07T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Northern California (Palermo area), not system-wide."
+    },
+    {
+      "id": "2022-09-07-eea-1-1600",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2022-09-07T16:00:00-07:00",
+      "end": "2022-09-07T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-07-eea-2-1600",
+      "level": "eea_2",
+      "label": "EEA 2",
+      "start": "2022-09-07T16:00:00-07:00",
+      "end": "2022-09-07T20:30:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Replaced at 20:21 by a notice effective 20:11 to 20:30."
+    },
+    {
+      "id": "2022-09-07-eea-watch-1600",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-07T16:00:00-07:00",
+      "end": "2022-09-07T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-07-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-07T16:00:00-07:00",
+      "end": "2022-09-07T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-08-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-08T12:00:00-07:00",
+      "end": "2022-09-08T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-08-transmission-emergency-1449",
+      "level": "other",
+      "label": "Transmission Emergency",
+      "start": "2022-09-08T14:49:00-07:00",
+      "end": "2022-09-08T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf",
+      "note": "Northern California (Palermo area), not system-wide."
+    },
+    {
+      "id": "2022-09-08-eea-1-1500",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2022-09-08T15:00:00-07:00",
+      "end": "2022-09-08T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-08-eea-watch-1500",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-08T15:00:00-07:00",
+      "end": "2022-09-08T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-08-flex-alert-1500",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-08T15:00:00-07:00",
+      "end": "2022-09-08T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-08-eea-2-1600",
+      "level": "eea_2",
+      "label": "EEA 2",
+      "start": "2022-09-08T16:00:00-07:00",
+      "end": "2022-09-08T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-09-restricted-maintenance-operations-1200",
+      "level": "rmo",
+      "label": "Restricted Maintenance Operations",
+      "start": "2022-09-09T12:00:00-07:00",
+      "end": "2022-09-09T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-09-eea-1-1600",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2022-09-09T16:00:00-07:00",
+      "end": "2022-09-09T18:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/summermarketperformancereportforseptember2022.pdf",
+      "note": "Notice said 16:00 to 20:00; cancelled at 18:00 (SMPR p.38)."
+    },
+    {
+      "id": "2022-09-09-flex-alert-1600",
+      "level": "flex",
+      "label": "Flex Alert",
+      "start": "2022-09-09T16:00:00-07:00",
+      "end": "2022-09-09T21:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    },
+    {
+      "id": "2022-09-09-eea-watch-1700",
+      "level": "eea_watch",
+      "label": "EEA Watch",
+      "start": "2022-09-09T17:00:00-07:00",
+      "end": "2022-09-09T18:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/summermarketperformancereportforseptember2022.pdf",
+      "note": "Cancelled at 18:00 (SMPR p.38)."
+    },
+    {
+      "id": "2023-07-20-eea-1-1930",
+      "level": "eea_1",
+      "label": "EEA 1",
+      "start": "2023-07-20T19:30:00-07:00",
+      "end": "2023-07-20T22:00:00-07:00",
+      "sourceUrl": "https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf"
+    }
+  ]
+}
