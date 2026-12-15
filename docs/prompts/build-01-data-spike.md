@@ -1,8 +1,8 @@
 # Prompt 1, build session (Opus 5.5): data spike
 
-Before you start: add `CONTACT_EMAIL=<your email>` to `.env.local` so scripts can identify themselves to CAISO.
+No setup needed. Scripts identify themselves to CAISO with a URL, not an email.
 
-Then start with: `claude --model claude-opus-5-5`, and paste everything below the line.
+Start with: `claude --model claude-opus-5-5`, and paste everything below the line.
 
 ---
 
@@ -18,7 +18,7 @@ Goal: find out exactly what CAISO data we can get and how, before we build anyth
 6. Write everything we learned to `docs/data-notes.md`: every URL, column names, units, time zones, update timing, quirks, and anything that failed. This file is the source of truth for the data layer.
 
 Rules:
-- Send a descriptive User-Agent: `grid-watch (portfolio project; contact: ${CONTACT_EMAIL})`, reading the email from the environment.
+- Send a descriptive User-Agent: `grid-watch/0.1 (portfolio project; +https://mrkitsune.com)`. Define it once in a shared module. If `CONTACT_EMAIL` is set in the environment, append `; contact: <email>`. It's optional, so never require it.
 - Keep requests slow and few. Cache responses to `scripts/spike/.cache/` (gitignored) so reruns don't hit CAISO.
 - If something doesn't work, say so in data-notes.md. Don't paper over it.
 
