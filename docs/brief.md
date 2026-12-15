@@ -67,7 +67,7 @@ Two Claude Code sessions, each with one job. Start them with `claude --model cla
 | API routes, caching, backfill script | Opus 5.5 |
 | Tests, refactors, build and deploy fixes | Opus 5.5 |
 | Wiring components to data, state handling | Opus 5.5 |
-| Token system in Figma (color, type, spacing, status colors) | Fable 5.2 |
+| Design system foundations and tokens, in code (color, type, spacing, status colors) | Fable 5.2 |
 | Layout, visual hierarchy, status header design | Fable 5.2 |
 | Chart design: curves, "now" marker, ramp highlight | Fable 5.2 |
 | Motion choreography and reduced-motion behavior | Fable 5.2 |
@@ -86,7 +86,7 @@ Fable is the heavier model, so save it for design decisions and reviews. Hand an
 ## Tools
 
 - **Claude Code in the terminal (Warp).** Two sessions per the model split above. Use plan mode before each phase and for any schema or architecture change.
-- **Figma Console MCP.** Build the token set (color, type, spacing, status colors) in Figma first, then sync to Tailwind v4 tokens.
+- **Design in code.** No Figma. Tokens live in Tailwind v4 `@theme` (`app/globals.css`) and `docs/design/tokens.md`. Wireframes and reviews are routes in the app or Claude Design artifacts.
 - **Vercel MCP** (optional in Claude Code). Check deploys, build logs, and runtime errors without leaving the terminal.
 - **Owl-Listener/designer-skills.** Design critique and accessibility passes during polish.
 - **Playwright.** Screenshot checks for each screen and the reduced-motion mode.
