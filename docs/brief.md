@@ -1,0 +1,163 @@
+# Grid Watch: build brief
+
+Working doc for building Grid Watch in Claude Code. Product brief: docs/product-brief.md
+
+## What we're building
+
+A live ops console for California's power grid (CAISO). It stays calm on normal days, escalates only when the grid is under stress, and can replay past emergencies (starting with the September 2022 heat wave) at any speed.
+
+v1 screens, all on one page:
+
+1. Status header: normal / tight / emergency, with one plain sentence explaining why
+2. Today's curves: demand and net demand vs forecast, moving "now" marker, evening ramp highlighted
+3. Supply mix: what's powering the grid now and across the day
+4. Emissions: current CO2 rate next to the supply mix
+5. Replay: pick a past event, play it at 1x to 60x
+6. Event log: alerts and notable moments for the current or replayed day
+
+Read-only. No accounts. Desktop first, works on a phone.
+
+## Key architecture decision: no cron for live data
+
+Vercel Hobby only allows cron jobs once per day. Instead of polling CAISO on a schedule:
+
+- **Live:** a server route fetches the CAISO Today's Outlook CSVs on request and caches the result for 5 minutes (`revalidate: 300` or `unstable_cache`). Every visitor shares one cached fetch, so CAISO sees at most one request per report every 5 minutes.
+- **Replay:** a one-time backfill script loads the chosen historical days into Postgres. Replay reads only from our database.
+- **Later, if needed:** to build our own continuous history, add a GitHub Actions schedule or upgrade to Vercel Pro. Not needed for v1.
+
+This keeps v1 free to run and removes a whole class of failure (missed cron runs).
+
+## Data sources
+
+| Source | What we use it for | Access |
+| --- | --- | --- |
+| CAISO Today's Outlook CSVs, `https://www.caiso.com/outlook/current/{report}.csv` | Live 5-minute demand, net demand, fuel mix, CO2 | Anonymous GET, no key |
+| CAISO OASIS API, `https://oasis.caiso.com/oasisapi` | Forecasts and historical data for replay | Anonymous, returns zipped CSV or XML |
+| CAISO news releases and emergency notices | Flex Alert and EEA history | Manual, curated into a JSON file |
+| gridstatus (Python library, open source) | Reference only: field names, report names, edge cases | Read the source on GitHub |
+
+Notes:
+- Today's Outlook is telemetry; OASIS is market output. Their numbers won't match exactly. Label the source of every number.
+- First task of the data spike: find out whether Today's Outlook keeps past days as CSVs. If not, replay data comes from OASIS.
+- There is no alerts API. v1 alerts come from a hand-curated `data/alerts.json` with source links.
+
+## Stack
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript strict | Your default; server routes handle CAISO fetching and caching |
+| Styling | Tailwind v4 with custom design tokens | Same system as your other work; no shadcn |
+| Components | React Aria Components | Accessible controls for replay (slider, toggle, select) |
+| Charts | Custom SVG with `d3-scale` and `d3-shape` | Full control over motion and the "now" marker. lightweight-charts is built for financial candles, not this |
+| Motion | Motion (`motion/react`) | Value ticks, status escalation, curve transitions; honors reduced motion |
+| Data fetching | TanStack Query | Client polling every 60s, only re-renders what changed |
+| Parsing and validation | `papaparse` + Zod | CAISO CSVs change without warning; Zod catches it loudly |
+| Database | Drizzle ORM + Neon Postgres | Stores replay history and derived values |
+| Tests | Vitest (parsers, status logic), Playwright (key screens) | Parsers and status rules are where bugs hide |
+| Hosting | Vercel (Hobby) | Free tier works with the no-cron plan above |
+| Package manager | pnpm | |
+
+## Models
+
+Two Claude Code sessions, each with one job. Start them with `claude --model claude-opus-5-5` and `claude --model claude-fable-5-2`, or switch inside a session with `/model`.
+
+| Work | Model |
+| --- | --- |
+| Data spike, CAISO fetchers, parsers, Zod schemas | Opus 5.5 |
+| API routes, caching, Drizzle schema, backfill script | Opus 5.5 |
+| Tests, refactors, build and deploy fixes | Opus 5.5 |
+| Wiring components to data, state handling | Opus 5.5 |
+| Token system in Figma (color, type, spacing, status colors) | Fable 5.2 |
+| Layout, visual hierarchy, status header design | Fable 5.2 |
+| Chart design: curves, "now" marker, ramp highlight | Fable 5.2 |
+| Motion choreography and reduced-motion behavior | Fable 5.2 |
+| Design critique and accessibility passes | Fable 5.2 |
+| Case study writing | Fable 5.2 |
+
+**Handoff:** the two sessions talk through files, not chat.
+
+- Fable writes design specs to `docs/design/<section>.md` (states, tokens used, motion rules, what each element means) and builds presentational components against mock props.
+- Opus wires those components to real data and owns everything under `lib/` and `app/api/`.
+- Fable reviews Opus's result with Playwright screenshots and writes fixes back into the spec.
+- Use a separate git worktree per session (`git worktree add ../grid-watch-design`) so they never edit the same checkout at once.
+
+Fable is the heavier model, so save it for design decisions and reviews. Hand anything mechanical back to Opus.
+
+## Tools
+
+- **Claude Code in the terminal (Warp).** Two sessions per the model split above. Use plan mode before each phase and for any schema or architecture change.
+- **Figma Console MCP.** Build the token set (color, type, spacing, status colors) in Figma first, then sync to Tailwind v4 tokens.
+- **Vercel MCP** (optional in Claude Code). Check deploys, build logs, and runtime errors without leaving the terminal.
+- **Owl-Listener/designer-skills.** Design critique and accessibility passes during polish.
+- **Playwright.** Screenshot checks for each screen and the reduced-motion mode.
+- **GitHub.** One repo, small PRs per phase so the history reads well in the case study.
+
+## Repo layout
+
+```
+grid-watch/
+  app/
+    page.tsx                # the console
+    api/grid/route.ts       # cached CAISO fetch, returns normalized JSON
+    api/replay/[day]/route.ts
+  lib/
+    caiso/                  # fetchers + parsers, one file per report
+    status.ts               # normal / tight / emergency rules
+    db/                     # Drizzle schema + client
+  components/
+    status-header/
+    curves/
+    supply-mix/
+    replay-controls/
+    event-log/
+  data/
+    alerts.json             # curated Flex Alert / EEA history with source URLs
+    replay-days.json        # which days we backfill
+  scripts/
+    backfill.ts             # one-time history load
+  tests/
+  CLAUDE.md
+  docs/brief.md             # this file
+  docs/design/              # Fable's specs, one file per section
+```
+
+## Data model (first pass)
+
+- `intervals`: timestamp (5-min, UTC), report, metric, value, source (`outlook` or `oasis`)
+- `forecasts`: timestamp, metric, value, issued_at
+- `alerts`: id, type (`flex` / `eea_watch` / `eea_1` / `eea_2` / `eea_3`), start, end, source_url
+- Derived per interval, computed in code: headroom, ramp rate, status level
+
+Store times in UTC. Display in Pacific time, always labeled.
+
+## Status rules (draft, to tune with real data)
+
+- **Normal:** no active alert and headroom above a threshold
+- **Tight:** headroom below threshold, or a Flex Alert / EEA Watch is active
+- **Emergency:** EEA 1, 2, or 3 active
+- Every status shows its reason in one sentence. No status change without a stated reason.
+- Never use color alone; status always has a label and an icon.
+
+## Conventions for Claude Code
+
+- Parse every CAISO response through Zod. On failure, show a visible "data delayed" state, never a blank chart.
+- Never call CAISO from the client. Only our API routes talk to CAISO.
+- One component folder per screen section, with its own story of states: loading, normal, tight, emergency, delayed.
+- Replay and live use the same components. Replay only swaps the data source and the clock.
+- All motion goes through one `useMotionPrefs` hook so reduced motion is a single switch.
+- Write tests for parsers and `status.ts` before building UI on top of them.
+
+## Phases and definition of done
+
+1. **Data spike (days 1 to 2).** Fetch each live CSV, one OASIS forecast, and find historical data. Done when one full past day loads cleanly into a local script.
+2. **Data layer (days 3 to 5).** Parsers, Zod schemas, cached API route, Drizzle schema, backfill of September 2022. Done when 20 spot-checked intervals match Today's Outlook.
+3. **Live console (week 2).** Tokens, status header, curves, supply mix, emissions, live updates. Done when 5 people can say if the grid is okay in under 5 seconds.
+4. **Replay and event log (weeks 2 to 3).** Simulated clock, speed controls, alerts on the timeline. Done when the heat wave plays end to end at 60x.
+5. **Polish and ship (week 3).** Motion, reduced-motion mode, accessibility pass, data-delayed state, custom domain, case study on mrkitsune.com. Done when it's live and the case study is server-rendered.
+
+## Open questions
+
+- Where does CAISO keep historical Today's Outlook data, if anywhere?
+- How do we define "tight" in a way we can defend?
+- Which stress days besides September 2022 are worth backfilling?
+- Final name and domain.
