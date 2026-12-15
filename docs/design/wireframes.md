@@ -1,6 +1,6 @@
 # Wireframes: information architecture
 
-Status: waiting for Robin's review. The drawings come after this, at `/wireframes`.
+Status: order approved Dec 15, 2026. Drawn at `/wireframes` (dev only), waiting for Robin's review.
 
 ## The idea
 
@@ -37,8 +37,8 @@ Curves come before supply because the margin in the flag is the gap between two 
 | Source                                                       |
 +--------------------------------------+-----------------------+
 | Supply mix                           | Emissions             |
-|   stacked across the day             |   414 mTCO2/h         |
-|   list: fuel, MW, share              |   line across the day |
+|   stacked across  |  list: fuel,     |   414 mTCO2/h         |
+|   the day         |  MW, share       |   line across the day |
 | Source                               |   by source           |
 |                                      | Source                |
 +--------------------------------------+-----------------------+
@@ -100,8 +100,9 @@ Supply, emissions and the log stay on light panels in every state.
 - With no alerts, that space says "None in effect". An upcoming alert shows there with its start time.
 
 **Today's curves**
-- **Evening ramp:** a labeled span from the day's lowest net demand to its evening high. On Jul 23, 2025 that is 1,330 MW at 11:45 am to 28,767 MW at 8:25 pm. Until it happens, the end point is a forecast and the label says so.
-- **Why net demand matters:** on Sep 6, 2022 demand peaked at 4:55 pm, but net demand peaked at 6:55 pm, after solar faded. Both peaks get a label.
+- **Evening ramp:** the steepest 3-hour rise in net demand that starts at 3 pm or later. On Jul 23, 2025, seen from 3:00 pm, that is a forecast rise of 19,640 MW from 4:05 to 7:05 pm. The label says "forecast" until the window has passed. The first draft ran from the day's low to its high, but on hot days that starts at 9 am, which is not an evening ramp.
+- **Line names** sit at the left, over the night hours, where the lines don't cross.
+- **Why net demand matters:** on Sep 6, 2022 demand peaked at 4:55 pm, but net demand peaked at 6:55 pm, after solar faded. Both peaks go in the event log once they have passed.
 - **Alert windows:** thin bars under the chart, on the same time axis.
 - **No capacity data:** no capacity line or reserve band, and a note in their place. 2020 days have no net demand forecast either, so the ramp appears only as it happens.
 
@@ -112,7 +113,8 @@ Supply, emissions and the log stay on light panels in every state.
 
 **Event log**
 - Newest first. Each row has a time, what happened, and a number if there is one.
-- Alerts starting and ending, the demand peak, the net demand peak, the solar peak, demand passing capacity, demand response turning on, and level changes.
+- Alerts starting and ending, the demand peak, the net demand peak, the solar peak, demand passing capacity, demand response turning on, and level changes. The day's lowest net demand too.
+- A high or low is listed only if it was set after 8 am and the latest reading isn't still setting it. Otherwise every night would log a "record".
 - It never shows something that hasn't happened yet at the current clock, live or in replay.
 
 ## Live and replay
@@ -140,11 +142,11 @@ One line at the bottom of each section, never in a tooltip.
 | --- | --- |
 | Status flag | Source: CAISO Today's Outlook, 3:00 pm PT |
 | Alerts | Source: CAISO alerts (live), or CAISO Grid Emergencies History Report (replay) |
-| Curves | Source: CAISO Today's Outlook. Day-ahead forecast is the same as OASIS |
+| Curves | Source: CAISO Today's Outlook, 3:00 pm PT. If the day-ahead forecast is shown, add "same as OASIS" |
 | Supply mix | Source: CAISO Today's Outlook, 3:00 pm PT |
 | Emissions | Source: CAISO Today's Outlook, 3:00 pm PT |
 | Event log | On each alert row. Other rows are worked out from Today's Outlook, and the section says so |
 
-## What the drawings will cover
+## What the drawings cover
 
 Six sections in six states: loading, normal, tight, emergency, delayed, and emergency with no capacity data. Then the full page in each state at desktop and phone width, with live next to replay.

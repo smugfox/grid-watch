@@ -150,6 +150,7 @@ WCAG 2.1 AA needs 4.5 for body text, and 3 for large text, icons and control bor
 
 **The glance number** is the margin, forecast capacity minus demand. Its size is `clamp(4.5rem, min(26vw, 30vh), 17rem)`: about 101px on a 390px phone and 270px on a 1440 by 900 laptop. "MW" sits beside it at a quarter of the size.
 
+- It is never wider than its column: cap it at 30% of the column's width.
 - With no capacity forecast (2020 days), show demand and say so: "demand. No capacity forecast for this day."
 - With no data at all, show "No data" at `text-level` size.
 
