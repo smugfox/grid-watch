@@ -83,16 +83,16 @@ Today's Outlook is telemetry and OASIS is market output, so [their numbers don't
 
 **Pipeline**
 
-1. A scheduled job fetches the Today's Outlook CSVs every five minutes.
-2. Parse and upsert each five-minute interval into Postgres, keyed by timestamp and report.
-3. Pull forecasts from OASIS a few times a day.
+1. A server route fetches the Today's Outlook CSVs on request and caches the result for five minutes, so CAISO sees at most one request per report every five minutes. No cron (Vercel Hobby only allows daily cron).
+2. Parse each response with Zod. A one-time backfill script loads historical days into Postgres, keyed by timestamp and report.
+3. Pull forecasts from OASIS on request, cached the same way.
 4. Compute derived values: status level, headroom against capacity, ramp rate, and daily records.
 5. The client polls our API every minute and animates only the values that changed.
 6. Replay reads stored history for a chosen day and plays it through the same UI on a simulated clock.
 
 **Backfill:** load the stress days we want to replay (starting with September 2022) plus at least 30 normal days for comparison.
 
-**Stack:** Next.js, TypeScript, Drizzle with Neon Postgres, TanStack Query, TradingView lightweight-charts or custom SVG, React Aria Components, Tailwind v4 with custom tokens, hosted on Vercel.
+**Stack:** Next.js, TypeScript, Drizzle with Neon Postgres, TanStack Query, custom SVG with d3-scale and d3-shape, React Aria Components, Tailwind v4 with custom tokens, hosted on Vercel.
 
 ## Success metrics
 
@@ -119,7 +119,7 @@ The product metrics prove the console is fresh, accurate, and readable. The port
 - **Unofficial data.** Today's Outlook points to OASIS for official data. The app needs a clear note that it isn't an official CAISO product.
 - **Feed changes.** CAISO can rename or move CSVs without warning. Add a health check and a visible "data delayed" state.
 - **Fair use.** Poll at most every five minutes and cache everything. Never call CAISO from the client.
-- **Scheduling.** Confirm how often Vercel cron can run on the current plan, or poll from a small worker elsewhere.
+- **Scheduling.** Resolved: Vercel Hobby only allows daily cron, so live data is fetched on request and cached. If we later want our own continuous history, add a GitHub Actions schedule or move to Vercel Pro.
 - **Name.** Grid Watch is a working name.
 
 ## Milestones
