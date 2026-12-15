@@ -4,7 +4,7 @@ Start with: `git worktree add ../grid-watch-design`, then in that folder `claude
 
 ---
 
-Read CLAUDE.md and docs/product-brief.md. Use plan mode and show me the plan before making anything.
+Read CLAUDE.md, docs/product-brief.md, docs/api.md (the real data shapes and status levels your components will receive) and docs/data-notes.md (what the data can and can't say). Use plan mode and show me the plan before making anything.
 
 Goal: set the visual direction and token system for Grid Watch before any screens are built.
 
