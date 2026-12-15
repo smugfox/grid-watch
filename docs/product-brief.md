@@ -113,7 +113,7 @@ The product metrics prove the console is fresh, accurate, and readable. The port
 
 ## Risks and open questions
 
-- **Historical data access.** Confirm whether Today's Outlook keeps past days as CSVs or whether replay data has to come from OASIS. Check this in the first two days.
+- **Historical data access.** Resolved: Today's Outlook keeps past days as CSVs back to 2018, so replay doesn't need OASIS. See docs/data-notes.md.
 - **Alerts.** There's no clean alerts feed. Decide between a hand-curated history of past alerts and parsing CAISO news releases.
 - **Status thresholds.** "Tight" needs a definition we can defend (for example, headroom between forecast peak and available capacity). It can't feel arbitrary.
 - **Unofficial data.** Today's Outlook points to OASIS for official data. The app needs a clear note that it isn't an official CAISO product.

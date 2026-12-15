@@ -157,7 +157,7 @@ Store times in UTC. Display in Pacific time, always labeled.
 
 ## Open questions
 
-- Where does CAISO keep historical Today's Outlook data, if anywhere?
-- How do we define "tight" in a way we can defend?
+- ~~Where does CAISO keep historical Today's Outlook data?~~ Answered: `outlook/history/{YYYYMMDD}/`, back to 2018-04-10. See docs/data-notes.md.
+- How do we define "tight" in a way we can defend? Draft: headroom against CAISO's resource adequacy capacity forecast in `rtm_forecast.csv`. See docs/data-notes.md.
 - Which stress days besides September 2022 are worth backfilling?
 - Final name and domain.
