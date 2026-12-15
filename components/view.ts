@@ -1,0 +1,26 @@
+import type { Alert, GridDay } from "@/lib/grid/types";
+import type { Status } from "@/lib/status";
+
+/**
+ * What every console section receives. The shapes come from docs/api.md, so
+ * live data and replay can both fill it. Sections take `null` while loading.
+ */
+export type View = {
+  mode: "live" | "replay";
+  /** Actual values after `now` are null, as in live data. */
+  day: GridDay;
+  now: string;
+  status: Status;
+  /** Alerts that are known at `now`: active, ended, or (live only) upcoming. */
+  alerts: Alert[];
+  /** Notable moments up to `now`, oldest first. */
+  moments: Moment[];
+};
+
+export type Moment = { t: string; text: string; value?: string; alert?: boolean };
+
+/** EEA 2 and 3 turn the whole screen red. EEA 1 only fills the flag. */
+export function fillsScreen(status: Status): boolean {
+  const top = status.activeAlerts[0]?.level;
+  return status.level === "emergency" && (top === "eea_2" || top === "eea_3");
+}

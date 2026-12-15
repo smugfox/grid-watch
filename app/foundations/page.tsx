@@ -1,31 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { day, keepTogether, num, time } from "@/components/format";
+import { fuelColor, FUELS, fuelWord } from "@/components/fuels";
 import { StatusIcon } from "@/components/icons/status-icon";
 import { getReplayDay } from "@/lib/grid/replay-store";
 import type { Fuel, Interval } from "@/lib/grid/types";
-import { formatPacificTime, getStatus, type StatusLevel } from "@/lib/status";
+import { getStatus, type StatusLevel } from "@/lib/status";
 import { CurvesSpecimen, FuelStackSpecimen } from "./charts";
 import { contrast, loadTokens, type Token } from "./tokens";
 
 export const metadata: Metadata = { title: "Foundations, Grid Watch", robots: { index: false } };
 
 /** Design reference for docs/design/foundations.md. Dev only: 404 in production. */
-
-const FUELS: { key: Fuel; token: string; name: string }[] = [
-  { key: "nuclear", token: "nuclear", name: "Nuclear" },
-  { key: "geothermal", token: "geothermal", name: "Geothermal" },
-  { key: "biomass", token: "biomass", name: "Biomass" },
-  { key: "biogas", token: "biogas", name: "Biogas" },
-  { key: "smallHydro", token: "small-hydro", name: "Small hydro" },
-  { key: "largeHydro", token: "large-hydro", name: "Large hydro" },
-  { key: "coal", token: "coal", name: "Coal" },
-  { key: "naturalGas", token: "natural-gas", name: "Natural gas" },
-  { key: "other", token: "other", name: "Other" },
-  { key: "imports", token: "imports", name: "Imports" },
-  { key: "wind", token: "wind", name: "Wind" },
-  { key: "solar", token: "solar", name: "Solar" },
-  { key: "batteries", token: "batteries", name: "Batteries" },
-];
 
 const PAIRS: [text: string, surface: string, minimum: number][] = [
   ["ink", "page", 4.5],
@@ -57,13 +43,7 @@ const FIELDS: Record<StatusLevel, string> = {
   delayed: "bg-delayed-stripes",
 };
 
-const mw = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("en-US")}`;
-
-/** Keeps "7,483 MW" and "9:00 pm PT" on one line. */
-const keepTogether = (s: string) => s.replace(/ (MW|am PT|pm PT)/g, (_, unit: string) => `\u00a0${unit.replace(" ", "\u00a0")}`);
-
-const dateFormat = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium" });
-const when = (iso: string) => `${dateFormat.format(new Date(iso))}, ${keepTogether(formatPacificTime(iso))}`;
+const when = (iso: string) => `${day(iso)}, ${time(iso)}`;
 
 /** A real moment from a stored day. `lateBy` hides the last minutes to simulate late data. */
 async function moment(date: string, now: string, lateBy = 0) {
@@ -132,13 +112,13 @@ export default async function FoundationsPage() {
       <Section title="Type" note="Archivo, with tabular figures everywhere.">
         <div className="flex flex-col gap-8">
           <Sample token="text-glance stretch-glance">
-            <span className="text-glance stretch-glance">{mw(tight.status.headroom ?? 0)}</span>
+            <span className="text-glance stretch-glance">{num(tight.status.headroom ?? 0)}</span>
           </Sample>
           <Sample token="text-level">
             <span className="text-level">Emergency</span>
           </Sample>
           <Sample token="text-figure stretch-figure">
-            <span className="text-figure stretch-figure">{mw(eea3.current.co2Total ?? 0)} mTCO2/h</span>
+            <span className="text-figure stretch-figure">{num(eea3.current.co2Total ?? 0)} mTCO2/h</span>
           </Sample>
           <Sample token="text-heading">
             <span className="text-heading">Supply mix</span>
@@ -148,7 +128,7 @@ export default async function FoundationsPage() {
           </Sample>
           <Sample token="text-body">
             <span className="block max-w-prose text-body">
-              Net demand is demand minus solar and wind. It was {mw(tight.current.netDemand ?? 0)} MW.
+              Net demand is demand minus solar and wind. It was {num(tight.current.netDemand ?? 0)} MW.
             </span>
           </Sample>
           <Sample token="text-small">
@@ -161,10 +141,10 @@ export default async function FoundationsPage() {
             <span className="inline-block text-right">
               {[normal, tight, eea3].map((m) => (
                 <span key={m.now} className="block">
-                  {mw(m.current.demand ?? 0)} MW
+                  {num(m.current.demand ?? 0)} MW
                 </span>
               ))}
-              <span className="block">{mw(normal.current.fuel.batteries ?? 0)} MW</span>
+              <span className="block">{num(normal.current.fuel.batteries ?? 0)} MW</span>
             </span>
           </Sample>
         </div>
@@ -236,14 +216,14 @@ export default async function FoundationsPage() {
               <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Chart, scrolls sideways on small screens">
                 <FuelStackSpecimen
                 day={m.day}
-                fuels={FUELS.map((f) => ({ key: f.key, color: `var(--color-fuel-${f.token})` }))}
+                fuels={FUELS.map((f) => ({ key: f.key, color: fuelColor(f.token) }))}
               />
               </div>
               <p className="text-small text-ink-muted">Values at {when(m.now)}. Source: CAISO Today&apos;s Outlook</p>
               <ul>
                 {FUELS.toReversed().map((f) => (
                   <li key={f.key} className="flex h-row items-center gap-2 border-b border-line">
-                    <span className="size-4" style={{ background: `var(--color-fuel-${f.token})` }} />
+                    <span className="size-4" style={{ background: fuelColor(f.token) }} />
                     <span>{f.name}</span>
                     <span className="text-small text-ink-muted">
                       {color(`fuel-${f.token}`)}, {contrast(color(`fuel-${f.token}`), color("page")).toFixed(1)}
@@ -343,8 +323,8 @@ export default async function FoundationsPage() {
 
 function fuelValue(key: Fuel, v: number | null): string {
   if (v === null) return "No data";
-  const word = v < 0 ? { batteries: "Charging, ", imports: "Exporting, " }[key as string] ?? "" : "";
-  return `${word}${mw(v)} MW`;
+  const word = fuelWord(key, v);
+  return `${word ? `${word}, ` : ""}${num(v)} MW`;
 }
 
 function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
@@ -361,7 +341,7 @@ function Flag({ name, m, wholeScreen = false }: { name: string; m: Moment; whole
   const { status, current } = m;
   const { level, headroom } = status;
   const late = status.dataDelayed && level !== "delayed";
-  const time = status.asOf ? keepTogether(formatPacificTime(status.asOf)) : "";
+  const asOf = status.asOf ? time(status.asOf) : "";
   return (
     <article className="flex min-w-0 flex-col gap-2">
       <h3 className="font-strong">{name}</h3>
@@ -369,7 +349,7 @@ function Flag({ name, m, wholeScreen = false }: { name: string; m: Moment; whole
         {late && (
           <p className="flex items-center gap-2 bg-page px-4 py-2 font-strong text-small text-ink">
             <StatusIcon level="delayed" className="size-icon-control shrink-0" />
-            Data is {m.lateBy} minutes late. Last update {time}.
+            Data is {m.lateBy} minutes late. Last update {asOf}.
           </p>
         )}
         <div className={`grow p-4 tablet:p-6 ${wholeScreen ? "" : FIELDS[level]}`}>
@@ -381,11 +361,11 @@ function Flag({ name, m, wholeScreen = false }: { name: string; m: Moment; whole
             className={`mt-4 whitespace-nowrap text-glance stretch-glance ${level === "delayed" ? "font-regular" : ""}`}
             style={{ fontSize: "min(var(--text-glance), 8rem)" }}
           >
-            {mw(Math.abs(headroom ?? current.demand ?? 0))}
+            {num(Math.abs(headroom ?? current.demand ?? 0))}
             <span className="ml-1 text-[0.25em] tracking-[0]">MW</span>
           </p>
           <p className="mt-3 mb-3 font-strong">
-            {(headroom ?? 0) >= 0 ? "below" : "above"} forecast capacity{status.dataDelayed && `, at ${time}`}
+            {(headroom ?? 0) >= 0 ? "below" : "above"} forecast capacity{status.dataDelayed && `, at ${asOf}`}
           </p>
           <p className="max-w-reason text-reason text-pretty">{keepTogether(status.reason)}</p>
           <p className={`mt-3 text-small ${level === "normal" || level === "delayed" ? "text-ink-muted" : ""}`}>
