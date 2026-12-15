@@ -45,6 +45,26 @@ export async function fetchCaiso(
   return new Uint8Array(await res.arrayBuffer());
 }
 
+/**
+ * Like fetchCaiso, but never throws for HTTP status: returns the status,
+ * text body and Last-Modified so callers can treat 404 as "no file".
+ */
+export async function fetchCaisoText(
+  url: string,
+  { timeoutMs = 15_000 }: { timeoutMs?: number } = {},
+): Promise<{ status: number; text: string; lastModified: string | null }> {
+  const res = await fetch(url, {
+    headers: { "User-Agent": userAgent() },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  const lastModified = res.headers.get("last-modified");
+  return {
+    status: res.status,
+    text: res.ok ? await res.text() : "",
+    lastModified: lastModified ? new Date(lastModified).toISOString() : null,
+  };
+}
+
 /** Today's Outlook CSV URL. `date` is a Pacific calendar day, YYYY-MM-DD. */
 export function outlookUrl(report: string, date?: string): string {
   if (!date) return `${OUTLOOK_CURRENT_BASE}/${report}.csv`;
