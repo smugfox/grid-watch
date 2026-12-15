@@ -6,7 +6,9 @@
  * - Emergency: an EEA 1, 2 or 3 is in effect.
  * - Tight: a Flex Alert, EEA Watch or RMO is in effect, or the margin
  *   (CAISO's RA capacity forecast minus demand) is below the reserve
- *   requirement now, or is forecast to drop below it later today.
+ *   requirement now, or is forecast to drop below it within 2 hours.
+ *   A shortfall forecast further out keeps the level normal but is named
+ *   in the reason, so mornings stay calm without hiding the evening risk.
  * - Delayed: no demand data, or the latest is over 15 minutes old.
  *   Alerts still escalate a delayed status.
  * - Normal: none of the above.
@@ -31,6 +33,8 @@ export type Status = {
 };
 
 export const STALE_AFTER_MINUTES = 15;
+/** How far ahead a forecast shortfall turns the level to tight. */
+export const LOOKAHEAD_MINUTES = 120;
 
 const mw = (n: number) => `${Math.round(Math.abs(n)).toLocaleString("en-US")} MW`;
 
@@ -84,16 +88,17 @@ export function getStatus(day: GridDay, alerts: Alert[], now: string): Status {
     current && current.raCapacity !== null && current.demand !== null ? current.raCapacity - current.demand : null;
   const reserve = current?.reserveRequirement ?? null;
 
-  // Smallest forecast margin for the rest of the day.
-  let tightest: { t: string; margin: number; reserve: number } | null = null;
+  // Forecast margin for the rest of the day: the first shortfall and the deepest point.
+  type Point = { t: string; margin: number; reserve: number };
+  let tightest: Point | null = null;
+  let firstShort: Point | null = null;
   for (const iv of day.intervals) {
     if (Date.parse(iv.t) <= nowMs) continue;
     const forecast = iv.demandForecastHA ?? iv.demandForecastDA;
     if (iv.raCapacity === null || forecast === null || iv.reserveRequirement === null) continue;
-    const margin = iv.raCapacity - forecast;
-    if (!tightest || margin - iv.reserveRequirement < tightest.margin - tightest.reserve) {
-      tightest = { t: iv.t, margin, reserve: iv.reserveRequirement };
-    }
+    const point = { t: iv.t, margin: iv.raCapacity - forecast, reserve: iv.reserveRequirement };
+    if (!tightest || point.margin - point.reserve < tightest.margin - tightest.reserve) tightest = point;
+    if (!firstShort && point.margin < point.reserve) firstShort = point;
   }
 
   // Forecast peak for the rest of the day, for the normal-day sentence.
@@ -141,11 +146,20 @@ export function getStatus(day: GridDay, alerts: Alert[], now: string): Status {
     };
   }
 
-  if (tightest && tightest.margin < tightest.reserve) {
+  if (firstShort && Date.parse(firstShort.t) - nowMs <= LOOKAHEAD_MINUTES * 60_000) {
     return {
       ...base,
       level: "tight",
-      reason: `The margin is forecast to fall to ${mw(tightest.margin)} at ${formatPacificTime(tightest.t)}, less than the ${mw(tightest.reserve)} reserve requirement.`,
+      reason: `The margin is forecast to fall to ${mw(firstShort.margin)} at ${formatPacificTime(firstShort.t)}, less than the ${mw(firstShort.reserve)} reserve requirement.`,
+    };
+  }
+
+  if (firstShort) {
+    // Shortfall forecast, but more than LOOKAHEAD_MINUTES away: stay normal, say what's coming.
+    return {
+      ...base,
+      level: "normal",
+      reason: `${marginSentence(headroom)}, but the margin is forecast to fall below reserves at ${formatPacificTime(firstShort.t)}.`,
     };
   }
 

@@ -76,6 +76,14 @@ describe("getStatus", () => {
     expect(s.tightestAt).toBe("2022-09-06T23:15:00.000Z");
   });
 
+  it("normal with a warning: shortfall forecast more than 2 hours out", () => {
+    const intervals = Array.from({ length: 40 }, () => ({}) as Partial<Interval>);
+    intervals[39] = { demandForecastHA: 49_000 }; // 39 x 5 min = 3h15m after 16:00
+    const s = getStatus(day(intervals), [], now);
+    expect(s.level).toBe("normal");
+    expect(s.reason).toBe("Demand is 10,000 MW below forecast capacity, but the margin is forecast to fall below reserves at 7:15 pm PT.");
+  });
+
   it("tight: a Flex Alert in effect, even with a wide margin", () => {
     const flex = alert("flex", "Flex Alert", "2022-09-06T23:00:00.000Z", "2022-09-07T04:00:00.000Z");
     const s = getStatus(day([{}, {}, {}, {}]), [flex], now);
