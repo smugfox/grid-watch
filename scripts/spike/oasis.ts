@@ -10,7 +10,7 @@
 import Papa from "papaparse";
 import { unzipSync } from "fflate";
 import { OASIS_BASE } from "../../lib/caiso/http";
-import { cachedFetch, networkRequests } from "./cached-fetch";
+import { cachedFetch, networkRequests } from "../lib/cached-fetch";
 
 const args = process.argv.slice(2);
 const opt = (name: string, fallback: string) =>

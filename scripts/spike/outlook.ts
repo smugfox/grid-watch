@@ -9,7 +9,7 @@
 import Papa from "papaparse";
 import { z } from "zod";
 import { outlookUrl } from "../../lib/caiso/http";
-import { cachedFetch, networkRequests } from "./cached-fetch";
+import { cachedFetch, networkRequests } from "../lib/cached-fetch";
 
 const CSV_REPORTS = [
   "demand", // demand, day-ahead and hour-ahead forecasts

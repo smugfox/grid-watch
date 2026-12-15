@@ -1,5 +1,5 @@
 /**
- * Spike-only wrapper: serves CAISO responses from scripts/spike/.cache/ when
+ * Script-only wrapper (spike, backfill, spot check): serves CAISO responses from scripts/spike/.cache/ when
  * present, otherwise fetches once (politely spaced) and saves the body.
  * Reruns never hit CAISO. Delete the cache folder to refetch.
  */
@@ -7,7 +7,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fetchCaiso } from "../../lib/caiso/http";
 
-const CACHE_DIR = path.join(import.meta.dirname, ".cache");
+const CACHE_DIR = path.join(import.meta.dirname, "..", "spike", ".cache"); // one cache for all scripts
 const MIN_GAP_MS = 5_000; // OASIS asks for at least 5s between requests; use it for everything.
 
 let lastRequestAt = 0;
