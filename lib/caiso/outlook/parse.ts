@@ -63,12 +63,14 @@ export function parseOutlookCsv<D extends ReportDef>(
     throw new OutlookParseError(def.report, `first column should be "Time", got "${header?.[0]}"`);
   }
   const names = header.map((h) => h.trim());
+  // CAISO changes capitalization between years ("Natural gas" in 2020, "Natural Gas" in 2022).
+  const folded = names.map((n) => n.toLowerCase());
 
   // Resolve each column to an index by header name.
   const index = {} as Record<K, number>;
   const missingOptional: K[] = [];
   for (const [key, colDef] of Object.entries(def.columns) as [K, ReportDef["columns"][string]][]) {
-    const i = names.findIndex((n) => colDef.headers.includes(n));
+    const i = folded.findIndex((n) => colDef.headers.some((h) => h.toLowerCase() === n));
     if (i === -1) {
       if (!colDef.optional) {
         throw new OutlookParseError(def.report, `missing column "${colDef.headers[0]}" (have: ${names.join(", ")})`);

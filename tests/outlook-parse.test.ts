@@ -103,6 +103,23 @@ describe("daylight saving days", () => {
   });
 });
 
+describe("an older day (2020-08-14)", () => {
+  const day = "2020-08-14";
+
+  it("matches headers regardless of case", () => {
+    const { rows } = parseOutlookCsv(FUEL_SOURCE, fixture(day, "fuelsource.csv"), day);
+    expect(rows).toHaveLength(288);
+    expect(rows[0].naturalGas).not.toBeNull(); // "Natural gas" in 2020
+    expect(rows[0].largeHydro).not.toBeNull(); // "Large hydro" in 2020
+  });
+
+  it("allows the missing net demand forecast", () => {
+    const { rows, missingOptional } = parseOutlookCsv(NET_DEMAND, fixture(day, "netdemand.csv"), day);
+    expect(rows).toHaveLength(288);
+    expect(missingOptional).toEqual(["netDemandForecast"]);
+  });
+});
+
 describe("bad input fails loudly", () => {
   const day = "2022-09-06";
   const good = fixture(day, "demand.csv");

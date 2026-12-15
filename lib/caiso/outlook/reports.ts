@@ -34,7 +34,7 @@ export const NET_DEMAND = {
   time: "hhmm",
   columns: {
     netDemand: col("Net demand"),
-    netDemandForecast: col("Net demand forecast"),
+    netDemandForecast: col("Net demand forecast", true), // not in 2020 files
   },
 } as const satisfies ReportDef;
 
