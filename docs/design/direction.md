@@ -1,6 +1,16 @@
 # Design direction
 
-Status: waiting for Robin's pick.
+Status: decided Dec 15, 2026. Robin picked **C, in the "rising flag" version (C2)**.
+
+## Decision
+
+- Normal has no field, just large black type on near white.
+- Tight fills the status flag with yellow.
+- Emergency fills the flag with red at EEA 1, and the whole screen at EEA 2 and 3.
+- This answers the risk listed under C below: tight still grabs attention, but emergency is clearly louder.
+- Passed over: C1 (tight and emergency the same size) and C3 (the fill shows demand as a share of capacity, which can't work on days with no capacity forecast).
+
+The rest of this file is the original proposal, kept for the record. The full rules are in `foundations.md`.
 
 Three directions for the same job: answer "is the grid okay?" at a glance, stay quiet on calm days, and make stress unmistakable.
 
@@ -67,7 +77,7 @@ The margin can go negative. It is unknown on 2020 days, which have no capacity f
 
 **Risk.** Tight is nearly as loud as emergency, which works against "don't cry wolf". It also reads more like a public notice than an ops tool.
 
-## Recommendation
+## Original recommendation
 
 Pick A. Its main rule, no color until something is wrong, is the product idea itself. It has three clear steps of intensity, so tight stays serious without sounding like an emergency. It also looks least like a stock dashboard, and the reason for that comes from the subject.
 
