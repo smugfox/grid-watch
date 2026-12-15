@@ -76,7 +76,7 @@ All grid data comes straight from CAISO, free and with no API key or account.
 
 - **Today's Outlook CSV feeds** at `caiso.com/outlook/current/{report}.csv`: five-minute fuel mix, demand, net demand, and CO2 for the current day. This is the main live source. ([profile](https://apis.io/providers/caiso/))
 - **OASIS API** at `oasis.caiso.com/oasisapi`: official market data, including demand forecasts and renewables forecasts, as zipped CSV or XML. Use it for forecasts and history. ([CAISO developer portal](https://www.caiso.com/systems-applications/developer-portal))
-- **Alerts:** CAISO announces Flex Alerts and EEAs through Today's Outlook, the ISO Today app, email, news releases, and social media. There's no simple alerts feed, so v1 tracks them from news releases and a curated history. ([emergency notifications](https://www.caiso.com/documents/emergency-notifications-fact-sheet.pdf))
+- **Alerts:** CAISO announces Flex Alerts and EEAs through Today's Outlook, the ISO Today app, email, news releases, and social media. Today's Outlook reads live alerts from a CAISO API we can use too. Past alerts come from a curated history based on CAISO's Grid Emergencies History Report. ([emergency notifications](https://www.caiso.com/documents/emergency-notifications-fact-sheet.pdf))
 - **Reference:** the open-source [gridstatus](https://docs.gridstatus.io/llms.txt) Python library already wraps these CAISO sources and is a good place to check field names and edge cases.
 
 Today's Outlook is telemetry and OASIS is market output, so [their numbers don't match exactly](https://www.caiso.com/Documents/OASIS-Frequently-Asked-Questions.pdf). The app labels which source each number comes from.
@@ -84,7 +84,7 @@ Today's Outlook is telemetry and OASIS is market output, so [their numbers don't
 **Pipeline**
 
 1. A server route fetches the Today's Outlook CSVs on request and caches the result for five minutes, so CAISO sees at most one request per report every five minutes. No cron (Vercel Hobby only allows daily cron).
-2. Parse each response with Zod. A one-time backfill script loads historical days into Postgres, keyed by timestamp and report.
+2. Parse each response with Zod. A one-time backfill script stores historical days as JSON files in the repo. No database in v1.
 3. Pull forecasts from OASIS on request, cached the same way.
 4. Compute derived values: status level, headroom against capacity, ramp rate, and daily records.
 5. The client polls our API every minute and animates only the values that changed.
@@ -92,7 +92,7 @@ Today's Outlook is telemetry and OASIS is market output, so [their numbers don't
 
 **Backfill:** load the stress days we want to replay (starting with September 2022) plus at least 30 normal days for comparison.
 
-**Stack:** Next.js, TypeScript, Drizzle with Neon Postgres, TanStack Query, custom SVG with d3-scale and d3-shape, React Aria Components, Tailwind v4 with custom tokens, hosted on Vercel.
+**Stack:** Next.js, TypeScript, static JSON for replay history, TanStack Query, custom SVG with d3-scale and d3-shape, React Aria Components, Tailwind v4 with custom tokens, hosted on Vercel.
 
 ## Success metrics
 
@@ -114,8 +114,8 @@ The product metrics prove the console is fresh, accurate, and readable. The port
 ## Risks and open questions
 
 - **Historical data access.** Resolved: Today's Outlook keeps past days as CSVs back to 2018, so replay doesn't need OASIS. See docs/data-notes.md.
-- **Alerts.** There's no clean alerts feed. Decide between a hand-curated history of past alerts and parsing CAISO news releases.
-- **Status thresholds.** "Tight" needs a definition we can defend (for example, headroom between forecast peak and available capacity). It can't feel arbitrary.
+- **Alerts.** Resolved: live alerts from CAISO's Today's Outlook API, past alerts hand-curated from CAISO's Grid Emergencies History Report. The exact live EventType strings are still unconfirmed because no alert has run since we found the API.
+- **Status thresholds.** Resolved: "tight" means the margin against CAISO's own resource adequacy capacity forecast is below its reserve requirement, now or within 2 hours. Checked against past stress and normal days in docs/data-notes.md.
 - **Unofficial data.** Today's Outlook points to OASIS for official data. The app needs a clear note that it isn't an official CAISO product.
 - **Feed changes.** CAISO can rename or move CSVs without warning. Add a health check and a visible "data delayed" state.
 - **Fair use.** Poll at most every five minutes and cache everything. Never call CAISO from the client.
@@ -127,7 +127,7 @@ The product metrics prove the console is fresh, accurate, and readable. The port
 The plan is about three weeks, in five phases. Each phase ends with a check before the next one starts.
 
 1. **Data spike (days 1 to 2).** Fetch the live CSVs and an OASIS forecast, and find where historical days live. Done when one full past day loads cleanly.
-2. **Pipeline and backfill (days 3 to 5).** Five-minute ingest, Postgres schema, derived values, and the September 2022 backfill. Done when the accuracy spot check passes.
+2. **Pipeline and backfill (days 3 to 5).** Parsers, status rules, the cached live API, and the backfill of past stress days. Done when the accuracy spot check passes.
 3. **Live console (week 2).** Status header, today's curves, supply mix, and emissions, with live updates. Done when the glance test passes.
 4. **Replay and event log (weeks 2 to 3).** The simulated clock, speed controls, and alerts on the timeline. Done when the heat wave plays end to end.
 5. **Polish and ship (week 3).** Motion, reduced-motion mode, accessibility, the data-delayed state, a custom domain, and the case study.

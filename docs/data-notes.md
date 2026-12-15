@@ -1,13 +1,14 @@
 # CAISO data notes
 
-Source of truth for the data layer. Written during the data spike, Dec 15, 2026. Everything here was fetched and checked, not assumed. Scripts: `scripts/spike/outlook.ts`, `scripts/spike/oasis.ts`.
+Source of truth for the data layer. Written during the data spike and phase 2, Dec 15, 2026. Everything here was fetched and checked, not assumed. Scripts: `scripts/spike/outlook.ts`, `scripts/spike/oasis.ts`.
 
 ## Summary
 
 - **Live and history come from the same place.** Today's Outlook keeps every past day as CSVs, back to 2018-04-10. Replay does not need OASIS.
 - **We can define "tight" from CAISO's own numbers.** `rtm_forecast.csv` has a resource adequacy (RA) capacity forecast and the reserve requirement for every 5 minutes, live and historical. On Sep 6, 2022, demand went 2,322 MW over the RA capacity forecast at 6:05 pm.
 - **OASIS is only needed for official forecasts.** Its day-ahead demand forecast equals Outlook's "Day ahead forecast" column (rounded up, stepped by hour).
-- **Alerts still need a curated file.** `stats.txt` has a live `gridstatus` field, but the history copy is an end-of-day snapshot, so it can't tell us when past alerts happened.
+- **Live alerts have an API; past alerts are curated.** Today's Outlook reads a CAISO alerts API we use too. There's no history endpoint, so past alerts live in `data/alerts.json`.
+- **The status rule holds up.** Across 30 normal days it never cried wolf, and every stress day escalated. See "Status calibration".
 
 ## Today's Outlook
 
@@ -70,6 +71,37 @@ Units confirmed from labels in `outlook.js`: emissions in `mTCO2/h`, intensity i
 - Served through CloudFront. No `Cache-Control` header. Responses carry `Last-Modified`, `ETag`, `Age` and `x-cache: Hit from cloudfront`. During the spike, `Age` was 24s and `Last-Modified` was current.
 - gridstatus adds a `?_=<timestamp>` cache buster because CloudFront can serve stale copies. We don't add one by default: our own 5-minute cache plus CloudFront is the polite setup. Use `Last-Modified` to show "updated x min ago" and to trigger the "data delayed" state when it's older than 15 minutes. If we ever see stale copies, add the buster.
 
+## Live alerts API
+
+Found in CAISO's page script. Today's Outlook builds its "Grid status" panel from:
+
+```
+GET https://wwwmobile.caiso.com/TodaysOutlookApi/api/EmergencyNotices/v2/ActiveEvents
+{ "CurrentEventsCount": 0, "UpcommingEventsCount": 0, "InEffectEventsCount": 0,
+  "CurrentEvents": [], "UpcomingEvents": [] }
+```
+
+- `UpcommingEventsCount` is misspelled in CAISO's API. Keep it.
+- Each event: `EventId`, `EventType`, `EventTypeColor`, `StartDateTime_PT` and `EndDateTime_PT` (`YYYY-MM-DDTHH:MM:SS`, Pacific wall-clock), `InEffect`, `EventMessages`.
+- No events were active during the spike, so the exact `EventType` strings are unconfirmed. CAISO's history report writes `Flex Alert`, `Restricted Maintenance Operations`, `EEA Watch`, `EEA1` to `EEA3` and `Transmission Emergency`. Our mapping (`lib/caiso/alerts.ts`) accepts these with or without a space, and anything unknown stays visible as `other`.
+- Live only: there is no history endpoint.
+
+## Past alerts
+
+`data/alerts.json` is hand-curated from CAISO's **Grid Emergencies History Report** (https://www.caiso.com/documents/grid-emergencies-history-report-1998-to-present.pdf), plus the September 2022 Summer Market Performance Report and the August 2020 Final Root Cause Analysis where they add detail.
+
+- Times are the notices' effective windows. Where CAISO cancelled early and a source says so, we use the cancellation time and add a note.
+- Before 2022, CAISO used Alert, Warning and Stage 1 to 3. We keep CAISO's wording and map the level approximately (Stage n to EEA n, Alert and Warning to EEA Watch). CAISO publishes no official mapping.
+- Transmission Emergencies are regional, so they're stored as `other`: shown, but they don't change the system status.
+- From 2023 through Oct 9, 2026 there were no Flex Alerts and no EEA 2 or 3. There was one EEA 1 (Jul 20, 2023), a few EEA Watches and many RMO days. The report's 2024 detail is incomplete (its summary counts more RMO and Transmission Emergency days than it lists), so normal days were picked from 2023 and 2025 only.
+
+## Older files (2020)
+
+Checked on 2020-08-14:
+- `rtm_forecast.csv` returns 404, so there is no RA capacity forecast or reserve requirement. Status on these days comes from alerts only.
+- `netdemand.csv` has no `Net demand forecast` column, and `demand.csv` has no `Demand response`.
+- Fuel headers use different capitalization (`Natural gas`, `Large hydro`). The parser matches headers case-insensitively.
+
 ## OASIS
 
 ### URL and parameters
@@ -106,14 +138,28 @@ The actuals (current demand, fuel mix) are telemetry and won't match OASIS marke
 ## What failed or is still open
 
 - **First OASIS call failed** with `ERR_CODE 1002` because my time format dropped the minutes (`T07-0000`). Fixed. Left here because it shows how OASIS reports errors.
-- **Past alerts:** `stats.txt` in history says `"Normal"` for Sep 6, 2022 (snapshot at 23:58), even though EEAs were declared that evening. No historical alert feed exists. v1 keeps `data/alerts.json`, curated from CAISO news releases with source links.
-- **Live `gridstatus` values:** we've only seen `"Normal"`. We don't know the exact strings for Flex Alert or EEA levels. Look for them in `outlook.js` and in gridstatus before building status logic on it.
+- **Past alerts:** `stats.txt` in history says `"Normal"` for Sep 6, 2022 (snapshot at 23:58), even though EEAs were declared that evening. Solved with `data/alerts.json` (see "Past alerts").
+- **Live alert wording:** unconfirmed until CAISO next issues a notice. Check `/api/grid` then and adjust `alertLevel()` if needed.
 - **Interval start or end:** the day-ahead step pattern suggests `HH:00` closes the previous hour. For 5-minute actuals we assume `Time` is the interval start (the gridstatus convention). Not yet proven.
 - **Fall-back day:** one hour of data is missing (see Time).
 
-## Recommended changes for the data layer
+## Status calibration
 
-- `intervals` keeps (timestamp UTC, report, metric, value, source). Add `rtm_forecast` metrics: `ra_capacity_forecast`, `net_ra_capacity_forecast`, `reserve_requirement`, `reserve_requirement_forecast`.
-- **Draft "tight" rule to test in phase 2:** headroom = RA capacity forecast minus demand (or the demand forecast for the rest of the day). Tight when headroom is below the reserve requirement. Emergency stays tied to declared EEAs. Check it across the backfill so it doesn't fire on normal days.
-- Backfill reads Outlook history only. 7 files per day, 5s apart, is about 35s per day, so a 40-day backfill takes about 25 minutes. Run it once and store the results.
-- Parse by header name with Zod, allow optional columns, drop all-blank rows, and convert Pacific wall-clock to UTC with `America/Los_Angeles`.
+Rule (`lib/status.ts`): emergency on EEA 1 to 3; tight on Flex Alert, EEA Watch or RMO, or when the margin (RA capacity forecast minus demand) is below the reserve requirement now or forecast to be within 2 hours; delayed when demand data is missing or over 15 minutes old. Tested by `scripts/calibrate-status.ts`, which runs status at every 5-minute step of all 46 stored days.
+
+Results, Dec 15, 2026:
+
+- **30 normal days (2023 and 2025): zero false "tight"** from the numbers. Smallest margins above reserves: 1,451 MW (Mar 22, 2023), 1,483 MW (Feb 15, 2023), 1,958 MW (Aug 23, 2023). Winter margins run thinner than summer ones, probably because of planned maintenance.
+- **Sep 2022 heat wave:** the numbers alone go tight on 8 of 10 days, starting 1:05 to 5:05 pm, which matches CAISO's 4 to 9 pm alert windows. The deepest shortfall was 8,524 MW below reserves on Sep 5.
+- **Not caught by numbers alone:** Sep 2 and Sep 9, 2022 (margins stayed 786 and 1,889 MW above reserves) and the Jul 20, 2023 EEA 1 (3,011 MW above). On those days alerts carry the status. Both inputs are needed.
+- **Aug 2020:** no capacity forecast exists, so status comes from alerts alone, and the reason says so.
+
+First version looked ahead to the end of the day and marked stress days tight from midnight. Changed to a 2-hour lookahead: further out, the level stays normal and the reason names when the shortfall is expected.
+
+## Spot check
+
+`scripts/spot-check.ts` compares 20 random stored values with the raw CAISO CSVs using its own reader and time conversion. Seeds 4217 and 90210 both passed 20 of 20, across 2020, 2022, 2023 and 2025 and nine fields (demand, day-ahead forecast, net demand, solar, wind, gas, imports, gas CO2, RA capacity).
+
+## Storage
+
+46 days in `data/replay/` take 6.8 MB (about 150 KB per day, uncompressed). Served gzipped and prerendered. If the repo or payload gets heavy, switch to a columnar layout (one array per field), which should cut it by about two thirds.

@@ -22,7 +22,7 @@ Read-only. No accounts. Desktop first, works on a phone.
 Vercel Hobby only allows cron jobs once per day. Instead of polling CAISO on a schedule:
 
 - **Live:** a server route fetches the CAISO Today's Outlook CSVs on request and caches the result for 5 minutes (`revalidate: 300` or `unstable_cache`). Every visitor shares one cached fetch, so CAISO sees at most one request per report every 5 minutes.
-- **Replay:** a one-time backfill script loads the chosen historical days into Postgres. Replay reads only from our database.
+- **Replay:** a one-time backfill script (`scripts/backfill.ts`) writes each chosen day to `data/replay/{date}.json`, committed to the repo. Replay reads only those files, prerendered at build. No database in v1 (decided Dec 15, 2026: a day is about 100 KB, so files beat running Postgres).
 - **Later, if needed:** to build our own continuous history, add a GitHub Actions schedule or upgrade to Vercel Pro. Not needed for v1.
 
 This keeps v1 free to run and removes a whole class of failure (missed cron runs).
@@ -39,7 +39,7 @@ This keeps v1 free to run and removes a whole class of failure (missed cron runs
 Notes:
 - Today's Outlook is telemetry; OASIS is market output. Their numbers won't match exactly. Label the source of every number.
 - First task of the data spike: find out whether Today's Outlook keeps past days as CSVs. If not, replay data comes from OASIS.
-- There is no alerts API. v1 alerts come from a hand-curated `data/alerts.json` with source links.
+- Live alerts come from CAISO's own API, the one Today's Outlook uses: `wwwmobile.caiso.com/TodaysOutlookApi/api/EmergencyNotices/v2/ActiveEvents`. Past alerts come from a hand-curated `data/alerts.json`, sourced from CAISO's Grid Emergencies History Report.
 
 ## Stack
 
@@ -52,7 +52,7 @@ Notes:
 | Motion | Motion (`motion/react`) | Value ticks, status escalation, curve transitions; honors reduced motion |
 | Data fetching | TanStack Query | Client polling every 60s, only re-renders what changed |
 | Parsing and validation | `papaparse` + Zod | CAISO CSVs change without warning; Zod catches it loudly |
-| Database | Drizzle ORM + Neon Postgres | Stores replay history and derived values |
+| Replay storage | Static JSON in `data/replay/` | No database in v1. Add Postgres only if we keep our own continuous history |
 | Tests | Vitest (parsers, status logic), Playwright (key screens) | Parsers and status rules are where bugs hide |
 | Hosting | Vercel (Hobby) | Free tier works with the no-cron plan above |
 | Package manager | pnpm | |
@@ -64,7 +64,7 @@ Two Claude Code sessions, each with one job. Start them with `claude --model cla
 | Work | Model |
 | --- | --- |
 | Data spike, CAISO fetchers, parsers, Zod schemas | Opus 5.5 |
-| API routes, caching, Drizzle schema, backfill script | Opus 5.5 |
+| API routes, caching, backfill script | Opus 5.5 |
 | Tests, refactors, build and deploy fixes | Opus 5.5 |
 | Wiring components to data, state handling | Opus 5.5 |
 | Token system in Figma (color, type, spacing, status colors) | Fable 5.2 |
@@ -103,7 +103,6 @@ grid-watch/
   lib/
     caiso/                  # fetchers + parsers, one file per report
     status.ts               # normal / tight / emergency rules
-    db/                     # Drizzle schema + client
   components/
     status-header/
     curves/
@@ -113,6 +112,7 @@ grid-watch/
   data/
     alerts.json             # curated Flex Alert / EEA history with source URLs
     replay-days.json        # which days we backfill
+    replay/                 # one JSON file per backfilled day
   scripts/
     backfill.ts             # one-time history load
   tests/
@@ -121,20 +121,22 @@ grid-watch/
   docs/design/              # Fable's specs, one file per section
 ```
 
-## Data model (first pass)
+## Data model
 
-- `intervals`: timestamp (5-min, UTC), report, metric, value, source (`outlook` or `oasis`)
-- `forecasts`: timestamp, metric, value, issued_at
-- `alerts`: id, type (`flex` / `eea_watch` / `eea_1` / `eea_2` / `eea_3`), start, end, source_url
-- Derived per interval, computed in code: headroom, ramp rate, status level
+Defined in `lib/grid/types.ts`, documented for the UI in `docs/api.md`.
+
+- `GridDay`: a Pacific day of 5-minute `Interval`s (demand, forecasts, net demand, RA capacity, reserve requirement, fuel mix, CO2).
+- `Alert`: level (`flex` / `rmo` / `eea_watch` / `eea_1` / `eea_2` / `eea_3` / `other`), CAISO's label, start, end, source.
+- `Status`: computed in code from a day, its alerts and a time, never stored.
 
 Store times in UTC. Display in Pacific time, always labeled.
 
-## Status rules (draft, to tune with real data)
+## Status rules (`lib/status.ts`, calibrated in `docs/data-notes.md`)
 
-- **Normal:** no active alert and headroom above a threshold
-- **Tight:** headroom below threshold, or a Flex Alert / EEA Watch is active
-- **Emergency:** EEA 1, 2, or 3 active
+- **Emergency:** EEA 1, 2, or 3 in effect.
+- **Tight:** Flex Alert, EEA Watch or RMO in effect, or the margin (CAISO's resource adequacy capacity forecast minus demand) is below the reserve requirement now or forecast to be within 2 hours.
+- **Normal:** none of the above. A shortfall forecast further out is named in the reason.
+- **Delayed:** no demand data, or the latest is over 15 minutes old.
 - Every status shows its reason in one sentence. No status change without a stated reason.
 - Never use color alone; status always has a label and an icon.
 
@@ -150,7 +152,7 @@ Store times in UTC. Display in Pacific time, always labeled.
 ## Phases and definition of done
 
 1. **Data spike (days 1 to 2).** Fetch each live CSV, one OASIS forecast, and find historical data. Done when one full past day loads cleanly into a local script.
-2. **Data layer (days 3 to 5).** Parsers, Zod schemas, cached API route, Drizzle schema, backfill of September 2022. Done when 20 spot-checked intervals match Today's Outlook.
+2. **Data layer (days 3 to 5).** Parsers, Zod schemas, cached API route, status rules, backfill of the 2020 and 2022 heat waves plus 30 normal days. Done when 20 spot-checked intervals match Today's Outlook.
 3. **Live console (week 2).** Tokens, status header, curves, supply mix, emissions, live updates. Done when 5 people can say if the grid is okay in under 5 seconds.
 4. **Replay and event log (weeks 2 to 3).** Simulated clock, speed controls, alerts on the timeline. Done when the heat wave plays end to end at 60x.
 5. **Polish and ship (week 3).** Motion, reduced-motion mode, accessibility pass, data-delayed state, custom domain, case study on mrkitsune.com. Done when it's live and the case study is server-rendered.
