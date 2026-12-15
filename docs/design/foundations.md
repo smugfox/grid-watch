@@ -1,6 +1,6 @@
 # Foundations
 
-Status: draft, waiting for Robin's review. Direction: C2, the rising flag (`direction.md`).
+Status: approved Dec 15, 2026. Direction: C2, the rising flag (`direction.md`).
 
 One light theme in v1. Token names describe the job, not the color, so a second theme can reuse them.
 
@@ -13,6 +13,8 @@ One light theme in v1. Token names describe the job, not the color, so a second 
 5. **Never hide a gap.** Late, missing and negative values are shown as what they are.
 
 ## 2. Color
+
+Color names here drop the `--color-` prefix. Full names are in `tokens.md`.
 
 ### Neutrals
 
@@ -105,6 +107,7 @@ WCAG 2.1 AA needs 4.5 for body text, and 3 for large text, icons and control bor
 | `on-emergency` on `emergency` | 5.7 | Pass |
 | `on-emergency` on the red reserve band | 7.7 | Pass |
 | `ink` on `delayed` stripes | 14.9 | Pass |
+| `ink-muted` on `delayed` stripes | 5.2 | Pass |
 | `line-strong` on `page` | 3.7 | Pass for controls |
 | `chart-net-demand` on `page` | 6.0 | Pass |
 | `chart-net-demand` on the reserve band | 4.8 | Pass |
@@ -136,7 +139,7 @@ WCAG 2.1 AA needs 4.5 for body text, and 3 for large text, icons and control bor
 
 | Token | Size | Line height | Weight | Use |
 | --- | --- | --- | --- | --- |
-| `text-glance` | 88px to 272px, fluid | 0.95 | 750, width 76% | The one number |
+| `text-glance` | 72px to 272px, fluid | 0.95 | 750, width 76% | The one number |
 | `text-level` | 30px to 52px, fluid | 1.1 | 700 | Normal, Tight, Emergency, Delayed |
 | `text-figure` | 32px | 1.1 | 650, width 88% | Section numbers, such as the CO2 rate |
 | `text-heading` | 22px | 1.25 | 700 | Section titles |
@@ -145,10 +148,12 @@ WCAG 2.1 AA needs 4.5 for body text, and 3 for large text, icons and control bor
 | `text-small` | 14px | 1.4 | 400 | Sources, times |
 | `text-axis` | 13px | 1.2 | 450 | Chart labels. Nothing smaller |
 
-**The glance number** is the margin, forecast capacity minus demand. Its size is `clamp(5.5rem, min(26vw, 30vh), 17rem)`: about 101px on a 390px phone and 270px on a 1440 by 900 laptop. "MW" sits beside it at a quarter of the size.
+**The glance number** is the margin, forecast capacity minus demand. Its size is `clamp(4.5rem, min(26vw, 30vh), 17rem)`: about 101px on a 390px phone and 270px on a 1440 by 900 laptop. "MW" sits beside it at a quarter of the size.
 
 - With no capacity forecast (2020 days), show demand and say so: "demand. No capacity forecast for this day."
 - With no data at all, show "No data" at `text-level` size.
+
+A number never breaks from its unit, or a time from "pm PT". Join them with non-breaking spaces.
 
 Line length: 46 characters for the reason on a phone, 70 at most on desktop.
 
@@ -197,12 +202,13 @@ Line length: 46 characters for the reason on a phone, 70 at most on desktop.
 
 ### Charts
 
-- **Axes:** ticks at 6 am, noon and 6 pm on a phone, every 3 hours on desktop. Four or five horizontal gridlines, 1px `line`, with MW labels above the line at the left. The top one carries the unit.
+- **Axes:** ticks at 6 am, noon and 6 pm on a phone, every 3 hours on desktop. Four or five horizontal gridlines, 1px `line`, with MW labels in a gutter to the left, so lines never cross them. The top one carries the unit.
 - **Baseline:** the supply mix always includes zero, drawn as a 1.5px `ink` line. The curves may start higher, since they compare lines. If so, the lowest label shows the starting value.
 - **Now:** a 1px vertical `ink` line, full height, with a 12px dot where it meets demand. Its label is the time.
 - **Past and forecast:** solid is measured, dashed is forecast. Only forecasts appear to the right of "now".
 - **Which forecast:** hour-ahead if there is one, otherwise day-ahead. The label says which.
 - **Gaps:** break the line. Never connect across missing values. Label a long gap "No data".
+- **Text size:** chart text stays at `text-axis` on every screen. Draw charts at their real pixel width, never scale the SVG down.
 - **Labels:** name lines directly. Use a legend only where direct labels don't fit.
 
 ### Sources

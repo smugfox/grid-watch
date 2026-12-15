@@ -1,17 +1,194 @@
 @import "tailwindcss";
 
 /*
-  Grid Watch tokens live here.
+  Grid Watch tokens. This file is the source of truth. docs/design/tokens.md
+  lists the same names; /foundations (dev only) shows them and flags any
+  mismatch. Rules for using them: docs/design/foundations.md.
 
-  Tailwind's default palette, fonts, shadows and radii are cleared below so
-  components can only use our own tokens. The design session (docs/design/)
-  defines the real values in @theme. Until then the app is unstyled on purpose.
+  Tailwind's own values are cleared first, so components can only use ours.
 */
-@theme {
+@theme static {
   --color-*: initial;
   --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
+  --text-shadow-*: initial;
   --radius-*: initial;
+  --blur-*: initial;
+  --perspective-*: initial;
+  --aspect-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --spacing-*: initial;
+  --spacing: initial;
+
+  /* Neutrals */
+  --color-page: #fafbf8;
+  --color-page-sunken: #edf0ec;
+  --color-ink: #101412;
+  --color-ink-muted: #55605b;
+  --color-line: #d3d9d4;
+  --color-line-strong: #7a857f;
+
+  /* Status */
+  --color-tight: #ffd02b;
+  --color-on-tight: #101412;
+  --color-emergency: #c81e1e;
+  --color-on-emergency: #ffffff;
+  --color-delayed: #e3e7e2;
+
+  /* Chart */
+  --color-chart-demand: #101412;
+  --color-chart-net-demand: #1f5ac8;
+  --color-chart-capacity: #55605b;
+  --color-chart-reserve: #dde2dd;
+  --color-chart-reserve-on-emergency: #a51616;
+  --stroke-width-demand: 4px;
+  --stroke-width-net-demand: 2px;
+  --stroke-width-forecast: 2px;
+  --stroke-width-capacity: 1.5px;
+  --dash-forecast: 6 5;
+  --dash-net-demand-on-emergency: 1 5;
+
+  /* Fuels */
+  --color-fuel-nuclear: #b8237f;
+  --color-fuel-geothermal: #965738;
+  --color-fuel-biomass: #879735;
+  --color-fuel-biogas: #314514;
+  --color-fuel-small-hydro: #32709d;
+  --color-fuel-large-hydro: #25367c;
+  --color-fuel-coal: #1f1a11;
+  --color-fuel-natural-gas: #56524a;
+  --color-fuel-other: #8c9192;
+  --color-fuel-imports: #8f5dcb;
+  --color-fuel-wind: #189f9a;
+  --color-fuel-solar: #d07c2b;
+  --color-fuel-batteries: #17772a;
+
+  /* Type */
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --text-glance: clamp(4.5rem, min(26vw, 30vh), 17rem);
+  --text-glance--line-height: 0.95;
+  --text-glance--font-weight: 750;
+  --text-glance--letter-spacing: -0.025em;
+  --text-level: clamp(1.875rem, 1.36rem + 2.1vw, 3.25rem);
+  --text-level--line-height: 1.1;
+  --text-level--font-weight: 700;
+  --text-figure: 2rem;
+  --text-figure--line-height: 1.1;
+  --text-figure--font-weight: 650;
+  --text-heading: 1.375rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--font-weight: 700;
+  --text-reason: clamp(1.125rem, 0.985rem + 0.57vw, 1.5rem);
+  --text-reason--line-height: 1.4;
+  --text-reason--font-weight: 450;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+  --text-small--font-weight: 400;
+  --text-axis: 0.8125rem;
+  --text-axis--line-height: 1.2;
+  --text-axis--font-weight: 450;
+  --stretch-glance: 76%;
+  --stretch-figure: 88%;
+  --font-weight-regular: 400;
+  --font-weight-strong: 700;
+
+  /* Space and layout */
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+  --spacing-row: 32px;
+  --spacing-target: 44px;
+  --spacing-icon-text: 16px;
+  --spacing-icon-control: 20px;
+  --spacing-icon-list: 24px;
+  --breakpoint-tablet: 45rem;
+  --breakpoint-desktop: 67.5rem;
+  --container-content: 90rem;
+  --container-reason: 46ch;
+  --container-prose: 70ch;
+  --radius-round: 9999px;
+
+  /* Motion */
+  --motion-tick: 240ms;
+  --motion-chart: 400ms;
+  --motion-raise: 600ms;
+  --motion-lower: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility stretch-* {
+  font-stretch: --value(--stretch-*);
+}
+
+/* Delayed field: stripes, so it never relies on color alone. */
+@utility bg-delayed-stripes {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-delayed) 0 10px,
+    var(--color-page) 10px 20px
+  );
+}
+
+@utility motion-tick {
+  transition: all var(--motion-tick) var(--ease-out);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility motion-chart {
+  transition: all var(--motion-chart) var(--ease-out);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility motion-raise {
+  transition: all var(--motion-raise) var(--ease-out);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility motion-lower {
+  transition: all var(--motion-lower) var(--ease-in-out);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  /* The ring takes the text color of its surface: ink, or white on red. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
 }
