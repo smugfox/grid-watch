@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/*
+  Grid Watch tokens live here.
+
+  Tailwind's default palette, fonts, shadows and radii are cleared below so
+  components can only use our own tokens. The design session (docs/design/)
+  defines the real values in @theme. Until then the app is unstyled on purpose.
+*/
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --radius-*: initial;
+}
