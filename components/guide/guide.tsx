@@ -13,7 +13,7 @@ const LEVELS = [
 ] as const;
 
 const WORDS = [
-  { name: "CAISO", text: "The California Independent System Operator. It runs the power grid for most of California." },
+  { name: "CAISO", text: "The California Independent System Operator. It runs the power grid for about 80% of California, mostly the areas served by PG&E, Southern California Edison and SDG&E. Los Angeles (LADWP), Sacramento (SMUD) and a few other areas run their own grids, so they aren't in this data. Emergencies are declared for CAISO's whole area at once, not for one region." },
   {
     name: "Megawatt (MW)",
     text: "A measure of power. Demand on this grid peaked at 32,274 MW on Jul 23, 2025, a normal summer day, and at 51,426 MW on Sep 6, 2022, in a record heat wave.",

@@ -48,7 +48,9 @@ export function Console({
       </TimeContext>
       <footer className="border-t border-line">
         <p className={`${CONTENT} py-6 text-small`}>
-          Data from the California ISO. Grid Watch is not an official CAISO product.
+          Data from the California ISO, which runs the grid for about 80% of California. Los Angeles,
+          Sacramento and a few other areas run their own grids and aren&apos;t shown here. Grid Watch is
+          not an official CAISO product.
         </p>
       </footer>
     </div>
