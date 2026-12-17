@@ -2,6 +2,7 @@
 
 import { Button } from "react-aria-components";
 import type { ReplayDayChoice } from "@/lib/grid/replay";
+import type { Alert } from "@/lib/grid/types";
 import { PlayPause } from "../icons/play-pause";
 import type { Stretch } from "../view";
 import { DayCalendar } from "./day-calendar";
@@ -18,6 +19,8 @@ export type ReplayControlsProps = {
   date: string;
   /** The level across the whole day, also what is still to come. */
   stretches: Stretch[];
+  /** The day's alerts, so the time slider can name the emergency step. */
+  alerts?: Alert[];
   playing: boolean;
   speed: Speed;
   /** The picked day is on its way. The page still shows the one before. */
@@ -58,7 +61,7 @@ export function ReplayControls(props: ReplayControlsProps) {
           <span className={`[grid-area:1/1] ${playing ? "" : "invisible"}`}>Pause</span>
         </span>
       </Button>
-      <Timeline start={start} now={now} stretches={props.stretches} loading={loading} onSeek={props.onSeek} />
+      <Timeline start={start} now={now} stretches={props.stretches} alerts={props.alerts} loading={loading} onSeek={props.onSeek} />
       <SpeedPicker speed={props.speed} onSpeed={props.onSpeed} className="col-span-full tablet:col-span-1" />
       {props.error && (
         <p role="alert" className="col-span-full text-small font-strong">

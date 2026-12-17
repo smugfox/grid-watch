@@ -58,7 +58,7 @@ export function StatusHeader({ view }: { view: View | null }) {
     <section aria-label="Grid status" className={FIELDS[level]}>
       <div className={`${CONTENT} grid gap-x-6 gap-y-6 py-6 desktop:grid-cols-12`}>
         <div className="@container min-w-0 desktop:col-span-8">
-          <p className="flex flex-wrap items-center gap-x-2 text-level">
+          <h2 className="flex flex-wrap items-center gap-x-2 text-level">
             <StatusIcon level={level} className="-ml-1 size-[1.1em] shrink-0" />
             {LEVEL_WORDS[level]}
             {/* EEA 1 fills only this flag, EEA 2 and 3 the whole page. The step says why. */}
@@ -67,7 +67,7 @@ export function StatusHeader({ view }: { view: View | null }) {
                 <span className="sr-only">, </span>step {emergencyStep(status)} of 3
               </span>
             )}
-          </p>
+          </h2>
           {value === null ? (
             <p className="my-4 text-level">No data</p>
           ) : (

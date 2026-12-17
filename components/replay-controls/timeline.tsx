@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Slider, SliderThumb, SliderTrack } from "react-aria-components";
 import { time } from "../format";
+import type { Alert } from "@/lib/grid/types";
 import type { Stretch } from "../view";
 
 const STEP_MS = 5 * 60_000;
@@ -18,6 +19,7 @@ export function Timeline({
   start: startIso,
   now,
   stretches,
+  alerts = [],
   loading = false,
   onSeek,
   className = "",
@@ -26,6 +28,8 @@ export function Timeline({
   start: string;
   now: string;
   stretches: Stretch[];
+  /** The day's alerts, to name the emergency step. */
+  alerts?: Alert[];
   loading?: boolean;
   /** `done` is false while the thumb is still held. */
   onSeek: (now: string, done: boolean) => void;
@@ -44,7 +48,8 @@ export function Timeline({
   // The slider would read out "217". Say the time and the level instead.
   const input = useRef<HTMLInputElement>(null);
   const level = stretches.find((s) => now >= s.from && now < s.to)?.level ?? "no data";
-  const spoken = `${time(now)}, ${level}`;
+  const eea = emergencyStepAt(alerts, now);
+  const spoken = `${time(now)}, ${level}${level === "emergency" && eea ? `, step ${eea} of 3` : ""}`;
   useEffect(() => input.current?.setAttribute("aria-valuetext", spoken));
 
   // The end labels step aside only when the moving time actually reaches them, measured after each move.
@@ -125,4 +130,12 @@ function clearEnds(first: HTMLElement | null, moving: HTMLElement | null, last: 
   const gap = 8;
   first.style.visibility = first.getBoundingClientRect().right + gap > m.left ? "hidden" : "";
   last.style.visibility = last.getBoundingClientRect().left - gap < m.right ? "hidden" : "";
+}
+
+/** The highest EEA step in effect at a moment, from the day's alerts. */
+function emergencyStepAt(alerts: Alert[], now: string): 1 | 2 | 3 | null {
+  const at = Date.parse(now);
+  const on = (level: Alert["level"]) =>
+    alerts.some((a) => a.level === level && Date.parse(a.start) <= at && (a.end === null || Date.parse(a.end) > at));
+  return on("eea_3") ? 3 : on("eea_2") ? 2 : on("eea_1") ? 1 : null;
 }

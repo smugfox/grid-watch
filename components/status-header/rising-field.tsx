@@ -4,7 +4,7 @@ import { animate } from "motion/mini";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionPrefs } from "../motion";
 import { LEVEL_WORDS } from "../status-chip";
-import { fillsScreen, levelWords, type View } from "../view";
+import { emergencyStep, fillsScreen, levelWords, type View } from "../view";
 
 /** How high the color stands. Late data is not a worse grid, so it neither rises nor falls. */
 function rank(view: View): number {
@@ -46,7 +46,10 @@ export function RisingField({
   if (view !== last) {
     setLast(view);
     const ran = prefs.runs && view !== null && last !== null && follows(last, view);
-    if (ran && view.status.level !== last.status.level) setNews(view);
+    // A new level, or a new emergency step: EEA 2 to 3 stays "Emergency" but must still be heard.
+    if (ran && (view.status.level !== last.status.level || emergencyStep(view.status) !== emergencyStep(last.status))) {
+      setNews(view);
+    }
     if (!ran) setChange(null);
     else if (rank(view) !== rank(last)) {
       setChange(

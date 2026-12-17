@@ -130,6 +130,7 @@ export function ReplayConsole({
       date={date}
       today={today}
       stretches={wholeDay(stored).stretches}
+      alerts={stored.alerts}
       playing={playing}
       speed={speed}
       loading={loading}
