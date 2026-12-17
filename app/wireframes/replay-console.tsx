@@ -10,7 +10,7 @@ import { MODE_HREFS } from "./links";
 import { viewAt, type StoredDay } from "./view-at";
 
 const HOUR = 60 * 60_000;
-const TICK = 500;
+const TICK = 250;
 
 /** The last 5-minute reading of the day. */
 const lastMoment = (s: StoredDay) => Date.parse(s.day.intervals[0].t) + 24 * HOUR - 5 * 60_000;
@@ -38,7 +38,7 @@ export function ReplayConsole({
   const [date, setDate] = useState(first.day.date);
   const [now, setNow] = useState(() => Date.parse(firstNow));
   const [wantsPlay, setWantsPlay] = useState(false);
-  const [speed, setSpeed] = useState<Speed>(60);
+  const [speed, setSpeed] = useState<Speed>(300);
   const [error, setError] = useState<string>();
   const request = useRef<AbortController>(null);
 

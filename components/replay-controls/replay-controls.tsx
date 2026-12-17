@@ -11,11 +11,15 @@ import type { View } from "../view";
 const BOX = "h-target border border-ink px-3";
 const STEP_MS = 5 * 60_000;
 
-export const SPEEDS = [1, 5, 15, 60] as const;
+export const SPEEDS = [60, 300, 900] as const;
 export type Speed = (typeof SPEEDS)[number];
 
-/** Says what a speed means, since "15x" alone doesn't. */
-const speedText = (s: Speed) => (s === 1 ? "1x: real time" : `${s}x: 1 hour in ${60 / s} min`);
+/** Readings come every 5 minutes, so slower than this the page looks frozen. */
+const SPEED_TEXT: Record<Speed, string> = {
+  60: "Slow: 1 hour in 1 min",
+  300: "Medium: 1 hour in 12 sec",
+  900: "Fast: 1 hour in 4 sec",
+};
 
 const inRange = (from: string, to: string) => (d: ReplayDayInfo) => d.date >= from && d.date <= to;
 /** Stress days first, starting with the heat wave. */
@@ -53,12 +57,12 @@ export function ReplayControls(props: ReplayControlsProps) {
       <div className="flex min-w-0 items-center gap-2">
         <button
           type="button"
-          className={`${BOX} w-20 shrink-0 cursor-pointer bg-ink font-strong text-page`}
+          className={`${BOX} w-24 shrink-0 cursor-pointer bg-ink font-strong text-page`}
           onClick={() => props.onPlaying(!playing)}
         >
           {playing ? "Pause" : "Play"}
         </button>
-        <Select label="Day to replay" value={date} onChange={props.onDate} className="grow desktop:w-[28vw] desktop:max-w-[432px]">
+        <Select label="Day to replay" value={date} onChange={props.onDate} className="grow desktop:w-[28vw] desktop:max-w-[27rem]">
           {GROUPS.map((g) => (
             <optgroup key={g.title} label={g.title}>
               {days.filter(g.match).map((d) => (
@@ -112,11 +116,11 @@ export function ReplayControls(props: ReplayControlsProps) {
           label="Replay speed"
           value={String(speed)}
           onChange={(v) => props.onSpeed(Number(v) as Speed)}
-          className="w-[264px]"
+          className="w-[17rem]"
         >
           {SPEEDS.map((s) => (
             <option key={s} value={s}>
-              {speedText(s)}
+              {SPEED_TEXT[s]}
             </option>
           ))}
         </Select>

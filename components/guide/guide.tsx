@@ -31,7 +31,7 @@ const WORDS = [
   },
   {
     name: "Replay",
-    text: "Plays back a past day. Drag the circle to any time. The gray part of the line is when alerts were in effect. At 60x speed, an hour of that day plays in one minute.",
+    text: "Plays back a past day. Drag the circle to any time. The gray part of the line is when alerts were in effect.",
   },
 ];
 
