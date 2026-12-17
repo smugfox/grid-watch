@@ -50,6 +50,8 @@ No muted text on yellow or red. Use full-strength text there.
 | `chart-net-demand`, forecast | `#1F5AC8` | white | 2px, dash 6 5. On red: round dots, 1 5 |
 | `chart-capacity` | `#55605B` | white | 1.5px solid step |
 | `chart-reserve` | `#DDE2DD` | `#A51616` | Band hanging below the capacity line |
+| Evening ramp | `chart-net-demand` at 18% | white at 18% | The climb itself: the area between net demand and where the climb began |
+| Margin | `ink` | white | 4px upright bar from demand to capacity at "now", labeled "7,483 MW to spare" |
 
 The reserve band explains "tight": when demand enters the band, the margin is smaller than the reserve requirement. It is pale, so the capacity line above it and a label carry the meaning.
 
@@ -148,10 +150,10 @@ WCAG 2.1 AA needs 4.5 for body text, and 3 for large text, icons and control bor
 | `text-small` | 14px | 1.4 | 400 | Sources, times |
 | `text-axis` | 13px | 1.2 | 450 | Chart labels. Nothing smaller |
 
-**The glance number** is the margin, forecast capacity minus demand. Its size is `clamp(4.5rem, min(26vw, 30vh), 17rem)`: about 101px on a 390px phone and 270px on a 1440 by 900 laptop. "MW" sits beside it at a quarter of the size.
+**The glance number** is the margin, forecast capacity minus demand. Its size is `clamp(4.5rem, min(26vw, 30vh), 17rem)`: about 101px on a 390px phone and 270px on a 1440 by 900 laptop. The unit and what it counts ("MW to spare") stack beside it at 17% of the size, with the last line on the number's baseline.
 
 - It is never wider than its column: cap it at 30% of the column's width.
-- With no capacity forecast (2020 days), show demand and say so: "demand. No capacity forecast for this day."
+- The words beside it: "MW to spare", "MW over forecast capacity" when demand is higher, or "MW in use" on days with no capacity forecast (2020), with a line saying why. The exact wording, "below forecast capacity", stays in the reason.
 - With no data at all, show "No data" at `text-level` size.
 
 A number never breaks from its unit, or a time from "pm PT". Join them with non-breaking spaces.
