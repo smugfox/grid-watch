@@ -2,6 +2,8 @@
 
 Every token in `app/globals.css`, with the same name and value. The CSS is the source of truth. If you change one, change both: `/foundations` (dev only) shows a warning when they differ.
 
+`pnpm tokens` builds this file and the CSS into `tokens/grid-watch.tokens.json` (W3C Design Tokens) and the token entries in `dsds/tokens.dsds.json`, which `/design/tokens` shows. `pnpm dsds` fails if they are out of date.
+
 Tailwind builds utilities from the names: `--color-page` gives `bg-page`, `--text-reason` gives `text-reason`, `--spacing-4` gives `p-4`. `--stretch-*` gives `stretch-*`, and `--motion-*` gives `motion-*`. Use `--dash-*` directly, as `var(--dash-forecast)`. `bg-delayed-stripes` draws the delayed field.
 
 Tailwind's own colors, type, spacing, breakpoints, radii, shadows and easings are cleared, so classes like `bg-red-500`, `p-5` or `rounded-lg` do nothing.

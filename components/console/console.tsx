@@ -1,6 +1,7 @@
 "use client";
 
 
+import Link from "next/link";
 import { memo } from "react";
 import { Curves } from "../curves/curves";
 import { Emissions } from "../emissions/emissions";
@@ -57,6 +58,11 @@ export function Console({
           <div className="flex flex-col gap-1 desktop:col-span-4 desktop:border-t desktop:border-transparent desktop:pt-3 desktop:pr-6">
             <p className="font-strong">Grid Watch</p>
             <p className="max-w-prose text-pretty">A live console for California&apos;s power grid, with replays of past emergencies.</p>
+            <p>
+              <Link href="/design" className="underline">
+                Design system
+              </Link>
+            </p>
           </div>
           <dl className="grid gap-x-6 tablet:grid-cols-3 desktop:col-span-8">
             {FOOTER_NOTES.map(([name, text]) => (

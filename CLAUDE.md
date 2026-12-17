@@ -6,6 +6,7 @@ Read before starting any phase:
 - `docs/product-brief.md`: what we're building and why
 - `docs/brief.md`: stack, architecture, phases, definition of done
 - `docs/design/`: design specs (written by the design session)
+- `dsds/`: the design system, documented in DSDS 0.25.1 (designsystemdocspec.org). This is the doc of record for tokens, foundations, components and patterns, shown at `/design`. When a component or token changes, update its DSDS entry, run `pnpm tokens` if a token changed, and keep `pnpm dsds` passing
 - `docs/data-notes.md`: what we learned about CAISO's data (written during the data spike)
 
 ## Two sessions, two roles
@@ -30,6 +31,7 @@ Read before starting any phase:
 - Status (normal / tight / emergency) always shows a one-sentence reason. Never use color alone to show status.
 - Every component handles these states: loading, normal, tight, emergency, delayed.
 - Write tests for parsers and `lib/status.ts` before building UI on them.
+- `pnpm dsds` passes: the reference DSDS validator in strict mode, plus our own checks (scripts/validate-dsds.mjs).
 - Small commits with clear messages. The git history is part of the case study.
 
 ## Writing style for UI copy and docs
