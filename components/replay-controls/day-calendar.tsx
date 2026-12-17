@@ -23,7 +23,7 @@ import { ChevronDown } from "../icons/chevron-down";
 const NOTABLE = ["2020-08-14", "2022-09-06", "2023-07-20"];
 
 const BOX =
-  "flex h-target cursor-pointer items-center border border-ink bg-page data-[hovered]:bg-page-sunken data-[pressed]:bg-page-sunken data-[disabled]:cursor-default data-[disabled]:opacity-40 outline-none data-[focus-visible]:outline-3 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ink";
+  "flex h-target cursor-pointer items-center border border-ink bg-page data-[hovered]:bg-page-sunken data-[pressed]:bg-page-sunken data-[disabled]:cursor-default data-[disabled]:opacity-40 data-[focus-visible]:outline-3 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ink";
 
 /**
  * The day to replay: any day from April 10, 2018 to today. Days with alerts or outages are
@@ -59,11 +59,13 @@ export const DayCalendar = memo(function DayCalendar({
         <span className="min-w-0 grow truncate">{label}</span>
         <CalendarIcon className="size-icon-control shrink-0" />
       </Button>
-      <Popover offset={4} placement="bottom start" className="max-w-[calc(100vw-2rem)] border border-ink bg-page p-3 text-ink">
+      <Popover offset={4} placement="bottom start" className="max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain border border-ink bg-page p-3 text-ink">
+        {/* Focus goes straight to the selected day (autoFocus), never rests on the panel. unslop-anything-ignore focus-removed */}
         <Dialog aria-label="Pick a day to replay" className="outline-none">
           {({ close }) => (
             <>
               <Calendar
+                autoFocus
                 aria-label="Day to replay"
                 value={parseDate(date)}
                 minValue={parseDate(FIRST_HISTORY_DAY)}
@@ -87,7 +89,7 @@ export const DayCalendar = memo(function DayCalendar({
                     {(d) => (
                       <CalendarCell
                         date={d}
-                        className="relative flex size-target cursor-pointer flex-col items-center justify-center outline-none data-[outside-month]:hidden data-[hovered]:bg-page-sunken data-[disabled]:cursor-default data-[disabled]:text-ink-muted data-[disabled]:line-through data-[selected]:bg-ink data-[selected]:font-strong data-[selected]:text-page data-[focus-visible]:outline-3 data-[focus-visible]:-outline-offset-3 data-[focus-visible]:outline-ink"
+                        className="relative flex size-target cursor-pointer flex-col items-center justify-center data-[outside-month]:hidden data-[hovered]:bg-page-sunken data-[disabled]:cursor-default data-[disabled]:text-ink-muted data-[disabled]:line-through data-[selected]:bg-ink data-[selected]:font-strong data-[selected]:text-page data-[focus-visible]:outline-3 data-[focus-visible]:-outline-offset-3 data-[focus-visible]:outline-ink"
                       >
                         {({ formattedDate }) => (
                           <>
@@ -112,7 +114,7 @@ export const DayCalendar = memo(function DayCalendar({
                       <li key={d.date}>
                         <Button
                           onPress={() => pick(d.date, close)}
-                          className="flex min-h-target w-full max-w-[19rem] cursor-pointer items-center text-left text-small underline outline-none data-[hovered]:bg-page-sunken data-[focus-visible]:outline-3 data-[focus-visible]:-outline-offset-3 data-[focus-visible]:outline-ink"
+                          className="flex min-h-target w-full max-w-[19rem] cursor-pointer items-center text-left text-small underline data-[hovered]:bg-page-sunken data-[focus-visible]:outline-3 data-[focus-visible]:-outline-offset-3 data-[focus-visible]:outline-ink"
                         >
                           {d.label}
                         </Button>
