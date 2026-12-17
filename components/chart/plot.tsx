@@ -8,9 +8,17 @@ import { num, time } from "../format";
  * stretched 1000 x 1000 SVG with non-scaling strokes, and every label is HTML
  * placed by percent, so text keeps its size at any width without measuring.
  */
-export type Scale = { x: (iso: string) => number; y: (v: number) => number; lo: number; hi: number };
+export type Scale = { x: (iso: string) => number; at: (iv: Interval) => number; y: (v: number) => number; lo: number; hi: number };
 
 const DAY_MS = 24 * 60 * 60_000;
+
+/** Reading a date out of text is slow, and every chart needs the same ones at every replay step. */
+const times = new WeakMap<Interval, number>();
+function timeOf(iv: Interval): number {
+  let t = times.get(iv);
+  if (t === undefined) times.set(iv, (t = Date.parse(iv.t)));
+  return t;
+}
 
 /** `lo` and `hi` snap to whole 10,000s (or `step`). x and y return percent. */
 export function makeScale(intervals: Interval[], values: number[], step = 10_000): Scale {
@@ -18,14 +26,14 @@ export function makeScale(intervals: Interval[], values: number[], step = 10_000
   const lo = Math.floor(Math.min(...values) / step) * step;
   const hi = Math.ceil(Math.max(...values) / step) * step;
   const x = scaleLinear([start, start + DAY_MS], [0, 100]).clamp(true);
-  return { x: (iso) => x(Date.parse(iso)), y: scaleLinear([lo, hi], [100, 0]), lo, hi };
+  return { x: (iso) => x(Date.parse(iso)), at: (iv) => x(timeOf(iv)), y: scaleLinear([lo, hi], [100, 0]), lo, hi };
 }
 
 /** A line that breaks at nulls instead of bridging them. */
 export const linePath = (intervals: Interval[], get: (iv: Interval) => number | null, s: Scale): string =>
   line<Interval>()
     .defined((iv) => get(iv) !== null)
-    .x((iv) => s.x(iv.t) * 10)
+    .x((iv) => s.at(iv) * 10)
     .y((iv) => s.y(get(iv) ?? 0) * 10)
     .digits(1)(intervals) ?? "";
 
@@ -33,7 +41,7 @@ export const linePath = (intervals: Interval[], get: (iv: Interval) => number | 
 export const bandPath = (intervals: Interval[], get: (iv: Interval) => [number, number] | null, s: Scale): string =>
   area<Interval>()
     .defined((iv) => get(iv) !== null)
-    .x((iv) => s.x(iv.t) * 10)
+    .x((iv) => s.at(iv) * 10)
     .y0((iv) => s.y(get(iv)?.[0] ?? 0) * 10)
     .y1((iv) => s.y(get(iv)?.[1] ?? 0) * 10)
     .digits(1)(intervals) ?? "";
