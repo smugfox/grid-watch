@@ -169,3 +169,9 @@ First version looked ahead to the end of the day and marked stress days tight fr
 Seen on the first live run: at 17:17 UTC, CAISO's current files had `Last-Modified` 17:09 and their latest reading was 17:05. So a reading is already about 12 minutes old when we fetch it. CAISO stamps a reading with the start of its 5-minute interval and publishes a few minutes after it ends, and CloudFront can hold a copy a little longer. Our shared cache adds up to 5 minutes, and the page asks once a minute.
 
 With the 15-minute rule, an ordinary day would flicker to delayed. The rule is now 20 minutes after the latest reading's time (`STALE_AFTER_MINUTES` in `lib/status.ts`). That still catches a real outage within about one missed publish. If live days still show delayed often, measure the gap between reading time and `Last-Modified` over a day before raising it again.
+
+## Capacity forecast history and the day-level index (Dec 17, 2026)
+
+- `rtm_forecast.csv` history starts on **Aug 6, 2021** (404 before, and on a few days that first month). So a day's level can come from CAISO's numbers only from then on. Earlier days, including all of 2018 to 2020, can only be tight or emergency through alerts, and we only have alerts for the stored days.
+- `rtm_forecast.csv` repeats demand and the day-ahead forecast next to capacity and the reserve requirement. That is everything `getStatus` needs, so `scripts/build-day-index.ts` reads one file per day (about 1,950 days, 1.5s apart) and writes each day's worst level to `data/day-index.json`. Stored days use their full data and curated alerts instead. `tests/day-index.test.ts` checks the one-file day gives the same level as the full day.
+- The replay calendar marks days from that file. Days after its `through` date stay unmarked until the script runs again; files are cached, so a rerun only fetches the new days.

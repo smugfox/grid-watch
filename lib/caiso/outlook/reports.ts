@@ -86,6 +86,10 @@ export const RTM_FORECAST = {
   report: "rtm_forecast",
   time: "datetime",
   columns: {
+    // Demand and its day-ahead forecast repeat demand.csv. The day-level index reads them from
+    // here so one file per day is enough; buildDay keeps taking them from demand.csv.
+    demand: col("Demand", true),
+    demandForecastDA: col("Day-ahead demand forecast", true),
     raCapacity: col("Resource adequacy capacity forecast"),
     netRaCapacity: col("Net resource adequacy capacity forecast", true),
     reserveRequirement: col("Reserve requirement", true),

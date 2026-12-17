@@ -13,7 +13,8 @@ const MIN_GAP_MS = 5_000; // OASIS asks for at least 5s between requests; use it
 let lastRequestAt = 0;
 export let networkRequests = 0;
 
-export async function cachedFetch(url: string, cacheKey: string): Promise<Uint8Array> {
+/** `minGapMs` defaults to 5s, which OASIS asks for. Today's Outlook files are static, so a shorter gap is fine. */
+export async function cachedFetch(url: string, cacheKey: string, minGapMs = MIN_GAP_MS): Promise<Uint8Array> {
   const file = path.join(CACHE_DIR, cacheKey);
   try {
     return new Uint8Array(await readFile(file));
@@ -21,7 +22,7 @@ export async function cachedFetch(url: string, cacheKey: string): Promise<Uint8A
     // not cached yet
   }
 
-  const wait = lastRequestAt + MIN_GAP_MS - Date.now();
+  const wait = lastRequestAt + minGapMs - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
 
   console.error(`  fetch ${url}`);

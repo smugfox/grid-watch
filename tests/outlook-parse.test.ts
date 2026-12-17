@@ -54,7 +54,9 @@ describe("a full past day (2022-09-06)", () => {
     expect(rows).toHaveLength(288);
     const sixOhFive = rows.find((r) => r.t === "2022-09-07T01:05:00.000Z"); // 18:05 PDT
     expect(sixOhFive).toMatchObject({ raCapacity: 46012, reserveRequirement: 3374 });
-    expect(extraColumns).toContain("Demand"); // present but read from demand.csv instead
+    // Demand is read here too, for the day-level index; the app takes it from demand.csv.
+    expect(sixOhFive?.demand).toBeGreaterThan(sixOhFive?.raCapacity ?? Infinity); // 2,322 MW over, as data-notes says
+    expect(extraColumns).toContain("Net Demand");
   });
 });
 

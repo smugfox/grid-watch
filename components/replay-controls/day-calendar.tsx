@@ -15,9 +15,23 @@ import {
   Heading,
   Popover,
 } from "react-aria-components";
+import { DAY_INDEX } from "@/lib/grid/day-index";
 import { dateLabel, FIRST_HISTORY_DAY, type ReplayDayChoice } from "@/lib/grid/replay";
 import { CalendarIcon } from "../icons/calendar";
 import { ChevronDown } from "../icons/chevron-down";
+
+/**
+ * Each day's worst level, drawn like the timeline: tight a thin bar, emergency a thicker one,
+ * both outlined, so the level reads without color.
+ */
+const MARK = {
+  tight: "h-[4px] bg-tight",
+  emergency: "h-[8px] bg-emergency",
+} as const;
+
+function LevelMark({ level, className = "" }: { level: keyof typeof MARK; className?: string }) {
+  return <span className={`block w-6 border border-current ${MARK[level]} ${className}`} aria-hidden="true" />;
+}
 
 /** The main events, offered as shortcuts under the calendar. */
 const NOTABLE = ["2020-08-14", "2022-09-06", "2023-07-20"];
@@ -46,7 +60,6 @@ export const DayCalendar = memo(function DayCalendar({
   className?: string;
 }) {
   const label = days.find((d) => d.date === date)?.label ?? dateLabel(date);
-  const stress = new Set(days.filter((d) => d.kind === "stress").map((d) => d.date));
   const notable = NOTABLE.map((n) => days.find((d) => d.date === n)).filter((d) => d !== undefined);
   const pick = (next: string, close: () => void) => {
     close();
@@ -91,20 +104,32 @@ export const DayCalendar = memo(function DayCalendar({
                         date={d}
                         className="relative flex size-target cursor-pointer flex-col items-center justify-center data-[outside-month]:hidden data-[hovered]:bg-page-sunken data-[disabled]:cursor-default data-[disabled]:text-ink-muted data-[disabled]:line-through data-[selected]:bg-ink data-[selected]:font-strong data-[selected]:text-page data-[focus-visible]:outline-3 data-[focus-visible]:-outline-offset-3 data-[focus-visible]:outline-ink"
                       >
-                        {({ formattedDate }) => (
-                          <>
-                            {formattedDate}
-                            {/* A shape, not only a color, so it reads in black and white. */}
-                            {stress.has(d.toString()) && <span className="absolute bottom-1 h-[2px] w-3 bg-current" aria-hidden="true" />}
-                          </>
-                        )}
+                        {({ formattedDate }) => {
+                          const level = DAY_INDEX.days[d.toString()];
+                          return (
+                            <>
+                              <span className="-translate-y-1">{formattedDate}</span>
+                              {level && <LevelMark level={level} className="absolute bottom-1" />}
+                            </>
+                          );
+                        }}
                       </CalendarCell>
                     )}
                   </CalendarGridBody>
                 </CalendarGrid>
               </Calendar>
+              <ul className="mt-2 flex gap-4 text-small" aria-label="Key">
+                <li className="flex items-center gap-2">
+                  <LevelMark level="tight" />
+                  Tight
+                </li>
+                <li className="flex items-center gap-2">
+                  <LevelMark level="emergency" />
+                  Emergency
+                </li>
+              </ul>
               <p className="mt-2 max-w-[19rem] text-small">
-                {"Any day from April 10, 2018, when CAISO's history starts. Underlined days had alerts or outages."}
+                {"Any day from April 10, 2018, when CAISO's history starts. Marks show each day at its worst, from CAISO's numbers since Aug 2021 and from alerts on the notable days."}
               </p>
               {notable.length > 0 && (
                 <section className="mt-3 border-t border-line pt-2" aria-label="Notable days">
