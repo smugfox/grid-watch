@@ -69,7 +69,7 @@ Units confirmed from labels in `outlook.js`: emissions in `mTCO2/h`, intensity i
 
 - New intervals appear every 5 minutes. At 10:38 am Pacific the newest fuel mix row was 10:30.
 - Served through CloudFront. No `Cache-Control` header. Responses carry `Last-Modified`, `ETag`, `Age` and `x-cache: Hit from cloudfront`. During the spike, `Age` was 24s and `Last-Modified` was current.
-- gridstatus adds a `?_=<timestamp>` cache buster because CloudFront can serve stale copies. We don't add one by default: our own 5-minute cache plus CloudFront is the polite setup. Use `Last-Modified` to show "updated x min ago" and to trigger the "data delayed" state when it's older than 15 minutes. If we ever see stale copies, add the buster.
+- gridstatus adds a `?_=<timestamp>` cache buster because CloudFront can serve stale copies. We don't add one by default: our own 5-minute cache plus CloudFront is the polite setup. Use `Last-Modified` to show "updated x min ago" and to show how fresh the files are. The "data delayed" state goes by the latest reading's time instead: see "How late live data arrives". If we ever see stale copies, add the buster.
 
 ## Live alerts API
 
@@ -145,7 +145,7 @@ The actuals (current demand, fuel mix) are telemetry and won't match OASIS marke
 
 ## Status calibration
 
-Rule (`lib/status.ts`): emergency on EEA 1 to 3; tight on Flex Alert, EEA Watch or RMO, or when the margin (RA capacity forecast minus demand) is below the reserve requirement now or forecast to be within 2 hours; delayed when demand data is missing or over 15 minutes old. Tested by `scripts/calibrate-status.ts`, which runs status at every 5-minute step of all 46 stored days.
+Rule (`lib/status.ts`): emergency on EEA 1 to 3; tight on Flex Alert, EEA Watch or RMO, or when the margin (RA capacity forecast minus demand) is below the reserve requirement now or forecast to be within 2 hours; delayed when demand data is missing or its latest reading is over 20 minutes old (raised from 15 on Dec 17, see "How late live data arrives"). Tested by `scripts/calibrate-status.ts`, which runs status at every 5-minute step of all 46 stored days.
 
 Results, Dec 15, 2026:
 
@@ -163,3 +163,9 @@ First version looked ahead to the end of the day and marked stress days tight fr
 ## Storage
 
 46 days in `data/replay/` take 6.8 MB (about 150 KB per day, uncompressed). Served gzipped and prerendered. If the repo or payload gets heavy, switch to a columnar layout (one array per field), which should cut it by about two thirds.
+
+## How late live data arrives (Dec 17, 2026)
+
+Seen on the first live run: at 17:17 UTC, CAISO's current files had `Last-Modified` 17:09 and their latest reading was 17:05. So a reading is already about 12 minutes old when we fetch it. CAISO stamps a reading with the start of its 5-minute interval and publishes a few minutes after it ends, and CloudFront can hold a copy a little longer. Our shared cache adds up to 5 minutes, and the page asks once a minute.
+
+With the 15-minute rule, an ordinary day would flicker to delayed. The rule is now 20 minutes after the latest reading's time (`STALE_AFTER_MINUTES` in `lib/status.ts`). That still catches a real outage within about one missed publish. If live days still show delayed often, measure the gap between reading time and `Last-Modified` over a day before raising it again.

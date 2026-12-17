@@ -160,6 +160,12 @@ describe("getStatus", () => {
     expect(s.reason).toBe("CAISO data is 25 minutes behind. Last update 4:15 pm PT.");
   });
 
+  it("not delayed at 18 minutes: readings arrive about 12 minutes old", () => {
+    const s = getStatus(day([{}, {}, {}, {}]), [], "2022-09-06T23:33:00.000Z"); // latest 4:15, now 4:33
+    expect(s.dataDelayed).toBe(false);
+    expect(s.level).not.toBe("delayed");
+  });
+
   it("still escalates on alerts when data is late", () => {
     const eea = alert("eea_2", "EEA 2", "2022-09-06T23:00:00.000Z", "2022-09-07T04:00:00.000Z");
     const s = getStatus(day([{}, {}, {}, {}]), [eea], "2022-09-06T23:40:00.000Z");

@@ -47,7 +47,7 @@ type Status = {
   reserveRequirement: number | null;
   tightestAt: string | null;   // when the forecast margin is smallest later today
   activeAlerts: Alert[];       // most severe first
-  dataDelayed: boolean;        // true if data is over 15 minutes old (alerts can still escalate)
+  dataDelayed: boolean;        // true if data is over 20 minutes old (alerts can still escalate)
 };
 
 type GridDay = {

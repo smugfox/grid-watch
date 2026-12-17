@@ -136,7 +136,7 @@ Store times in UTC. Display in Pacific time, always labeled.
 - **Emergency:** EEA 1, 2, or 3 in effect.
 - **Tight:** Flex Alert, EEA Watch or RMO in effect, or the margin (CAISO's resource adequacy capacity forecast minus demand) is below the reserve requirement now or forecast to be within 2 hours.
 - **Normal:** none of the above. A shortfall forecast further out is named in the reason.
-- **Delayed:** no demand data, or the latest is over 15 minutes old.
+- **Delayed:** no demand data, or the latest reading is over 20 minutes old.
 - Every status shows its reason in one sentence. No status change without a stated reason.
 - Never use color alone; status always has a label and an icon.
 

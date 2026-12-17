@@ -9,7 +9,7 @@
  *   requirement now, or is forecast to drop below it within 2 hours.
  *   A shortfall forecast further out keeps the level normal but is named
  *   in the reason, so mornings stay calm without hiding the evening risk.
- * - Delayed: no demand data, or the latest is over 15 minutes old.
+ * - Delayed: no demand data, or the latest reading is over 20 minutes old.
  *   Alerts still escalate a delayed status.
  * - Normal: none of the above.
  */
@@ -39,7 +39,8 @@ export type Status = {
   dataDelayed: boolean;
 };
 
-export const STALE_AFTER_MINUTES = 15;
+/** Minutes after a reading's time before data counts as late. Readings arrive about 5 to 12 minutes old, and our cache adds up to 5. See docs/data-notes.md. */
+export const STALE_AFTER_MINUTES = 20;
 /** How far ahead a forecast shortfall turns the level to tight. */
 export const LOOKAHEAD_MINUTES = 120;
 

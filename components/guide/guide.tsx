@@ -9,7 +9,7 @@ const LEVELS = [
     text: "Spare power is running low, or will be within 2 hours, or CAISO has put out an early warning.",
   },
   { level: "emergency", name: "Emergency", text: "CAISO has declared an energy emergency: EEA 1, 2 or 3." },
-  { level: "delayed", name: "Delayed", text: "CAISO's numbers are over 15 minutes old. The grid itself may be fine." },
+  { level: "delayed", name: "Delayed", text: "CAISO's numbers are over 20 minutes old. The grid itself may be fine." },
 ] as const;
 
 const WORDS = [
