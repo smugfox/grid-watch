@@ -1,6 +1,6 @@
 # Status flag and curves
 
-Status: first finished version, Dec 17, 2026. Waiting for Robin's review. No motion yet.
+Status: first finished version, Dec 17, 2026. Waiting for Robin's review. Motion rules are in `foundations.md`, section 8.
 
 Components: `components/status-header/`, `components/curves/`, `components/chart/plot.tsx`.
 
@@ -45,4 +45,4 @@ The line shows the level across the whole day: thin yellow for tight, taller red
 
 ## Next
 
-Motion. The rising flag is built (`components/status-header/rising-field.tsx`, rules in `foundations.md` section 8). Ticking numbers and charts come after Robin has seen it.
+Motion. The rising flag is built (`components/status-header/rising-field.tsx`, rules in `foundations.md` section 8). Numbers count (`components/ticking.tsx`) and charts glide (`components/chart/glide.ts`). Waiting for Robin's review.

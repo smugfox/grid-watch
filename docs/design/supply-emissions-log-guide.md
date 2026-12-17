@@ -1,6 +1,6 @@
 # Supply mix, emissions, event log and guide
 
-Status: first finished version, Dec 17, 2026. Waiting for Robin's review. No motion yet.
+Status: first finished version, Dec 17, 2026. Waiting for Robin's review. Motion rules are in `foundations.md`, section 8.
 
 Components: `components/supply-mix/`, `components/emissions/`, `components/event-log/`, `components/guide/`, `components/status-chip.tsx`.
 

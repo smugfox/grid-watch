@@ -236,12 +236,12 @@ The page always says it is not an official CAISO product.
 
 `ease-out` is `cubic-bezier(0.2, 0, 0, 1)`. `ease-in-out` is `cubic-bezier(0.4, 0, 0.2, 1)`.
 
-- **A tick** means new data arrived. Only changed numbers move.
+- **A tick** means new data arrived. The big number, "In use", "Forecast peak" and the emissions figure count to their new value. Numbers in sentences and tables change at once. When "to spare" becomes "over", the count starts from zero.
 - **A rising field** means things got worse. It fills from the bottom edge up, once. For EEA 2 and 3 it starts at the bottom of the screen and covers the chart too.
 - **A sinking field** means things eased. The color goes back down the way it came, faster than it rose.
 - **Only time moves the field.** It moves live and while replay plays. Dragging, picking a time or a day, and opening the page change it at once.
 - Late data is not a worse grid, so delayed neither rises nor sinks.
-- **The marker moving** means time passed. In replay it moves at a steady speed.
+- **The marker moving** means time passed. The lines extend with it. In replay it moves at a steady speed, and each move takes a second at most. If the axis changes, everything moves to the new axis at once.
 - Nothing loops, pulses, shakes or flashes, even in an emergency.
 - The old page and the new page are both drawn in full, and only the edge between them moves. Text is always on its own color, so it never crosses a low-contrast moment.
 

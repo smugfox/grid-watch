@@ -1,6 +1,6 @@
 # Replay controls
 
-Status: first finished version, Dec 17, 2026. Waiting for Robin's review. No motion yet.
+Status: first finished version, Dec 17, 2026. Waiting for Robin's review. Motion rules are in `foundations.md`, section 8.
 
 Components: `components/replay-controls/`. Built on React Aria Components.
 
@@ -60,5 +60,7 @@ What to keep when wiring the real page:
 - **Redraw per reading, not per tick.** The clock ticks 4 times a second, but readings come every 5 minutes. Build the view from the clock rounded down to 5 minutes, and wrap the sections in `memo`.
 - **The slider goes first.** The view follows the clock through `useDeferredValue`, so a slow phone skips steps instead of making the circle wait.
 - **Reuse the stored readings.** The charts remember work per interval object. Pass past intervals through as they are. Copying them on every step throws that away.
+- **Say how time runs.** Wrap the sections in `TimeContext` (`components/motion.ts`): `runs` is true when live or playing and the slider is free, and `pace` is the seconds between readings in replay. Keep the same object until one of them changes. Nothing moves without it.
+- **Motion adds a little.** Playing now keeps the processor 6% busy at Medium and 13% at Fast, with no late frames on the slowed phone. Dragging costs the same as before, because nothing glides or counts during a drag.
 - **Render the controls once.** The same element is fixed to the bottom on a phone and sits in the bar on desktop.
-- **Download:** the replay page is about 230 KB of compressed script. The largest file, 95 KB, loads only on this page and includes React Aria. Live mode doesn't need the controls, so load them only in replay.
+- **Download:** the replay page is about 240 KB of compressed script. The largest file, 95 KB, loads only on this page and includes React Aria. Live mode doesn't need the controls, so load them only in replay.
