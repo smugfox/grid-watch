@@ -1,10 +1,12 @@
 import type { Interval } from "@/lib/grid/types";
+import { alertMeaning } from "../alerts";
 import { bandPath, GUTTER, linePath, makeScale, Plot, PlotLabel } from "../chart/plot";
 import { mw, time, timeRange } from "../format";
 import { LoadingBlock, NoData, Section } from "../section";
 import { fillsScreen, type View } from "../view";
 import { eveningRamp } from "./ramp";
 
+const RAMP_OPACITY = 0.1;
 const HEIGHT = "h-[260px] desktop:h-[340px]";
 const demandForecast = (iv: Interval) => iv.demandForecastHA ?? iv.demandForecastDA;
 
@@ -46,6 +48,12 @@ export function Curves({ view }: { view: View | null }) {
   const hasCapacity = iv.some((i) => i.raCapacity !== null);
   const hasNetForecast = iv.some((i) => i.netDemandForecast !== null);
   const ramp = eveningRamp(iv, asOf);
+  const rows = Math.min(3, view.alertsInDay);
+  const demandDash = { strokeWidth: "var(--stroke-width-forecast)", strokeDasharray: "var(--dash-forecast)" };
+  const netDash = {
+    strokeWidth: "var(--stroke-width-forecast)",
+    strokeDasharray: onRed ? "var(--dash-net-demand-on-emergency)" : "var(--dash-forecast)",
+  };
 
   // Names sit at the left, over the quiet night hours, where no lines cross.
   const night = iv.slice(0, Math.floor(iv.length * 0.22));
@@ -60,13 +68,17 @@ export function Curves({ view }: { view: View | null }) {
       help={hasCapacity ? HELP : HELP_NO_CAPACITY}
       source={`Source: CAISO Today's Outlook, ${time(asOf)}`}
       aside={
-        ramp && (
-          <p className="text-small">
-            <span className="font-strong">Evening ramp</span>: net demand rises {mw(ramp.rise)},{" "}
-            {timeRange(ramp.from, ramp.to)}
-            {ramp.forecast && " (forecast)"}
-          </p>
-        )
+        <p className="min-h-[2lh] basis-full text-small tablet:min-h-0 desktop:basis-auto">
+          <span className="font-strong">Evening ramp</span>:{" "}
+          {ramp ? (
+            <>
+              net demand rises {mw(ramp.rise)}, {timeRange(ramp.from, ramp.to)}
+              {ramp.forecast && " (forecast)"}
+            </>
+          ) : (
+            "no forecast for this day"
+          )}
+        </p>
       }
     >
       <Plot
@@ -107,7 +119,7 @@ export function Curves({ view }: { view: View | null }) {
           <path
             d={`M${s.x(ramp.from) * 10} 0V1000H${s.x(ramp.to) * 10}V0Z`}
             fill="currentColor"
-            fillOpacity={0.05}
+            fillOpacity={RAMP_OPACITY}
           />
         )}
         <path
@@ -135,10 +147,7 @@ export function Curves({ view }: { view: View | null }) {
           d={linePath(future, (i) => i.netDemandForecast, s)}
           stroke={color("net-demand")}
           strokeLinecap={onRed ? "round" : "butt"}
-          style={{
-            strokeWidth: "var(--stroke-width-forecast)",
-            strokeDasharray: onRed ? "var(--dash-net-demand-on-emergency)" : "var(--dash-forecast)",
-          }}
+          style={netDash}
         />
         <path
           d={linePath(iv, (i) => i.demand, s)}
@@ -148,26 +157,67 @@ export function Curves({ view }: { view: View | null }) {
         <path
           d={linePath(future, demandForecast, s)}
           stroke={color("demand")}
-          style={{ strokeWidth: "var(--stroke-width-forecast)", strokeDasharray: "var(--dash-forecast)" }}
+          style={demandDash}
         />
       </Plot>
 
-      {alerts.length > 0 && (
-        <div className={`${GUTTER} flex flex-col gap-3 text-axis`}>
-          <h3 className="font-strong">When each alert {mode === "live" ? "is" : "was"} in effect</h3>
-          {alerts.slice(0, 3).map((a) => {
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-small tablet:flex tablet:flex-wrap tablet:gap-x-6">
+        <Key name="Demand">
+          <path d="M0 8H32" stroke={color("demand")} style={{ strokeWidth: "var(--stroke-width-demand)" }} />
+        </Key>
+        <Key name="Demand forecast">
+          <path d="M0 8H32" stroke={color("demand")} style={demandDash} />
+        </Key>
+        <Key name="Net demand">
+          <path d="M0 8H32" stroke={color("net-demand")} style={{ strokeWidth: "var(--stroke-width-net-demand)" }} />
+        </Key>
+        {hasNetForecast && (
+          <Key name="Net demand forecast">
+            <path d="M0 8H32" stroke={color("net-demand")} strokeLinecap={onRed ? "round" : "butt"} style={netDash} />
+          </Key>
+        )}
+        {hasCapacity && (
+          <>
+            <Key name="Forecast capacity">
+              <path d="M0 8H32" stroke={color("capacity")} style={{ strokeWidth: "var(--stroke-width-capacity)" }} />
+            </Key>
+            <Key name="Reserves to keep">
+              <path d="M0 2H32V14H0Z" fill={reserve} />
+            </Key>
+          </>
+        )}
+        <Key name="Evening ramp">
+          <path d="M0 2H32V14H0Z" fill="currentColor" fillOpacity={RAMP_OPACITY} />
+        </Key>
+      </ul>
+      {!hasCapacity && <p className="text-small">No capacity or net demand forecast for this day.</p>}
+
+      {rows > 0 && (
+        <div className={`${GUTTER} mt-3 text-axis`}>
+          <h3 className="pb-2 font-strong">When each alert {mode === "live" ? "is" : "was"} in effect</h3>
+          {/* One slot per alert, filled or not, so the page stays put as alerts start. */}
+          {Array.from({ length: rows }, (_, n) => {
+            const a = alerts[n];
+            if (!a) {
+              return (
+                <div key={n} className="h-16">
+                  {n === 0 && "None yet"}
+                </div>
+              );
+            }
             const from = s.x(a.start);
             const to = a.end ? s.x(a.end) : 100;
-            // The name sits on its bar, lined up with whichever end leaves it room.
-            const side = to > 50 ? { right: `${100 - to}%` } : { left: `${from}%` };
+            // The text sits on its bar, lined up with whichever end leaves it room.
+            const side = to > 50 ? { right: `${100 - to}%`, textAlign: "right" as const } : { left: `${from}%` };
             return (
-              <div key={a.id} className="relative h-8">
+              <div key={a.id} className="relative h-16">
                 <p className="absolute top-0 whitespace-nowrap" style={side}>
-                  {a.label}
+                  <span className="font-strong">{a.label}</span>
                   <span className="hidden tablet:inline">, {timeRange(a.start, a.end)}</span>
+                  <span className="block">{alertMeaning(a)}</span>
                 </p>
                 <div
-                  className="absolute bottom-0 h-2 bg-current"
+                  className="absolute bottom-4 h-2 bg-current"
                   style={{ left: `${from}%`, width: `${to - from}%` }}
                 />
               </div>
@@ -175,13 +225,18 @@ export function Curves({ view }: { view: View | null }) {
           })}
         </div>
       )}
-
-      <ul className="flex flex-wrap gap-x-6 gap-y-1 text-small">
-        <li>Solid: measured</li>
-        <li>{onRed && hasNetForecast ? "Dashed and dotted" : "Dashed"}: hour-ahead forecast</li>
-        <li>{hasCapacity ? "Band under capacity: reserves CAISO must hold" : "No capacity forecast for this day"}</li>
-        {!hasNetForecast && <li>No net demand forecast for this day</li>}
-      </ul>
     </Section>
+  );
+}
+
+/** One entry of the chart key: a small sample of the mark, then its name. */
+function Key({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <li className="flex items-center gap-2">
+      <svg viewBox="0 0 32 16" fill="none" className="h-4 w-8 shrink-0" aria-hidden="true">
+        {children}
+      </svg>
+      {name}
+    </li>
   );
 }

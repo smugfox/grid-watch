@@ -33,8 +33,8 @@ const shortDayFormat = new Intl.DateTimeFormat("en-US", {
 export const day = (iso: string) => dayFormat.format(new Date(iso));
 const shortDay = (iso: string) => shortDayFormat.format(new Date(iso));
 
-/** 52.3 -> "52%", 0.4 -> "under 1%" */
+/** 52.3 -> "52%", 0.4 -> "<1%" */
 export const share = (part: number, total: number) => {
   const p = (part / total) * 100;
-  return p > 0 && p < 1 ? "under 1%" : `${Math.round(p)}%`;
+  return p > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`;
 };

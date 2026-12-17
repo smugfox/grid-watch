@@ -31,26 +31,32 @@ export function viewAt(
     now,
     status,
     alerts: [...status.activeAlerts, ...ended],
-    moments: momentsSoFar(day, alerts, now, levelChanges(stored)),
+    alertsInDay: mode === "replay" ? stored.alerts.length : alerts.length,
+    longestReasons: mode === "replay" ? wholeDay(stored).longestReasons : undefined,
+    moments: momentsSoFar(day, alerts, now, wholeDay(stored).changes),
   };
 }
 
-const changesByDay = new WeakMap<StoredDay, Moment[]>();
+type WholeDay = { changes: Moment[]; longestReasons: string[] };
+const wholeDays = new WeakMap<StoredDay, WholeDay>();
 
 /** Worked out once per day, so moving the slider stays quick. */
-function levelChanges(stored: StoredDay): Moment[] {
-  const cached = changesByDay.get(stored);
+function wholeDay(stored: StoredDay): WholeDay {
+  const cached = wholeDays.get(stored);
   if (cached) return cached;
   const changes: Moment[] = [];
+  const longest = new Map<string, string>();
   let level: string | null = null;
   for (const i of stored.day.intervals) {
     if (i.demand === null) continue;
-    const next = getStatus(stored.day, stored.alerts, i.t).level;
+    const { level: next, reason } = getStatus(stored.day, stored.alerts, i.t);
+    if (reason.length > (longest.get(next)?.length ?? 0)) longest.set(next, reason);
     if (level !== null && next !== level) changes.push({ t: i.t, text: `Status changed from ${level} to ${next}` });
     level = next;
   }
-  changesByDay.set(stored, changes);
-  return changes;
+  const result = { changes, longestReasons: [...longest.values()] };
+  wholeDays.set(stored, result);
+  return result;
 }
 
 const allNull = <K extends string>(r: Record<K, number | null>) =>

@@ -13,6 +13,10 @@ export type View = {
   status: Status;
   /** Alerts that are known at `now`: active, ended, or (live only) upcoming. */
   alerts: Alert[];
+  /** How many alerts the whole day has. Replay keeps room for them, so the page doesn't jump when one starts. */
+  alertsInDay: number;
+  /** Replay only: the longest reason at each level of the day, to keep room for them. */
+  longestReasons?: string[];
   /** Notable moments up to `now`, oldest first. */
   moments: Moment[];
 };

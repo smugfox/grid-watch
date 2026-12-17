@@ -135,7 +135,7 @@ function FuelList({ rows, total }: { rows: Row[]; total: number }) {
                   {r.name}
                 </span>
               </th>
-              <td className="text-right">
+              <td className="whitespace-nowrap text-right">
                 {word && `${word}, `}
                 {r.value === null ? "No data" : num(r.value)}
               </td>
