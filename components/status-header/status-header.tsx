@@ -5,7 +5,7 @@ import { day, keepTogether, mw, num, time, timeRange } from "../format";
 import { StatusIcon } from "../icons/status-icon";
 import { CONTENT } from "../section";
 import type { View } from "../view";
-import { Comparison } from "./comparison";
+import { Fullness } from "./fullness";
 
 const WORDS: Record<StatusLevel, string> = {
   normal: "Normal",
@@ -171,19 +171,19 @@ function helpFor(value: number | null, headroom: number | null): string {
     : "More power is in use than CAISO expected to have. Here, bigger is worse.";
 }
 
-/** The alerts in effect. With none, the space goes to a comparison that gives the number a scale. */
+/** The alerts in effect. With none, the space shows how full the grid is. */
 function ActiveAlerts({ view }: { view: View }) {
   const { mode } = view;
   const alerts: Alert[] = view.status.activeAlerts;
   const keepRoom = mode === "replay" && view.alertsInDay > 0;
   const hidden = (shown: number) => alerts.length - shown;
   return (
-    <div className={keepRoom ? "min-h-[10lh] desktop:min-h-[14lh]" : ""}>
+    <div className={keepRoom ? "min-h-[12lh] desktop:min-h-[14lh]" : ""}>
       <h2 className="font-strong">Alerts</h2>
       {alerts.length === 0 ? (
         <>
           <p>None in effect</p>
-          <Comparison view={view} />
+          <Fullness view={view} />
         </>
       ) : (
         <>
