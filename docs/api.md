@@ -39,6 +39,16 @@ Past days for replay, read from committed files in `data/replay/`. `/api/replay`
 
 Replay computes status in the client for the simulated time with the same `getStatus(day, alerts, now)` used live, so live and replay behave the same.
 
+## `GET /api/day-levels/{YYYY-MM}`
+
+The worst level of each day in that month that `data/day-index.json` doesn't cover yet, up to yesterday, from CAISO's numbers alone. Only tight and emergency days are listed.
+
+```ts
+{ days: Record<string, "tight" | "emergency">, complete: boolean }
+```
+
+`complete: false` means CAISO didn't answer for some day; the response isn't cached, so the next request retries it. A finished month is cached for a year, the current one for an hour.
+
 ## Shapes
 
 ```ts

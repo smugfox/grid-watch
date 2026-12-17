@@ -8,6 +8,7 @@
  */
 import { z } from "zod";
 import indexFile from "@/data/day-index.json";
+import { addDays } from "../caiso/time";
 import { dayLevels } from "./moments";
 import type { Alert, GridDay } from "./types";
 
@@ -25,4 +26,13 @@ export const DAY_INDEX = indexSchema.parse(indexFile);
 export function worstLevel(day: GridDay, alerts: Alert[]): DayLevel | null {
   const levels = new Set(dayLevels(day, alerts).stretches.map((s) => s.level));
   return levels.has("emergency") ? "emergency" : levels.has("tight") ? "tight" : null;
+}
+
+/** The days of a month ("YYYY-MM") that the index doesn't cover yet, up to yesterday. */
+export function daysToWorkOut(month: string, today: string, index = DAY_INDEX): string[] {
+  const out: string[] = [];
+  for (let d = `${month}-01`; d.startsWith(month); d = addDays(d, 1)) {
+    if (d > index.through && d >= index.from && d < today) out.push(d);
+  }
+  return out;
 }

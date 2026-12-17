@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { dayFromRtm } from "@/lib/grid/day-from-rtm";
-import { DAY_INDEX, worstLevel } from "@/lib/grid/day-index";
+import { DAY_INDEX, daysToWorkOut, worstLevel } from "@/lib/grid/day-index";
 import { storedDay } from "./helpers/days";
 
 describe("worstLevel", () => {
@@ -34,5 +34,22 @@ describe("DAY_INDEX", () => {
     expect(DAY_INDEX.days["2022-09-06"]).toBe("emergency");
     expect(DAY_INDEX.days["2020-08-14"]).toBe("emergency");
     expect(DAY_INDEX.days["2025-07-23"]).toBeUndefined();
+  });
+});
+
+describe("daysToWorkOut", () => {
+  const index = { from: "2021-08-06", through: "2026-12-16", days: {} };
+
+  it("lists only days after the index and before today", () => {
+    expect(daysToWorkOut("2026-12", "2026-12-20", index)).toEqual(["2026-12-17", "2026-12-18", "2026-12-19"]);
+  });
+
+  it("is empty for a month the index covers, and for today", () => {
+    expect(daysToWorkOut("2026-11", "2026-12-20", index)).toEqual([]);
+    expect(daysToWorkOut("2026-12", "2026-12-17", index)).toEqual([]);
+  });
+
+  it("runs to the month's last day", () => {
+    expect(daysToWorkOut("2027-02", "2027-03-05", index)).toHaveLength(28);
   });
 });

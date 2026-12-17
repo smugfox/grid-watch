@@ -1,7 +1,8 @@
 "use client";
 
 import { parseDate } from "@internationalized/date";
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
+import { z } from "zod";
 import {
   Button,
   Calendar,
@@ -15,7 +16,7 @@ import {
   Heading,
   Popover,
 } from "react-aria-components";
-import { DAY_INDEX } from "@/lib/grid/day-index";
+import { DAY_INDEX, type DayLevel } from "@/lib/grid/day-index";
 import { dateLabel, FIRST_HISTORY_DAY, type ReplayDayChoice } from "@/lib/grid/replay";
 import { CalendarIcon } from "../icons/calendar";
 import { ChevronDown } from "../icons/chevron-down";
@@ -31,6 +32,35 @@ const MARK = {
 
 function LevelMark({ level, className = "" }: { level: keyof typeof MARK; className?: string }) {
   return <span className={`block w-6 border border-current ${MARK[level]} ${className}`} aria-hidden="true" />;
+}
+
+const monthSchema = z.object({ days: z.record(z.string(), z.enum(["tight", "emergency"])) });
+
+/** Months already fetched this visit. */
+const fetched = new Map<string, Record<string, DayLevel>>();
+
+/**
+ * Marks for a month newer than data/day-index.json, from /api/day-levels. Older months come
+ * from the index alone, with no request.
+ */
+function useMonthLevels(month: string): Record<string, DayLevel> {
+  const [, rerender] = useState(0);
+  const needed = `${month}-31` > DAY_INDEX.through;
+  useEffect(() => {
+    if (!needed || fetched.has(month)) return;
+    let live = true;
+    fetch(`/api/day-levels/${month}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((body) => {
+        fetched.set(month, monthSchema.parse(body).days);
+        if (live) rerender((n) => n + 1);
+      })
+      .catch(() => {}); // Marks are extra: without them the calendar still works.
+    return () => {
+      live = false;
+    };
+  }, [month, needed]);
+  return fetched.get(month) ?? {};
 }
 
 /** The main events, offered as shortcuts under the calendar. */
@@ -60,6 +90,10 @@ export const DayCalendar = memo(function DayCalendar({
   className?: string;
 }) {
   const label = days.find((d) => d.date === date)?.label ?? dateLabel(date);
+  // The month on show. It starts at the chosen day's month whenever the day changes.
+  const [shown, setShown] = useState({ for: date, month: date.slice(0, 7) });
+  const month = shown.for === date ? shown.month : date.slice(0, 7);
+  const recent = useMonthLevels(month);
   const notable = NOTABLE.map((n) => days.find((d) => d.date === n)).filter((d) => d !== undefined);
   const pick = (next: string, close: () => void) => {
     close();
@@ -84,6 +118,7 @@ export const DayCalendar = memo(function DayCalendar({
                 minValue={parseDate(FIRST_HISTORY_DAY)}
                 maxValue={today ? parseDate(today) : undefined}
                 onChange={(d) => pick(d.toString(), close)}
+                onFocusChange={(d) => setShown({ for: date, month: d.toString().slice(0, 7) })}
               >
                 <header className="mb-2 flex items-center gap-2">
                   <Button slot="previous" aria-label="Previous month" className={`${BOX} w-target justify-center`}>
@@ -105,7 +140,7 @@ export const DayCalendar = memo(function DayCalendar({
                         className="relative flex size-target cursor-pointer flex-col items-center justify-center data-[outside-month]:hidden data-[hovered]:bg-page-sunken data-[disabled]:cursor-default data-[disabled]:text-ink-muted data-[disabled]:line-through data-[selected]:bg-ink data-[selected]:font-strong data-[selected]:text-page data-[focus-visible]:outline-3 data-[focus-visible]:-outline-offset-3 data-[focus-visible]:outline-ink"
                       >
                         {({ formattedDate }) => {
-                          const level = DAY_INDEX.days[d.toString()];
+                          const level = DAY_INDEX.days[d.toString()] ?? recent[d.toString()];
                           return (
                             <>
                               <span className="-translate-y-1">{formattedDate}</span>
