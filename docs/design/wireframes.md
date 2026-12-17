@@ -13,7 +13,8 @@ The page answers three questions in order: is the grid okay, what is making it s
 3. **Today's curves.** Why the margin is what it is.
 4. **Supply mix, with emissions beside it.** What is meeting demand, and what that emits.
 5. **Event log.** How the day got here.
-6. **Footer.** Sources, and "Not an official CAISO product."
+6. **How to read this page.** Plain meanings for the levels, words and alerts.
+7. **Footer.** Sources, and "Not an official CAISO product."
 
 Curves come before supply because the margin in the flag is the gap between two lines on that chart. The log comes last because it explains the past, not the present.
 
@@ -117,6 +118,12 @@ Supply, emissions and the log stay on light panels in every state.
 - A high or low is listed only if it was set after 8 am and the latest reading isn't still setting it. Otherwise every night would log a "record".
 - It never shows something that hasn't happened yet at the current clock, live or in replay.
 
+**Help for people new to the grid**
+- Robin's first look at the wireframes showed the page assumed too much. Most visitors won't know what net demand or EEA means.
+- Every section has one plain line under its title that says how to read it. It is always visible, never in a tooltip.
+- The flag explains the big number, then links to "How to read this page".
+- The guide is the last section and always open, so it can be searched and linked to. Alert meanings are simplified from CAISO's Emergency Notifications fact sheet, August 2023.
+
 ## Live and replay
 
 | | Live | Replay |
@@ -149,4 +156,4 @@ One line at the bottom of each section, never in a tooltip.
 
 ## What the drawings cover
 
-Six sections in six states: loading, normal, tight, emergency, delayed, and emergency with no capacity data. Then the full page in each state at desktop and phone width, with live next to replay.
+The guide, and six sections in six states: loading, normal, tight, emergency, delayed, and emergency with no capacity data. Then the full page in each state at desktop and phone width, with live next to replay.
