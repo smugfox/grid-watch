@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Slider, SliderThumb, SliderTrack } from "react-aria-components";
 import { time } from "../format";
 import type { Stretch } from "../view";
@@ -46,6 +46,17 @@ export function Timeline({
   const level = stretches.find((s) => now >= s.from && now < s.to)?.level ?? "no data";
   const spoken = `${time(now)}, ${level}`;
   useEffect(() => input.current?.setAttribute("aria-valuetext", spoken));
+
+  // The end labels step aside only when the moving time actually reaches them, measured after each move.
+  const first = useRef<HTMLSpanElement>(null);
+  const moving = useRef<HTMLSpanElement>(null);
+  const last = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => clearEnds(first.current, moving.current, last.current));
+  useEffect(() => {
+    const onResize = () => clearEnds(first.current, moving.current, last.current);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   return (
     <Slider
@@ -93,15 +104,25 @@ export function Timeline({
         </SliderTrack>
       </div>
       <div className="pointer-events-none relative flex justify-between text-axis" aria-hidden="true">
-        <span className={at < 30 ? "invisible" : ""}>12 am</span>
+        <span ref={first}>12 am</span>
         <span
+          ref={moving}
           className="absolute font-strong whitespace-nowrap"
           style={{ left: `${at}%`, transform: `translateX(-${at}%)` }}
         >
           {loading ? "Loading" : time(now)}
         </span>
-        <span className={at > 70 ? "invisible" : ""}>12 am</span>
+        <span ref={last}>12 am</span>
       </div>
     </Slider>
   );
+}
+
+/** Hides an end label while the moving time sits on it or within 8px of it. */
+function clearEnds(first: HTMLElement | null, moving: HTMLElement | null, last: HTMLElement | null) {
+  if (!first || !moving || !last) return;
+  const m = moving.getBoundingClientRect();
+  const gap = 8;
+  first.style.visibility = first.getBoundingClientRect().right + gap > m.left ? "hidden" : "";
+  last.style.visibility = last.getBoundingClientRect().left - gap < m.right ? "hidden" : "";
 }
