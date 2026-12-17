@@ -1,6 +1,6 @@
 # Wireframes: information architecture
 
-Status: order approved Dec 15, 2026. Drawn at `/wireframes` (dev only), waiting for Robin's review.
+Status: approved by Robin, Dec 17, 2026. Drawn at `/wireframes` (dev only).
 
 ## The idea
 
