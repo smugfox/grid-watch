@@ -1,22 +1,15 @@
 import type { Co2Source } from "@/lib/grid/types";
 import { linePath, makeScale, Plot } from "../chart/plot";
 import { num, time } from "../format";
-import { LoadingBlock, NoData, Section } from "../section";
+import { Figure, LoadingBlock, NoData, Section } from "../section";
 import type { View } from "../view";
 
 const HEIGHT = "h-[260px]";
 
-/** Fixed order, usually largest first. */
-const SOURCES: { key: Co2Source; name: string }[] = [
-  { key: "naturalGas", name: "Natural gas" },
-  { key: "imports", name: "Imports" },
-  { key: "biomass", name: "Biomass" },
-  { key: "biogas", name: "Biogas" },
-  { key: "geothermal", name: "Geothermal" },
-  { key: "coal", name: "Coal" },
-];
+/** Everything but gas and imports. Together they stay small. */
+const OTHERS: Co2Source[] = ["biomass", "biogas", "geothermal", "coal"];
 
-const HELP = "CO2 released to make this power. It climbs when more natural gas is burned.";
+const HELP = "The CO2 released to make this power. It climbs when more natural gas is burned.";
 
 /** The CO2 rate that comes with the current supply mix. */
 export function Emissions({ view }: { view: View | null }) {
@@ -41,15 +34,14 @@ export function Emissions({ view }: { view: View | null }) {
     iv.flatMap((i) => [0, i.co2Total ?? 0]),
     5_000,
   );
+  const high = iv.reduce((a, b) => ((b.co2Total ?? 0) > (a.co2Total ?? 0) ? b : a));
+  const others = OTHERS.map((k) => latest.co2[k]).filter((v) => v !== null);
   return (
     <Section title="Emissions" help={HELP} source={`Source: CAISO Today's Outlook, ${time(latest.t)}`}>
-      <div>
-        <p className="text-figure stretch-figure">{num(latest.co2Total)} mTCO2/h</p>
-        <p>metric tons of CO2 per hour</p>
-      </div>
+      <Figure value={num(latest.co2Total)}>metric tons of CO2 per hour</Figure>
       <Plot
         scale={s}
-        unit=""
+        unit="tons"
         now={latest.t}
         nowValue={latest.co2Total}
         className={HEIGHT}
@@ -62,19 +54,23 @@ export function Emissions({ view }: { view: View | null }) {
         />
       </Plot>
       <dl>
-        {SOURCES.map(({ key, name }) => {
-          const v = latest.co2[key];
-          return (
-            <div key={key} className="flex h-row items-center justify-between border-t border-line">
-              <dt>{name}</dt>
-              <dd>
-                {key === "imports" && v !== null && v < 0 && "Exporting, "}
-                {v === null ? "No data" : num(v)}
-              </dd>
-            </div>
-          );
-        })}
+        <Row name="Natural gas" value={latest.co2.naturalGas} />
+        <Row name="Imports" value={latest.co2.imports} word="Exporting" />
+        <Row name="Everything else" value={others.length > 0 ? others.reduce((a, b) => a + b, 0) : null} />
+        <Row name={`High so far, ${time(high.t)}`} value={high.co2Total} />
       </dl>
     </Section>
+  );
+}
+
+function Row({ name, value, word }: { name: string; value: number | null; word?: string }) {
+  return (
+    <div className="flex min-h-row items-center justify-between gap-x-4 border-t border-line">
+      <dt>{name}</dt>
+      <dd className="text-right whitespace-nowrap">
+        {word && value !== null && value < 0 && `${word}, `}
+        {value === null ? "No data" : num(value)}
+      </dd>
+    </div>
   );
 }

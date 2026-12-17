@@ -1,14 +1,15 @@
 import type { Fuel, Interval } from "@/lib/grid/types";
-import { bandPath, makeScale, Plot, PlotLabel } from "../chart/plot";
-import { num, share, time } from "../format";
-import { fuelColor, FUELS, fuelWord } from "../fuels";
-import { LoadingBlock, NoData, Section } from "../section";
+import { bandPath, makeScale, Plot, PlotLabel, type Scale } from "../chart/plot";
+import { share, time } from "../format";
+import { fuelColor, FUELS } from "../fuels";
+import { Figure, LoadingBlock, NoData, Section } from "../section";
 import type { View } from "../view";
+import { FuelTable } from "./fuel-table";
 
 const HEIGHT = "h-[260px] desktop:h-[388px]";
 
 const HELP =
-  "Where the power comes from. A thicker band means more power. Below zero, batteries are charging or power is being sent to other grids.";
+  "Where the power comes from. A thicker band means more power. Below zero, power is going out: batteries are charging, or it is sent to other grids.";
 
 const part = (i: Interval, key: Fuel, sign: 1 | -1) => Math.max(0, sign * (i.fuel[key] ?? 0));
 
@@ -29,6 +30,8 @@ function stackOf(i: Interval): Stack {
   return stack;
 }
 
+const sum = (i: Interval, sign: 1 | -1, upTo = FUELS.length) => stackOf(i)[sign][upTo];
+
 /** What is meeting demand now, and how that changed across the day. */
 export function SupplyMix({ view }: { view: View | null }) {
   if (!view) {
@@ -48,117 +51,91 @@ export function SupplyMix({ view }: { view: View | null }) {
     );
   }
 
-  const sum = (i: Interval, sign: 1 | -1, upTo = FUELS.length) => stackOf(i)[sign][upTo];
-  const s = makeScale(view.day.intervals, [0, ...iv.map((i) => sum(i, 1)), ...iv.map((i) => -sum(i, -1))]);
+  // The day-ahead demand forecast is known at midnight. With some room on top for charging and
+  // exports, it sets the height of the chart, so the axis rarely changes as the day fills in.
+  const expected = Math.max(0, ...view.day.intervals.map((i) => i.demandForecastDA ?? 0)) * 1.12;
+  const s = makeScale(view.day.intervals, [-1, expected, ...iv.map((i) => sum(i, 1)), ...iv.map((i) => -sum(i, -1))]);
   const total = sum(latest, 1);
-  const rows = FUELS.toReversed().map((f) => ({ ...f, value: latest.fuel[f.key] }));
-  const largest = rows.toSorted((a, b) => Math.abs(b.value ?? 0) - Math.abs(a.value ?? 0)).slice(0, 5);
-
-  // Name a band where it is thickest, if it is thick enough to hold the text.
-  const inner = iv.filter((i) => s.at(i) > 14 && s.at(i) < s.at(latest) - 14);
-  const names = FUELS.flatMap((f, n) => {
-    if (inner.length === 0) return [];
-    const widest = inner.reduce((a, b) => (part(b, f.key, 1) > part(a, f.key, 1) ? b : a));
-    const size = part(widest, f.key, 1);
-    if ((size / (s.hi - s.lo)) * 260 < 26) return [];
-    return [{ ...f, x: s.x(widest.t), y: s.y(sum(widest, 1, n) + size / 2) }];
-  });
+  const largest = FUELS.reduce((a, b) => (part(latest, b.key, 1) > part(latest, a.key, 1) ? b : a));
 
   return (
     <Section
       title="Supply mix"
       help={HELP}
-      source={`Source: CAISO Today's Outlook, ${time(latest.t)}. Shares are of supply above zero.`}
+      source={`Source: CAISO Today's Outlook, ${time(latest.t)}. Shares are of the power coming in.`}
     >
+      <Figure value={`${largest.name}, ${share(part(latest, largest.key, 1), total)}`}>
+        the largest source of power
+      </Figure>
       <div className="@container">
-      <div className="grid gap-6 @min-[800px]:grid-cols-8">
-      <div className="min-w-0 @min-[800px]:col-span-5">
-      <Plot
-        scale={s}
-        unit="MW"
-        now={latest.t}
-        className={HEIGHT}
-        label="Supply by fuel across the day. The list has the current values."
-        labels={names.map((f) => (
-          <PlotLabel key={f.key} x={f.x} y={f.y} place="middle" className="bg-page px-1 text-ink">
-            {f.name}
-          </PlotLabel>
-        ))}
-      >
-        {FUELS.map((f, n) =>
-          // Most fuels never go below zero, so most of the lower half has nothing to draw.
-          ([1, -1] as const).filter((sign) => iv.some((i) => part(i, f.key, sign) > 0)).map((sign) => (
-            <path
-              key={f.key + sign}
-              fill={fuelColor(f.token)}
-              stroke="var(--color-page)"
-              d={bandPath(
-                iv,
-                (i) => [sign * sum(i, sign, n), sign * sum(i, sign, n + 1)],
-                s,
+        <div className="grid gap-6 @min-[42rem]:grid-cols-8">
+          <div className="min-w-0 @min-[42rem]:col-span-5">
+            <Plot
+              scale={s}
+              unit="MW"
+              now={latest.t}
+              className={HEIGHT}
+              label="Supply by source across the day. The table has the current values."
+              labels={bandNames(iv, s).map((f) => (
+                <PlotLabel key={f.key} x={f.x} y={f.y} place="middle" className="bg-page px-1 text-ink">
+                  {f.name}
+                </PlotLabel>
+              ))}
+            >
+              {FUELS.map((f, n) =>
+                // Most sources never go below zero, so most of the lower half has nothing to draw.
+                ([1, -1] as const)
+                  .filter((sign) => iv.some((i) => part(i, f.key, sign) > 0))
+                  .map((sign) => (
+                    <path
+                      key={f.key + sign}
+                      fill={fuelColor(f.token)}
+                      stroke="var(--color-page)"
+                      d={bandPath(iv, (i) => [sign * sum(i, sign, n), sign * sum(i, sign, n + 1)], s)}
+                    />
+                  )),
               )}
-            />
-          )),
-        )}
-        <path
-          d={`M0 ${s.y(0) * 10}H1000`}
-          stroke="currentColor"
-          style={{ strokeWidth: "var(--stroke-width-capacity)" }}
-        />
-      </Plot>
-      </div>
-      <div className="hidden tablet:block @min-[800px]:col-span-3">
-        <FuelList rows={rows} total={total} />
-      </div>
-      <div className="tablet:hidden">
-        <FuelList rows={largest} total={total} />
-        <details>
-          <summary className="flex h-target items-center font-strong underline">Show all 13</summary>
-          <FuelList rows={rows} total={total} />
-        </details>
-      </div>
-      </div>
+              <path
+                d={`M0 ${s.y(0) * 10}H1000`}
+                stroke="currentColor"
+                style={{ strokeWidth: "var(--stroke-width-capacity)" }}
+              />
+            </Plot>
+          </div>
+          <div className="min-w-0 @min-[42rem]:col-span-3">
+            <FuelTable values={latest.fuel} total={total} />
+          </div>
+        </div>
       </div>
     </Section>
   );
 }
 
-type Row = { key: Fuel; token: string; name: string; value: number | null };
+/** Half the width of a letter on a phone, in readings. A long name needs a longer stretch of its band. */
+const HALF_LETTER = 4;
+/** Readings to leave free beside the now line. */
+const NOW_GAP = 12;
+/** The least height a name needs, in percent of the chart. */
+const NAME_HEIGHT = 9;
 
-function FuelList({ rows, total }: { rows: Row[]; total: number }) {
-  return (
-    <table className="w-full text-left">
-      <thead>
-        <tr className="h-row text-small">
-          <th scope="col">Fuel</th>
-          <th scope="col" className="text-right">
-            MW
-          </th>
-          <th scope="col" className="text-right">
-            Share
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => {
-          const word = r.value !== null ? fuelWord(r.key, r.value) : null;
-          return (
-            <tr key={r.key} className="h-row border-t border-line">
-              <th scope="row" className="font-regular">
-                <span className="flex items-center gap-2">
-                  <span className="size-4 shrink-0" style={{ background: fuelColor(r.token) }} />
-                  {r.name}
-                </span>
-              </th>
-              <td className="whitespace-nowrap text-right">
-                {word && `${word}, `}
-                {r.value === null ? "No data" : num(r.value)}
-              </td>
-              <td className="whitespace-nowrap pl-4 text-right">{r.value !== null && r.value >= 0 ? share(r.value, total) : ""}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
+/**
+ * Names go on the bands that can hold them, where they hold them best: the band
+ * has to cover the whole name, not only its middle.
+ */
+function bandNames(iv: Interval[], s: Scale) {
+  return FUELS.flatMap((f, n) => {
+    const topAt = (i: Interval) => s.y(sum(i, 1, n + 1));
+    const bottomAt = (i: Interval) => s.y(sum(i, 1, n));
+    let best: { key: Fuel; name: string; x: number; y: number; room: number } | null = null;
+    const half = f.name.length * HALF_LETTER;
+    for (let m = half; m < iv.length - half - NOW_GAP; m += 6) {
+      const spots = [iv[m - half], iv[m - half / 2], iv[m], iv[m + half / 2], iv[m + half]];
+      const from = Math.max(...spots.map(topAt));
+      const to = Math.min(...spots.map(bottomAt));
+      if (to - from > (best?.room ?? NAME_HEIGHT)) {
+        best = { key: f.key, name: f.name, x: s.at(iv[m]), y: (from + to) / 2, room: to - from };
+      }
+    }
+    return best ? [best] : [];
+  });
 }
