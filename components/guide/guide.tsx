@@ -29,6 +29,10 @@ const WORDS = [
     name: "Evening ramp",
     text: "The climb in net demand as the sun sets. Solar fades while people are still using power, so other sources have to rise fast.",
   },
+  {
+    name: "Replay",
+    text: "Plays back a past day. Drag the circle to any time. The gray part of the line is when alerts were in effect. At 60x speed, an hour of that day plays in one minute.",
+  },
 ];
 
 /** Plain versions of CAISO's Emergency Notifications fact sheet (Aug 2023). */

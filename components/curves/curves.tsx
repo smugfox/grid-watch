@@ -153,16 +153,23 @@ export function Curves({ view }: { view: View | null }) {
       </Plot>
 
       {alerts.length > 0 && (
-        <div className={`${GUTTER} flex flex-col gap-2 text-axis`}>
+        <div className={`${GUTTER} flex flex-col gap-3 text-axis`}>
+          <h3 className="font-strong">When each alert {mode === "live" ? "is" : "was"} in effect</h3>
           {alerts.slice(0, 3).map((a) => {
             const from = s.x(a.start);
             const to = a.end ? s.x(a.end) : 100;
+            // The name sits on its bar, lined up with whichever end leaves it room.
+            const side = to > 50 ? { right: `${100 - to}%` } : { left: `${from}%` };
             return (
-              <div key={a.id}>
-                {a.label}
-                <div className="relative h-2">
-                  <div className="absolute inset-y-0 bg-current" style={{ left: `${from}%`, width: `${to - from}%` }} />
-                </div>
+              <div key={a.id} className="relative h-8">
+                <p className="absolute top-0 whitespace-nowrap" style={side}>
+                  {a.label}
+                  <span className="hidden tablet:inline">, {timeRange(a.start, a.end)}</span>
+                </p>
+                <div
+                  className="absolute bottom-0 h-2 bg-current"
+                  style={{ left: `${from}%`, width: `${to - from}%` }}
+                />
               </div>
             );
           })}
