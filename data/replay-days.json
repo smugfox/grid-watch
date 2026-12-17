@@ -27,6 +27,21 @@
       "kind": "stress"
     },
     {
+      "date": "2020-09-05",
+      "label": "Sep 5, 2020: Stage 2 emergency, Labor Day weekend",
+      "kind": "stress"
+    },
+    {
+      "date": "2020-09-06",
+      "label": "Sep 6, 2020: Stage 2 emergency, second day running",
+      "kind": "stress"
+    },
+    {
+      "date": "2021-07-09",
+      "label": "Jul 9, 2021: Stage 2 emergency after a fire cut power lines",
+      "kind": "stress"
+    },
+    {
       "date": "2022-08-31",
       "label": "Aug 31, 2022: heat wave begins, EEA 1",
       "kind": "stress"
