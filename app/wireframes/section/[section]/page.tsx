@@ -11,7 +11,7 @@ import { SupplyMix } from "@/components/supply-mix/supply-mix";
 import { fillsScreen, type View } from "@/components/view";
 import { REPLAY_DAYS } from "@/lib/grid/replay";
 import { MODE_HREFS } from "../../links";
-import { ReplayConsole } from "../../replay-console";
+import { ReplayConsole } from "@/app/replay/replay-console";
 import { loadScenario, SCENARIOS } from "../../scenarios";
 import { SECTIONS } from "../../sections";
 import type { StoredDay } from "@/lib/grid/view-at";
@@ -62,7 +62,7 @@ function draw(section: string, view: View | null, stored: StoredDay | null) {
       return (
         <div className="[&_header]:static">
           {view?.mode === "replay" && stored ? (
-            <ReplayConsole barOnly days={REPLAY_DAYS} stored={stored} now={view.now} />
+            <ReplayConsole barOnly hrefs={MODE_HREFS} days={REPLAY_DAYS} stored={stored} now={view.now} />
           ) : (
             <ModeBar view={view} hrefs={MODE_HREFS} />
           )}

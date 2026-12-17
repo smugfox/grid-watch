@@ -23,6 +23,15 @@ export function wholeDay(stored: StoredDay): DayLevels {
   return result;
 }
 
+const HOUR = 60 * 60_000;
+
+/** Where replay starts on a day: an hour before the first Flex Alert or emergency, or noon on a day without one. */
+export function openingMoment({ day, alerts }: StoredDay): number {
+  const midnight = Date.parse(day.intervals[0].t);
+  const starts = alerts.filter((a) => /^(flex|eea_[123])$/.test(a.level)).map((a) => Date.parse(a.start));
+  return starts.length > 0 ? Math.max(midnight, Math.min(...starts) - HOUR) : midnight + 12 * HOUR;
+}
+
 /** A stored day as it looked at `now`: later readings and alerts are hidden. */
 export function viewAt(
   stored: StoredDay,

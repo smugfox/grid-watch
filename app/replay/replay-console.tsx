@@ -7,8 +7,7 @@ import type { Speed } from "@/components/replay-controls/speed-picker";
 import { CONTENT } from "@/components/section";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
 import { Console } from "@/components/console/console";
-import { MODE_HREFS } from "./links";
-import { viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
+import { openingMoment, viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
 
 const HOUR = 60 * 60_000;
 const TICK = 250;
@@ -17,23 +16,23 @@ const STEP = 5 * 60_000;
 /** The last 5-minute reading of the day. */
 const lastMoment = (s: StoredDay) => Date.parse(s.day.intervals[0].t) + 24 * HOUR - 5 * 60_000;
 
-/** An hour before the first Flex Alert or emergency, or noon on a day without one. */
-function openingMoment({ day, alerts }: StoredDay): number {
-  const midnight = Date.parse(day.intervals[0].t);
-  const starts = alerts.filter((a) => /^(flex|eea_[123])$/.test(a.level)).map((a) => Date.parse(a.start));
-  return starts.length > 0 ? Math.max(midnight, Math.min(...starts) - HOUR) : midnight + 12 * HOUR;
-}
-
-/** Replay that works: pick a day, play it, change speed, drag the time. `barOnly` shows just the mode bar. */
+/**
+ * Replay: pick a day, play it, change speed, drag the time. The clock runs in the browser.
+ * `barOnly` shows just the mode bar. With `dayPath`, each day has an address (`{dayPath}/{date}`), kept in step as days are picked.
+ */
 export function ReplayConsole({
   days,
   stored: first,
   now: firstNow,
+  hrefs,
+  dayPath,
   barOnly = false,
 }: {
   days: ReplayDayInfo[];
   stored: StoredDay;
   now: string;
+  hrefs: { live: string; replay: string };
+  dayPath?: string;
   barOnly?: boolean;
 }) {
   const [stored, setStored] = useState(first);
@@ -80,6 +79,7 @@ export function ReplayConsole({
       if (controller.signal.aborted) return;
       setStored({ day, alerts });
       setNow(openingMoment({ day, alerts }));
+      if (dayPath) window.history.replaceState(null, "", `${dayPath}/${next}`);
     } catch {
       if (controller.signal.aborted) return;
       setDate(current);
@@ -87,7 +87,7 @@ export function ReplayConsole({
     } finally {
       if (request.current === controller) setLoading(false);
     }
-  }, [current]);
+  }, [current, dayPath]);
 
   const controls = (
     <ReplayControls
@@ -112,9 +112,9 @@ export function ReplayConsole({
       }}
     />
   );
-  if (!barOnly) return <Console hrefs={MODE_HREFS} view={view} now={clock} time={runs} controls={controls} />;
+  if (!barOnly) return <Console hrefs={hrefs} view={view} now={clock} time={runs} controls={controls} />;
   return (
-    <ModeBar view={view} now={clock} hrefs={MODE_HREFS}>
+    <ModeBar view={view} now={clock} hrefs={hrefs}>
       <div className={`${CONTENT} border-t border-line py-2`}>{controls}</div>
     </ModeBar>
   );
