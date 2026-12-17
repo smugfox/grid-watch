@@ -14,7 +14,7 @@ import { MODE_HREFS } from "../../links";
 import { ReplayConsole } from "../../replay-console";
 import { loadScenario, SCENARIOS } from "../../scenarios";
 import { SECTIONS } from "../../sections";
-import type { StoredDay } from "../../view-at";
+import type { StoredDay } from "@/lib/grid/view-at";
 
 /** Dev-only route, so it may block on params. */
 export const instant = false;

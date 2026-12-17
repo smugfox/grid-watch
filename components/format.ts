@@ -2,9 +2,7 @@ import { formatPacificTime } from "@/lib/status";
 
 const NBSP = " ";
 
-/** -1917 -> "−1,917", with a real minus sign. */
-export const num = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
-export const mw = (n: number) => `${num(n)}${NBSP}MW`;
+export { mw, num } from "@/lib/format";
 
 /** Keeps "7,483 MW" and "9:00 pm PT" on one line. */
 export const keepTogether = (s: string) =>

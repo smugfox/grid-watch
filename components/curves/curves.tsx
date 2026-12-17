@@ -7,7 +7,7 @@ import { bandPath, GUTTER, linePath, makeScale, Plot, PlotLabel } from "../chart
 import { mw, time, timeRange } from "../format";
 import { LoadingBlock, NoData, Section } from "../section";
 import { fillsScreen, type View } from "../view";
-import { eveningRamp } from "./ramp";
+import { eveningRamp } from "@/lib/grid/ramp";
 
 const RAMP_OPACITY = 0.18;
 /** On a phone, the words above an alert's track use the full width. An alert can last days, and its dates are long. */

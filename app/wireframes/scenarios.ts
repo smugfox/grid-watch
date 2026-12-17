@@ -1,7 +1,7 @@
 import "server-only";
 import type { View } from "@/components/view";
 import { getReplayDay } from "@/lib/grid/replay-store";
-import { viewAt, type StoredDay } from "./view-at";
+import { viewAt, type StoredDay } from "@/lib/grid/view-at";
 
 /**
  * Real stored days at the moments the wireframes cover. Live is simulated from

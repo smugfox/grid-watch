@@ -8,7 +8,7 @@ import { CONTENT } from "@/components/section";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
 import { Console } from "@/components/console/console";
 import { MODE_HREFS } from "./links";
-import { viewAt, wholeDay, type StoredDay } from "./view-at";
+import { viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
 
 const HOUR = 60 * 60_000;
 const TICK = 250;
