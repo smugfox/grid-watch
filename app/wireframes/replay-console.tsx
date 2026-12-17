@@ -111,7 +111,7 @@ export function ReplayConsole({
       }}
     />
   );
-  if (!barOnly) return <Console view={view} now={clock} controls={controls} />;
+  if (!barOnly) return <Console view={view} now={clock} moves={playing && !held} controls={controls} />;
   return (
     <ModeBar view={view} now={clock} hrefs={MODE_HREFS}>
       <div className={`${CONTENT} border-t border-line py-2`}>{controls}</div>

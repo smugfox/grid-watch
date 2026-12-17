@@ -1,3 +1,6 @@
+"use client";
+
+
 import { memo } from "react";
 import { Curves } from "@/components/curves/curves";
 import { Emissions } from "@/components/emissions/emissions";
@@ -5,13 +8,25 @@ import { EventLog } from "@/components/event-log/event-log";
 import { Guide } from "@/components/guide/guide";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
 import { CONTENT } from "@/components/section";
+import { RisingField } from "@/components/status-header/rising-field";
 import { DataStrip, StatusHeader } from "@/components/status-header/status-header";
 import { SupplyMix } from "@/components/supply-mix/supply-mix";
-import { fillsScreen, type View } from "@/components/view";
+import type { View } from "@/components/view";
 import { MODE_HREFS } from "./links";
 
 /** The whole page, in the order set by docs/design/wireframes.md. */
-export function Console({ view, now, controls }: { view: View | null; now?: string; controls?: React.ReactNode }) {
+export function Console({
+  view,
+  now,
+  moves = false,
+  controls,
+}: {
+  view: View | null;
+  now?: string;
+  /** Time runs by itself, so a change of level may move. */
+  moves?: boolean;
+  controls?: React.ReactNode;
+}) {
   const replay = view?.mode === "replay";
   return (
     <div className={replay ? "pb-[11.5rem] tablet:pb-[8.5rem] desktop:pb-0" : ""}>
@@ -23,7 +38,7 @@ export function Console({ view, now, controls }: { view: View | null; now?: stri
           </div>
         )}
       </ModeBar>
-      <Sections view={view} />
+      <Sections view={view} moves={moves} />
       <footer className="border-t border-line">
         <p className={`${CONTENT} py-6 text-small`}>
           Data from the California ISO. Grid Watch is not an official CAISO product.
@@ -33,19 +48,25 @@ export function Console({ view, now, controls }: { view: View | null; now?: stri
   );
 }
 
+/** The flag and the chart. While the level changes, this is drawn for both the old view and the new one. */
+const topOf = (view: View | null) => (
+  <>
+    <StatusHeader view={view} />
+    <div className={CONTENT}>
+      <Curves view={view} />
+    </div>
+  </>
+);
+
 /** Everything under the bar. Remembered, so it redraws only when the view changes, not when the clock ticks. */
-const Sections = memo(function Sections({ view }: { view: View | null }) {
-  const red = view !== null && fillsScreen(view.status);
+const Sections = memo(function Sections({ view, moves }: { view: View | null; moves: boolean }) {
   return (
     <main>
       <h1 className="sr-only">Grid Watch</h1>
       <DataStrip view={view} />
-      <div className={red ? "bg-emergency text-on-emergency" : ""}>
-        <StatusHeader view={view} />
-        <div className={CONTENT}>
-          <Curves view={view} />
-        </div>
-      </div>
+      <RisingField view={view} moves={moves}>
+        {topOf}
+      </RisingField>
       <div className={`${CONTENT} grid gap-x-6 border-t border-line desktop:grid-cols-12`}>
         <div className="min-w-0 desktop:col-span-8">
           <SupplyMix view={view} />
