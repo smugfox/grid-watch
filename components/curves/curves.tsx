@@ -44,7 +44,9 @@ export function Curves({ view }: { view: View | null }) {
   const values = iv
     .flatMap((i) => [i.demand, demandForecast(i), i.netDemand, i.netDemandForecast, i.raCapacity])
     .filter((v): v is number => v !== null);
-  const s = makeScale(iv, values);
+  // Room above the highest line for the margin's text, so it never reaches the time at the top.
+  const top = Math.max(...values);
+  const s = makeScale(iv, [...values, top + (top - Math.min(...values)) * 0.16]);
   const hasCapacity = iv.some((i) => i.raCapacity !== null);
   const hasNetForecast = iv.some((i) => i.netDemandForecast !== null);
   const ramp = eveningRamp(iv, asOf);
@@ -54,8 +56,12 @@ export function Curves({ view }: { view: View | null }) {
   const rampFloor = climb.length > 0 ? (netAt(climb[0]) ?? 0) : 0;
   const nowInTheWay = ramp !== null && asOf >= ramp.to && s.x(asOf) - s.x(ramp.to) < 12;
   const spare = status.headroom;
-  const highestSoFar = Math.max(
-    ...iv.filter((i) => i.t <= asOf).flatMap((i) => [i.raCapacity ?? -Infinity, i.demand ?? -Infinity]),
+  // The margin's text runs right of now in the first half of the day, and left of it after.
+  const textRight = s.x(asOf) < 50;
+  const highest = Math.max(
+    ...iv
+      .filter((i) => textRight || i.t <= asOf)
+      .flatMap((i) => [i.raCapacity, i.demand, demandForecast(i)].map((v) => v ?? -Infinity)),
   );
   const rows = Math.min(3, view.alertsInDay);
   const demandDash = { strokeWidth: "var(--stroke-width-forecast)", strokeDasharray: "var(--dash-forecast)" };
@@ -70,6 +76,10 @@ export function Curves({ view }: { view: View | null }) {
   const demandNight = known((i) => i.demand);
   const netNight = known((i) => i.netDemand);
   const capacityNight = known((i) => i.raCapacity);
+  // Early in a replay the margin is drawn right there, so the names step aside. The key still has them.
+  // A phone has less room, so they wait longer, and capacity longest: the margin's text can sit on its line.
+  const at = s.x(asOf);
+  const hideName = (phoneUntil: number) => (at < 12 ? "hidden" : at < phoneUntil ? "hidden tablet:block" : "");
 
   return (
     <Section
@@ -101,18 +111,18 @@ export function Curves({ view }: { view: View | null }) {
         labels={
           <>
             {capacityNight.length > 0 && (
-              <PlotLabel x={0} y={s.y(Math.max(...capacityNight.slice(0, 48)))} align="left">
+              <PlotLabel x={0} y={s.y(Math.max(...capacityNight.slice(0, 48)))} align="left" className={hideName(80)}>
                 <span className="tablet:hidden">Capacity</span>
                 <span className="hidden tablet:inline">Forecast capacity</span>
               </PlotLabel>
             )}
             {demandNight.length > 0 && (
-              <PlotLabel x={0} y={s.y(Math.max(...demandNight))} align="left" className="font-strong">
+              <PlotLabel x={0} y={s.y(Math.max(...demandNight))} align="left" className={`font-strong ${hideName(25)}`}>
                 Demand
               </PlotLabel>
             )}
             {netNight.length > 0 && (
-              <PlotLabel x={0} y={s.y(Math.min(...netNight))} place="below" align="left">
+              <PlotLabel x={0} y={s.y(Math.min(...netNight))} place="below" align="left" className={hideName(25)}>
                 Net demand
               </PlotLabel>
             )}
@@ -132,9 +142,12 @@ export function Curves({ view }: { view: View | null }) {
                 x={s.x(asOf)}
                 top={s.y(Math.max(current.demand, current.raCapacity))}
                 bottom={s.y(Math.min(current.demand, current.raCapacity))}
-                clear={s.y(highestSoFar)}
+                clear={s.y(highest)}
+                textRight={textRight}
               >
-                {mw(Math.abs(spare))} {spare >= 0 ? "to spare" : "over"}
+                {mw(Math.abs(spare))}
+                {/* A phone has no room for "to spare" around noon. The big number above says it. */}
+                {spare >= 0 ? <span className="hidden tablet:inline"> to spare</span> : " over"}
               </Spare>
             )}
           </>
@@ -257,19 +270,21 @@ export function Curves({ view }: { view: View | null }) {
 /**
  * The big number, drawn where it comes from: the gap between demand and
  * capacity at this moment. When the gap is too small to hold the text, the
- * text moves up to `clear`, above every line drawn so far.
+ * text moves up to `clear`, above every line it could cross.
  */
 function Spare({
   x,
   top,
   bottom,
   clear,
+  textRight,
   children,
 }: {
   x: number;
   top: number;
   bottom: number;
   clear: number;
+  textRight: boolean;
   children: React.ReactNode;
 }) {
   const roomy = bottom - top > 25;
@@ -285,7 +300,7 @@ function Spare({
         x={x}
         y={roomy ? (top + bottom) / 2 : clear}
         place={roomy ? "middle" : "above"}
-        align={x > 30 ? "right" : "left"}
+        align={textRight ? "left" : "right"}
         className="px-2 font-strong tablet:px-3 tablet:text-body"
       >
         {children}
