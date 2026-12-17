@@ -102,9 +102,10 @@ Supply, emissions and the log stay on light panels in every state.
 
 **Today's curves**
 - **Evening ramp:** the steepest 3-hour rise in net demand that starts at 3 pm or later. On Jul 23, 2025, seen from 3:00 pm, that is a forecast rise of 19,640 MW from 4:05 to 7:05 pm. The label says "forecast" until the window has passed. The first draft ran from the day's low to its high, but on hot days that starts at 9 am, which is not an evening ramp.
+- **Key:** under the chart, with a sample of each line, dash and band next to its name.
 - **Line names** sit at the left, over the night hours, where the lines don't cross.
 - **Why net demand matters:** on Sep 6, 2022 demand peaked at 4:55 pm, but net demand peaked at 6:55 pm, after solar faded. Both peaks go in the event log once they have passed.
-- **Alert windows:** thin bars under the chart, on the same time axis, titled "When each alert was in effect". Each bar carries its alert's name, plus its times from tablet up. Names at the far left read as unrelated to the bars.
+- **Alert windows:** thin bars under the chart, on the same time axis, titled "When each alert was in effect". Each bar carries its alert's name, a few plain words on what it means, and its times from tablet up. Names at the far left read as unrelated to the bars.
 - **No capacity data:** no capacity line or reserve band, and a note in their place. 2020 days have no net demand forecast either, so the ramp appears only as it happens.
 
 **Supply mix and emissions**
@@ -137,7 +138,8 @@ Supply, emissions and the log stay on light panels in every state.
 - **"Replay" and the date never leave the screen,** so a red page from 2022 can't pass for today.
 - **The mode bar stays light in every state.** It is the one part an emergency doesn't turn red.
 - **Day picker:** starts with the heat wave, Aug 31 to Sep 9, 2022. Then August 2020, then July 20, 2023, then normal days. The default is Sep 6, 2022.
-- **Speed:** 1x, 5x, 15x, 60x, in a menu that says what each means ("60x: 1 hour in 1 min"). Starts at 60x. At 60x a full day takes 24 minutes, so the scrubber matters. Readings come every 5 minutes, so at 1x nothing changes for 5 minutes at a time. Faster speeds may suit the product better, see question 8. Opening a stress day starts an hour before its first Flex Alert or emergency, not at midnight.
+- **Speed:** slow (an hour in 1 minute), medium (12 seconds) and fast (4 seconds). Starts at medium, where a full day takes about 5 minutes. The brief said 1x to 60x, but readings come every 5 minutes, so when Robin tried 1x and 60x both looked frozen.
+- **Nothing jumps:** in replay, space is kept for the day's longest sentence and its alerts, so sections stay put as the level changes. Only the event log grows. Opening a stress day starts an hour before its first Flex Alert or emergency, not at midnight.
 - **Scrubber:** the whole day, with alert windows marked on it, so people can jump to the moment that matters. This is the one place that shows what is coming.
 - **Working in the wireframe:** day, play, speed and scrubber all run on stored days, with native controls. The final ones use React Aria.
 - **Desktop:** controls sit in the mode bar. **Phone:** they are fixed to the bottom, within reach of a thumb.
