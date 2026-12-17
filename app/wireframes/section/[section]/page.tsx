@@ -5,21 +5,23 @@ import { Emissions } from "@/components/emissions/emissions";
 import { EventLog } from "@/components/event-log/event-log";
 import { Guide } from "@/components/guide/guide";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
-import { DayPicker, ReplayControls } from "@/components/replay-controls/replay-controls";
 import { CONTENT } from "@/components/section";
 import { DataStrip, StatusHeader } from "@/components/status-header/status-header";
 import { SupplyMix } from "@/components/supply-mix/supply-mix";
 import { fillsScreen, type View } from "@/components/view";
 import { REPLAY_DAYS } from "@/lib/grid/replay";
-import { loadView, SCENARIOS } from "../../scenarios";
+import { MODE_HREFS } from "../../links";
+import { ReplayConsole } from "../../replay-console";
+import { loadScenario, SCENARIOS } from "../../scenarios";
 import { SECTIONS } from "../../sections";
+import type { StoredDay } from "../../view-at";
 
 /** Dev-only route, so it may block on params. */
 export const instant = false;
 
 export const generateStaticParams = () => SECTIONS.map((s) => ({ section: s.id }));
 
-function draw(section: string, view: View | null, label: string) {
+function draw(section: string, view: View | null, stored: StoredDay | null) {
   switch (section) {
     case "status":
       return (
@@ -59,13 +61,11 @@ function draw(section: string, view: View | null, label: string) {
     default:
       return (
         <div className="[&_header]:static">
-          <ModeBar view={view}>
-            {view?.mode === "replay" && (
-              <div className={`${CONTENT} border-t border-line py-2`}>
-                <ReplayControls view={view} label={label} />
-              </div>
-            )}
-          </ModeBar>
+          {view?.mode === "replay" && stored ? (
+            <ReplayConsole barOnly days={REPLAY_DAYS} stored={stored} now={view.now} />
+          ) : (
+            <ModeBar view={view} hrefs={MODE_HREFS} />
+          )}
         </div>
       );
   }
@@ -77,7 +77,7 @@ export default async function SectionPage({ params }: PageProps<"/wireframes/sec
   const section = SECTIONS.find((s) => s.id === id);
   if (!section) notFound();
   const states = await Promise.all(
-    SCENARIOS.filter((s) => s.isState).map(async (s) => ({ ...s, ...(await loadView(s)) })),
+    SCENARIOS.filter((s) => s.isState).map(async (s) => ({ ...s, loaded: await loadScenario(s) })),
   );
   return (
     <main className="pb-24">
@@ -99,22 +99,9 @@ export default async function SectionPage({ params }: PageProps<"/wireframes/sec
             <h2 className="font-strong">{s.name}</h2>
             <p className="text-small">{s.note}</p>
           </div>
-          {draw(id, s.view, s.label)}
+          {draw(id, s.loaded?.view ?? null, s.loaded?.stored ?? null)}
         </div>
       ))}
-      {id === "replay" && (
-        <div className="mt-12">
-          <div className={`${CONTENT} bg-page-sunken py-2`}>
-            <h2 className="font-strong">Day picker, open</h2>
-            <p className="text-small">Stress days first, starting with the September 2022 heat wave.</p>
-          </div>
-          <div className={`${CONTENT} py-6`}>
-            <div className="max-w-prose">
-              <DayPicker days={REPLAY_DAYS} selected="2022-09-06" />
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

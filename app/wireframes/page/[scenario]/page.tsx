@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
+import { REPLAY_DAYS } from "@/lib/grid/replay";
 import { Console } from "../../console";
-import { loadView, SCENARIOS } from "../../scenarios";
+import { ReplayConsole } from "../../replay-console";
+import { loadScenario, SCENARIOS } from "../../scenarios";
 
 /** Dev-only route, so it may block on params. */
 export const instant = false;
@@ -12,5 +14,7 @@ export default async function WireframePage({ params }: PageProps<"/wireframes/p
   const { scenario: id } = await params;
   const scenario = SCENARIOS.find((s) => s.id === id);
   if (!scenario) notFound();
-  return <Console {...await loadView(scenario)} />;
+  const loaded = await loadScenario(scenario);
+  if (loaded?.view.mode !== "replay") return <Console view={loaded?.view ?? null} />;
+  return <ReplayConsole days={REPLAY_DAYS} stored={loaded.stored} now={loaded.view.now} />;
 }

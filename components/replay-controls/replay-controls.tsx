@@ -1,28 +1,79 @@
+"use client";
+
+import Link from "next/link";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
+import type { Alert } from "@/lib/grid/types";
 import { makeScale } from "../chart/plot";
 import { time } from "../format";
+import { ChevronDown } from "../icons/chevron-down";
 import type { View } from "../view";
 
-const BOX = "flex h-target items-center border border-ink px-3";
-const SPEEDS = ["1x", "5x", "15x", "60x"];
+const BOX = "h-target border border-ink px-3";
+const STEP_MS = 5 * 60_000;
 
-/** Wireframe of the replay transport: day, play, speed, scrubber, and a way back. */
-export function ReplayControls({ view, label }: { view: View; label: string }) {
+export const SPEEDS = [1, 5, 15, 60] as const;
+export type Speed = (typeof SPEEDS)[number];
+
+/** Says what a speed means, since "15x" alone doesn't. */
+const speedText = (s: Speed) => (s === 1 ? "1x: real time" : `${s}x: 1 hour in ${60 / s} min`);
+
+const inRange = (from: string, to: string) => (d: ReplayDayInfo) => d.date >= from && d.date <= to;
+/** Stress days first, starting with the heat wave. */
+const GROUPS: { title: string; match: (d: ReplayDayInfo) => boolean }[] = [
+  { title: "Heat wave, September 2022", match: inRange("2022-08-31", "2022-09-09") },
+  { title: "Rotating outages, August 2020", match: inRange("2020-08-14", "2020-08-18") },
+  { title: "Other stress days", match: (d) => d.kind === "stress" && d.date > "2022-09-09" },
+  { title: "Normal days", match: (d) => d.kind === "normal" },
+];
+
+export type ReplayControlsProps = {
+  view: View;
+  days: ReplayDayInfo[];
+  date: string;
+  /** Every alert of the day, also the ones still to come. */
+  alerts: Alert[];
+  playing: boolean;
+  speed: Speed;
+  error?: string;
+  liveHref: string;
+  onDate: (date: string) => void;
+  onPlaying: (playing: boolean) => void;
+  onSpeed: (speed: Speed) => void;
+  onSeek: (now: string) => void;
+};
+
+/** Day, play, speed, time slider, and a way back. Native controls for now; React Aria comes with the final version. */
+export function ReplayControls(props: ReplayControlsProps) {
+  const { view, days, date, alerts, playing, speed, error, liveHref } = props;
   const x = makeScale(view.day.intervals, [0, 1], 1).x;
+  const start = Date.parse(view.day.intervals[0].t);
   const at = x(view.now);
   return (
     <div className="flex flex-col gap-2 bg-page text-ink desktop:flex-row desktop:items-center desktop:gap-6">
       <div className="flex min-w-0 items-center gap-2">
-        <span className={`${BOX} bg-ink font-strong text-page`}>Play</span>
-        <span className={`${BOX} min-w-0 grow justify-between gap-2`}>
-          <span className="truncate">{label}</span>
-          <span aria-hidden="true">v</span>
-        </span>
+        <button
+          type="button"
+          className={`${BOX} w-20 shrink-0 cursor-pointer bg-ink font-strong text-page`}
+          onClick={() => props.onPlaying(!playing)}
+        >
+          {playing ? "Pause" : "Play"}
+        </button>
+        <Select label="Day to replay" value={date} onChange={props.onDate} className="grow desktop:w-[28vw] desktop:max-w-[432px]">
+          {GROUPS.map((g) => (
+            <optgroup key={g.title} label={g.title}>
+              {days.filter(g.match).map((d) => (
+                <option key={d.date} value={d.date}>
+                  {d.label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </Select>
       </div>
       <div className="order-first min-w-0 grow desktop:order-none">
-        <div className="relative h-6">
+        <div className="relative h-6 rounded-round has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-current">
           <div className="absolute inset-x-0 top-1/2 border-t border-ink" />
-          {view.alerts.map((a) => (
+          {alerts.map((a) => (
             <div
               key={a.id}
               className="absolute top-1/2 h-2 -translate-y-1/2 bg-line-strong"
@@ -33,62 +84,79 @@ export function ReplayControls({ view, label }: { view: View; label: string }) {
             className="absolute size-6 -translate-x-1/2 rounded-round border border-ink bg-page"
             style={{ left: `${at}%` }}
           />
+          {/* The real slider, invisible on top of the drawn one. 8px wider each side so its thumb lines up. */}
+          <input
+            type="range"
+            aria-label="Time of day"
+            aria-valuetext={time(view.now)}
+            min={0}
+            max={287}
+            value={Math.floor((Date.parse(view.now) - start) / STEP_MS)}
+            onChange={(e) => props.onSeek(new Date(start + Number(e.target.value) * STEP_MS).toISOString())}
+            className="absolute top-1/2 -left-2 h-target w-[calc(100%+16px)] -translate-y-1/2 cursor-pointer opacity-0"
+          />
         </div>
         <div className="relative flex justify-between text-axis">
-          <span>12 am</span>
-          <span className="absolute -translate-x-1/2 bg-page px-1 font-strong" style={{ left: `${at}%` }}>
+          <span className={at < 20 ? "invisible" : ""}>12 am</span>
+          <span
+            className="absolute bg-page font-strong whitespace-nowrap"
+            style={{ left: `${at}%`, transform: `translateX(-${at}%)` }}
+          >
             {time(view.now)}
           </span>
-          <span>12 am</span>
+          <span className={at > 60 ? "invisible" : ""}>12 am</span>
         </div>
       </div>
       <div className="flex items-center justify-between gap-4">
-        <div className="flex" aria-label="Speed">
+        <Select
+          label="Replay speed"
+          value={String(speed)}
+          onChange={(v) => props.onSpeed(Number(v) as Speed)}
+          className="w-[264px]"
+        >
           {SPEEDS.map((s) => (
-            <span key={s} className={`${BOX} ${s === "15x" ? "bg-ink font-strong text-page" : ""}`}>
-              {s}
-            </span>
+            <option key={s} value={s}>
+              {speedText(s)}
+            </option>
           ))}
-        </div>
-        <span className="whitespace-nowrap underline">Back to live</span>
+        </Select>
+        <Link href={liveHref} className="whitespace-nowrap underline">
+          Back to live
+        </Link>
       </div>
+      {error && (
+        <p role="alert" className="text-small font-strong">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
 
-const inRange = (from: string, to: string) => (d: ReplayDayInfo) => d.date >= from && d.date <= to;
-const GROUPS: { title: string; match: (d: ReplayDayInfo) => boolean }[] = [
-  { title: "Heat wave, September 2022", match: inRange("2022-08-31", "2022-09-09") },
-  { title: "Rotating outages, August 2020", match: inRange("2020-08-14", "2020-08-18") },
-  { title: "Other stress days", match: (d) => d.kind === "stress" && d.date > "2022-09-09" },
-  { title: "Normal days", match: (d) => d.kind === "normal" },
-];
-
-/** Wireframe of the open day picker. Stress days first, starting with the heat wave. */
-export function DayPicker({ days, selected }: { days: ReplayDayInfo[]; selected: string }) {
+function Select({
+  label,
+  value,
+  onChange,
+  className = "",
+  children,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="border border-ink bg-page text-ink">
-      {GROUPS.map((g) => {
-        const matches = days.filter(g.match);
-        const shown = g.title === "Normal days" ? matches.slice(0, 4) : matches;
-        return (
-          <div key={g.title}>
-            <p className="border-b border-line bg-page-sunken px-3 py-2 font-strong">{g.title}</p>
-            <ul>
-              {shown.map((d) => (
-                <li
-                  key={d.date}
-                  className={`flex min-h-target items-center border-b border-line px-3 ${d.date === selected ? "font-strong" : ""}`}
-                >
-                  {d.label}
-                  {d.date === selected && ", selected"}
-                </li>
-              ))}
-              {shown.length < matches.length && <li className="px-3 py-2">{matches.length - shown.length} more</li>}
-            </ul>
-          </div>
-        );
-      })}
-    </div>
+    <span className={`relative min-w-0 ${className}`}>
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${BOX} w-full cursor-pointer appearance-none truncate rounded-none bg-page pr-8 text-ink`}
+      >
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute top-1/2 right-2 size-icon-control -translate-y-1/2" />
+    </span>
   );
 }

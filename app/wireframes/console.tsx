@@ -3,22 +3,22 @@ import { Emissions } from "@/components/emissions/emissions";
 import { EventLog } from "@/components/event-log/event-log";
 import { Guide } from "@/components/guide/guide";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
-import { ReplayControls } from "@/components/replay-controls/replay-controls";
 import { CONTENT } from "@/components/section";
 import { DataStrip, StatusHeader } from "@/components/status-header/status-header";
 import { SupplyMix } from "@/components/supply-mix/supply-mix";
 import { fillsScreen, type View } from "@/components/view";
+import { MODE_HREFS } from "./links";
 
 /** The whole page, in the order set by docs/design/wireframes.md. */
-export function Console({ view, label }: { view: View | null; label: string }) {
+export function Console({ view, controls }: { view: View | null; controls?: React.ReactNode }) {
   const replay = view?.mode === "replay";
   const red = view !== null && fillsScreen(view.status);
   return (
     <div className={replay ? "pb-[176px] desktop:pb-0" : ""}>
-      <ModeBar view={view}>
+      <ModeBar view={view} hrefs={MODE_HREFS}>
         {replay && (
           <div className={`${CONTENT} hidden border-t border-line py-2 desktop:block`}>
-            <ReplayControls view={view} label={label} />
+            {controls}
           </div>
         )}
       </ModeBar>
@@ -55,7 +55,7 @@ export function Console({ view, label }: { view: View | null; label: string }) {
       </footer>
       {replay && (
         <div className="fixed inset-x-0 bottom-0 z-10 border-t border-ink bg-page px-4 py-3 desktop:hidden">
-          <ReplayControls view={view} label={label} />
+          {controls}
         </div>
       )}
     </div>

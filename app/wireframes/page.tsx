@@ -15,8 +15,8 @@ export default function WireframesIndex() {
       <header className="flex flex-col gap-3">
         <h1 className="text-level">Grid Watch wireframes</h1>
         <p className="max-w-prose">
-          Structure and states, not final design. Numbers are real CAISO readings from stored days. Controls are drawn,
-          not working.
+          Structure and states, not final design. Numbers are real CAISO readings from stored days. Replay
+          works. Live is a stored day.
         </p>
       </header>
       <section>

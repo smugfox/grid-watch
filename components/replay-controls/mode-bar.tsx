@@ -1,12 +1,18 @@
+import Link from "next/link";
 import { day, time } from "../format";
 import { CONTENT } from "../section";
 import type { View } from "../view";
 
-/**
- * Wireframe: controls are drawn, not working. The real ones use React Aria
- * (toggle group, select, slider).
- */
-export function ModeBar({ view, children }: { view: View | null; children?: React.ReactNode }) {
+/** Live or replay, the date and the clock. Stays in view and stays light in every state. */
+export function ModeBar({
+  view,
+  hrefs,
+  children,
+}: {
+  view: View | null;
+  hrefs: { live: string; replay: string };
+  children?: React.ReactNode;
+}) {
   const replay = view?.mode === "replay";
   const tab = (on: boolean) =>
     `flex h-target items-center border border-ink px-4 ${on ? "bg-ink font-strong text-page" : ""}`;
@@ -14,10 +20,14 @@ export function ModeBar({ view, children }: { view: View | null; children?: Reac
     <header className="sticky top-0 z-10 border-b border-ink bg-page text-ink">
       <div className={`${CONTENT} flex flex-wrap items-center gap-x-6 gap-y-2 py-2`}>
         <p className="hidden font-strong tablet:block">Grid Watch</p>
-        <div className="flex" aria-label="Mode">
-          <span className={tab(!replay)}>Live</span>
-          <span className={tab(replay)}>Replay</span>
-        </div>
+        <nav className="flex" aria-label="Mode">
+          <Link href={hrefs.live} aria-current={!replay ? "page" : undefined} className={tab(!replay)}>
+            Live
+          </Link>
+          <Link href={hrefs.replay} aria-current={replay ? "page" : undefined} className={tab(replay)}>
+            Replay
+          </Link>
+        </nav>
         <p className="ml-auto text-right">
           {view ? (
             <>
