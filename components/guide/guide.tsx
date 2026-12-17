@@ -8,7 +8,7 @@ const LEVELS = [
     name: "Tight",
     text: "Spare power is running low, or will be within 2 hours, or CAISO has put out an early warning.",
   },
-  { level: "emergency", name: "Emergency", text: "CAISO has declared an energy emergency: EEA 1, 2 or 3." },
+  { level: "emergency", name: "Emergency", text: "CAISO has declared an energy emergency, in three steps: EEA 1, 2 and 3. Step 1 fills the top with red; steps 2 and 3 fill the whole page." },
   { level: "delayed", name: "Delayed", text: "CAISO's numbers are over 20 minutes old. The grid itself may be fine." },
 ] as const;
 

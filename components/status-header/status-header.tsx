@@ -6,7 +6,7 @@ import { StatusIcon } from "../icons/status-icon";
 import { CONTENT } from "../section";
 import { LEVEL_WORDS } from "../status-chip";
 import { Ticking } from "../ticking";
-import type { View } from "../view";
+import { emergencyStep, type View } from "../view";
 import { Fullness } from "./fullness";
 
 const FIELDS: Record<StatusLevel, string> = {
@@ -58,9 +58,15 @@ export function StatusHeader({ view }: { view: View | null }) {
     <section aria-label="Grid status" className={FIELDS[level]}>
       <div className={`${CONTENT} grid gap-x-6 gap-y-6 py-6 desktop:grid-cols-12`}>
         <div className="@container min-w-0 desktop:col-span-8">
-          <p className="flex items-center gap-2 text-level">
+          <p className="flex flex-wrap items-center gap-x-2 text-level">
             <StatusIcon level={level} className="-ml-1 size-[1.1em] shrink-0" />
             {LEVEL_WORDS[level]}
+            {/* EEA 1 fills only this flag, EEA 2 and 3 the whole page. The step says why. */}
+            {emergencyStep(status) && (
+              <span className="basis-full text-reason font-strong tablet:basis-auto">
+                <span className="sr-only">, </span>step {emergencyStep(status)} of 3
+              </span>
+            )}
           </p>
           {value === null ? (
             <p className="my-4 text-level">No data</p>

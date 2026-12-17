@@ -4,7 +4,7 @@ import { animate } from "motion/mini";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionPrefs } from "../motion";
 import { LEVEL_WORDS } from "../status-chip";
-import { fillsScreen, type View } from "../view";
+import { fillsScreen, levelWords, type View } from "../view";
 
 /** How high the color stands. Late data is not a worse grid, so it neither rises nor falls. */
 function rank(view: View): number {
@@ -80,7 +80,7 @@ export function RisingField({
     };
   }, [change, raise, lower]);
 
-  const message = news && `${LEVEL_WORDS[news.status.level]}. ${news.status.reason}`;
+  const message = news && `${levelWords(news.status, LEVEL_WORDS)}. ${news.status.reason}`;
   const urgent = news?.status.level === "emergency";
   return (
     <div className="relative">
