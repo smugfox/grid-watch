@@ -1,4 +1,4 @@
-import type { Moment, View } from "@/components/view";
+import type { Moment, Stretch, View } from "@/components/view";
 import { mw } from "@/components/format";
 import type { Alert, Fuel, GridDay, Interval } from "@/lib/grid/types";
 import { getStatus } from "@/lib/status";
@@ -37,14 +37,15 @@ export function viewAt(
   };
 }
 
-type WholeDay = { changes: Moment[]; longestReasons: string[] };
+type WholeDay = { changes: Moment[]; stretches: Stretch[]; longestReasons: string[] };
 const wholeDays = new WeakMap<StoredDay, WholeDay>();
 
 /** Worked out once per day, so moving the slider stays quick. */
-function wholeDay(stored: StoredDay): WholeDay {
+export function wholeDay(stored: StoredDay): WholeDay {
   const cached = wholeDays.get(stored);
   if (cached) return cached;
   const changes: Moment[] = [];
+  const stretches: Stretch[] = [];
   const longest = new Map<string, string>();
   let level: string | null = null;
   for (const i of stored.day.intervals) {
@@ -52,9 +53,13 @@ function wholeDay(stored: StoredDay): WholeDay {
     const { level: next, reason } = getStatus(stored.day, stored.alerts, i.t);
     if (reason.length > (longest.get(next)?.length ?? 0)) longest.set(next, reason);
     if (level !== null && next !== level) changes.push({ t: i.t, text: `Status changed from ${level} to ${next}` });
+    const last = stretches.at(-1);
+    const to = new Date(Date.parse(i.t) + 5 * 60_000).toISOString();
+    if (last?.level === next) last.to = to;
+    else stretches.push({ from: i.t, to, level: next });
     level = next;
   }
-  const result = { changes, longestReasons: [...longest.values()] };
+  const result = { changes, stretches, longestReasons: [...longest.values()] };
   wholeDays.set(stored, result);
   return result;
 }

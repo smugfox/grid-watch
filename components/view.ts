@@ -1,5 +1,5 @@
 import type { Alert, GridDay } from "@/lib/grid/types";
-import type { Status } from "@/lib/status";
+import type { Status, StatusLevel } from "@/lib/status";
 
 /**
  * What every console section receives. The shapes come from docs/api.md, so
@@ -20,6 +20,9 @@ export type View = {
   /** Notable moments up to `now`, oldest first. */
   moments: Moment[];
 };
+
+/** A stretch of the day at one level. */
+export type Stretch = { from: string; to: string; level: StatusLevel };
 
 export type Moment = { t: string; text: string; value?: string; alert?: boolean };
 

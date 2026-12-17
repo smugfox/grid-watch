@@ -7,7 +7,7 @@ import { CONTENT } from "@/components/section";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
 import { Console } from "./console";
 import { MODE_HREFS } from "./links";
-import { viewAt, type StoredDay } from "./view-at";
+import { viewAt, wholeDay, type StoredDay } from "./view-at";
 
 const HOUR = 60 * 60_000;
 const TICK = 250;
@@ -78,7 +78,7 @@ export function ReplayConsole({
       view={view}
       days={days}
       date={date}
-      alerts={stored.alerts}
+      stretches={wholeDay(stored).stretches}
       playing={playing}
       speed={speed}
       error={error}

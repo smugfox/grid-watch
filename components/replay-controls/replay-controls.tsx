@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
-import type { Alert } from "@/lib/grid/types";
 import { makeScale } from "../chart/plot";
 import { time } from "../format";
 import { ChevronDown } from "../icons/chevron-down";
-import type { View } from "../view";
+import type { Stretch, View } from "../view";
 
 const BOX = "h-target border border-ink px-3";
 const STEP_MS = 5 * 60_000;
@@ -34,8 +33,8 @@ export type ReplayControlsProps = {
   view: View;
   days: ReplayDayInfo[];
   date: string;
-  /** Every alert of the day, also the ones still to come. */
-  alerts: Alert[];
+  /** The level across the whole day, also what is still to come. */
+  stretches: Stretch[];
   playing: boolean;
   speed: Speed;
   error?: string;
@@ -48,7 +47,7 @@ export type ReplayControlsProps = {
 
 /** Day, play, speed, time slider, and a way back. Native controls for now; React Aria comes with the final version. */
 export function ReplayControls(props: ReplayControlsProps) {
-  const { view, days, date, alerts, playing, speed, error, liveHref } = props;
+  const { view, days, date, stretches, playing, speed, error, liveHref } = props;
   const x = makeScale(view.day.intervals, [0, 1], 1).x;
   const start = Date.parse(view.day.intervals[0].t);
   const at = x(view.now);
@@ -77,13 +76,16 @@ export function ReplayControls(props: ReplayControlsProps) {
       <div className="order-first min-w-0 grow desktop:order-none">
         <div className="relative h-6 rounded-round has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-current">
           <div className="absolute inset-x-0 top-1/2 border-t border-ink" />
-          {alerts.map((a) => (
-            <div
-              key={a.id}
-              className="absolute top-1/2 h-2 -translate-y-1/2 bg-line-strong"
-              style={{ left: `${x(a.start)}%`, width: `${(a.end ? x(a.end) : 100) - x(a.start)}%` }}
-            />
-          ))}
+          {/* Emergency is taller as well as red, so the two levels differ without color. */}
+          {stretches.map((s) =>
+            s.level === "tight" || s.level === "emergency" ? (
+              <div
+                key={s.from}
+                className={`absolute top-1/2 -translate-y-1/2 border border-ink ${s.level === "tight" ? "h-2 bg-tight" : "h-4 bg-emergency"}`}
+                style={{ left: `${x(s.from)}%`, width: `${x(s.to) - x(s.from)}%` }}
+              />
+            ) : null,
+          )}
           <span
             className="absolute size-6 -translate-x-1/2 rounded-round border border-ink bg-page"
             style={{ left: `${at}%` }}
@@ -92,7 +94,7 @@ export function ReplayControls(props: ReplayControlsProps) {
           <input
             type="range"
             aria-label="Time of day"
-            aria-valuetext={time(view.now)}
+            aria-valuetext={`${time(view.now)}, ${view.status.level}`}
             min={0}
             max={287}
             value={Math.floor((Date.parse(view.now) - start) / STEP_MS)}
