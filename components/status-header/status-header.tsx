@@ -5,6 +5,7 @@ import { day, keepTogether, mw, num, time, timeRange } from "../format";
 import { StatusIcon } from "../icons/status-icon";
 import { CONTENT } from "../section";
 import type { View } from "../view";
+import { Comparison } from "./comparison";
 
 const WORDS: Record<StatusLevel, string> = {
   normal: "Normal",
@@ -107,7 +108,7 @@ export function StatusHeader({ view }: { view: View | null }) {
           </p>
         </div>
         <div className="flex min-w-0 flex-col gap-6 border-t border-current pt-4 desktop:col-span-4 desktop:border-t-0 desktop:border-l desktop:pt-0 desktop:pl-6">
-          <ActiveAlerts alerts={status.activeAlerts} mode={mode} keepRoom={mode === "replay" && view.alertsInDay > 0} />
+          <ActiveAlerts view={view} />
           <dl className="grid grid-cols-2 gap-x-4 border-t border-current pt-3">
             <Fact
               name={mode === "live" && !status.dataDelayed ? "In use now" : "In use"}
@@ -170,13 +171,20 @@ function helpFor(value: number | null, headroom: number | null): string {
     : "More power is in use than CAISO expected to have. Here, bigger is worse.";
 }
 
-function ActiveAlerts({ alerts, mode, keepRoom }: { alerts: Alert[]; mode: View["mode"]; keepRoom: boolean }) {
+/** The alerts in effect. With none, the space goes to a comparison that gives the number a scale. */
+function ActiveAlerts({ view }: { view: View }) {
+  const { mode } = view;
+  const alerts: Alert[] = view.status.activeAlerts;
+  const keepRoom = mode === "replay" && view.alertsInDay > 0;
   const hidden = (shown: number) => alerts.length - shown;
   return (
     <div className={keepRoom ? "min-h-[10lh] desktop:min-h-[14lh]" : ""}>
       <h2 className="font-strong">Alerts</h2>
       {alerts.length === 0 ? (
-        <p>None in effect</p>
+        <>
+          <p>None in effect</p>
+          <Comparison view={view} />
+        </>
       ) : (
         <>
           <ul>
