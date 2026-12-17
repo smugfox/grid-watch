@@ -1,5 +1,5 @@
-import { StatusIcon } from "../icons/status-icon";
 import { Section } from "../section";
+import { StatusChip } from "../status-chip";
 
 const LEVELS = [
   { level: "normal", name: "Normal", text: "There is enough power, with room to spare." },
@@ -28,6 +28,10 @@ const WORDS = [
   {
     name: "Evening ramp",
     text: "The climb in net demand as the sun sets. Solar fades while people are still using power, so other sources have to rise fast.",
+  },
+  {
+    name: "Demand response",
+    text: "Homes and businesses that signed up to use less power when the grid needs it.",
   },
   {
     name: "Replay",
@@ -61,18 +65,15 @@ export function Guide() {
   return (
     <div id="guide" className="scroll-mt-24">
       <Section
+        side
         title="How to read this page"
+        help="Power has to be made at the moment it is used. This page shows how close California is to running short, and why. If you only read one thing, read the big number at the top: it is the power left to spare. Days in 2020 have no capacity forecast, so there it is the power in use."
         source="Alert meanings are simplified from CAISO's Emergency Notifications fact sheet, August 2023."
       >
-        <p className="max-w-prose">
-          Power has to be made at the moment it is used. This page shows how close California is to running short, and
-          why. If you only read one thing, read the big number at the top: it is the power left to spare. Days in 2020 have no
-          capacity forecast, so there it is the power in use.
-        </p>
-        <div className="mt-3 grid gap-x-6 gap-y-8 desktop:grid-cols-3">
+        <div className="flex flex-col gap-8">
           <Terms title="The four levels">
             {LEVELS.map((l) => (
-              <Term key={l.name} name={l.name} text={l.text} icon={<StatusIcon level={l.level} className="size-icon-control shrink-0" />} />
+              <Term key={l.name} name={<StatusChip level={l.level} />} text={l.text} />
             ))}
           </Terms>
           <Terms title="Words on this page">
@@ -80,7 +81,7 @@ export function Guide() {
               <Term key={w.name} {...w} />
             ))}
           </Terms>
-          <Terms title="Alerts, and what they ask">
+          <Terms title="Alerts">
             {ALERTS.map((a) => (
               <Term key={a.name} {...a} />
             ))}
@@ -95,19 +96,16 @@ function Terms({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div className="min-w-0">
       <h3 className="pb-2 font-strong">{title}</h3>
-      <dl>{children}</dl>
+      <dl className="grid gap-x-6 tablet:grid-cols-2">{children}</dl>
     </div>
   );
 }
 
-function Term({ name, text, icon }: { name: string; text: string; icon?: React.ReactNode }) {
+function Term({ name, text }: { name: React.ReactNode; text: string }) {
   return (
     <div className="border-t border-line py-3">
-      <dt className="flex items-center gap-2 font-strong">
-        {icon}
-        {name}
-      </dt>
-      <dd className="max-w-prose">{text}</dd>
+      <dt className="font-strong">{name}</dt>
+      <dd className="mt-1 text-pretty">{text}</dd>
     </div>
   );
 }

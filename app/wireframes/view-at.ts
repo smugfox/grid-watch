@@ -1,4 +1,5 @@
 import type { Moment, Stretch, View } from "@/components/view";
+import { alertMeaning } from "@/components/alerts";
 import { mw } from "@/components/format";
 import type { Alert, Fuel, GridDay, Interval } from "@/lib/grid/types";
 import { getStatus } from "@/lib/status";
@@ -52,7 +53,7 @@ export function wholeDay(stored: StoredDay): WholeDay {
     if (i.demand === null) continue;
     const { level: next, reason } = getStatus(stored.day, stored.alerts, i.t);
     if (reason.length > (longest.get(next)?.length ?? 0)) longest.set(next, reason);
-    if (level !== null && next !== level) changes.push({ t: i.t, text: `Status changed from ${level} to ${next}` });
+    if (level !== null && next !== level) changes.push({ t: i.t, text: "Level changed to", level: next });
     const last = stretches.at(-1);
     const to = new Date(Date.parse(i.t) + 5 * 60_000).toISOString();
     if (last?.level === next) last.to = to;
@@ -85,28 +86,29 @@ function momentsSoFar(day: GridDay, alerts: Alert[], now: string, changes: Momen
   // Extremes of the whole day so far. Skipped if set before 8 am (left over from the night
   // before, so not news) or if the latest reading is still setting it.
   const morning = Date.parse(day.intervals[0].t) + 8 * 60 * 60_000;
-  const extreme = (text: string, sign: 1 | -1, get: (i: Interval) => number | null) => {
+  const extreme = (text: string, sign: 1 | -1, get: (i: Interval) => number | null, note?: string) => {
     const score = (i: Interval) => sign * (get(i) ?? -sign * Infinity);
     const best = iv.reduce((a, b) => (score(b) > score(a) ? b : a));
     const v = get(best);
-    if (v !== null && best !== iv.at(-1) && Date.parse(best.t) >= morning) moments.push({ t: best.t, text, value: mw(v) });
+    if (v !== null && best !== iv.at(-1) && Date.parse(best.t) >= morning) moments.push({ t: best.t, text, value: mw(v), note });
   };
   const fuel = (key: Fuel) => (i: Interval) => i.fuel[key];
   extreme("Highest demand so far", 1, (i) => i.demand);
-  extreme("Lowest net demand so far", -1, (i) => i.netDemand);
-  extreme("Highest net demand so far", 1, (i) => i.netDemand);
+  extreme("Lowest net demand so far", -1, (i) => i.netDemand, "The least left after solar and wind");
+  extreme("Highest net demand so far", 1, (i) => i.netDemand, "The most left after solar and wind");
   extreme("Highest solar so far", 1, fuel("solar"));
 
   const over = iv.find((i) => i.raCapacity !== null && i.demand !== null && i.demand > i.raCapacity);
-  if (over) moments.push({ t: over.t, text: "Demand passed forecast capacity", value: mw(over.demand ?? 0) });
+  if (over) moments.push({ t: over.t, text: "Demand passed forecast capacity", value: mw(over.demand ?? 0), note: "More power in use than CAISO expected to have" });
   const response = iv.find((i) => i.demandResponse !== null && i.demandResponse > 0);
-  if (response) moments.push({ t: response.t, text: "Demand response turned on" });
+  if (response) moments.push({ t: response.t, text: "Demand response turned on", note: "Customers who signed up cut back" });
 
-  moments.push(...changes.filter((m) => Date.parse(m.t) <= Date.parse(iv[iv.length - 1].t)));
   const dayStart = Date.parse(day.intervals[0].t);
   for (const a of alerts) {
-    if (Date.parse(a.start) >= dayStart) moments.push({ t: a.start, text: `${a.label} started`, alert: true });
+    if (Date.parse(a.start) >= dayStart) moments.push({ t: a.start, text: `${a.label} started`, alert: true, note: alertMeaning(a) ?? undefined });
     if (a.end && Date.parse(a.end) <= Date.parse(now)) moments.push({ t: a.end, text: `${a.label} ended`, alert: true });
   }
+  // Last, so a level change comes first among things that happened together: the log runs newest first.
+  moments.push(...changes.filter((m) => Date.parse(m.t) <= Date.parse(iv[iv.length - 1].t)));
   return moments.sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
 }

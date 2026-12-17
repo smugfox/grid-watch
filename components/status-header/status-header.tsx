@@ -4,15 +4,9 @@ import { alertMeaning } from "../alerts";
 import { day, keepTogether, mw, num, time, timeRange } from "../format";
 import { StatusIcon } from "../icons/status-icon";
 import { CONTENT } from "../section";
+import { LEVEL_WORDS } from "../status-chip";
 import type { View } from "../view";
 import { Fullness } from "./fullness";
-
-const WORDS: Record<StatusLevel, string> = {
-  normal: "Normal",
-  tight: "Tight",
-  emergency: "Emergency",
-  delayed: "Delayed",
-};
 
 const FIELDS: Record<StatusLevel, string> = {
   normal: "border-b border-line",
@@ -65,7 +59,7 @@ export function StatusHeader({ view }: { view: View | null }) {
         <div className="@container min-w-0 desktop:col-span-8">
           <p className="flex items-center gap-2 text-level">
             <StatusIcon level={level} className="-ml-1 size-[1.1em] shrink-0" />
-            {WORDS[level]}
+            {LEVEL_WORDS[level]}
           </p>
           {value === null ? (
             <p className="my-4 text-level">No data</p>

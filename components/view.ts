@@ -24,7 +24,16 @@ export type View = {
 /** A stretch of the day at one level. */
 export type Stretch = { from: string; to: string; level: StatusLevel };
 
-export type Moment = { t: string; text: string; value?: string; alert?: boolean };
+export type Moment = {
+  t: string;
+  text: string;
+  value?: string;
+  /** What it means, in a few plain words. */
+  note?: string;
+  /** The level it changed to. Shown after the text, with its color and icon. */
+  level?: StatusLevel;
+  alert?: boolean;
+};
 
 /** EEA 2 and 3 turn the whole screen red. EEA 1 only fills the flag. */
 export function fillsScreen(status: Status): boolean {
