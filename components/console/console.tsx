@@ -16,6 +16,12 @@ import type { View } from "../view";
 
 const STILL: Time = { runs: false };
 
+const FOOTER_NOTES = [
+  ["Data", "From the California ISO (CAISO). Each section names its report and time."],
+  ["Coverage", "About 80% of California. Los Angeles, Sacramento and a few other areas run their own grids, so they aren't shown."],
+  ["Not official", "Grid Watch is not a CAISO product. Check caiso.com before acting on anything here."],
+] as const;
+
 /** The whole page, in the order set by docs/design/wireframes.md. */
 export function Console({
   view,
@@ -47,11 +53,20 @@ export function Console({
         <Sections view={view} />
       </TimeContext>
       <footer className="border-t border-line">
-        <p className={`${CONTENT} py-6 text-small`}>
-          Data from the California ISO, which runs the grid for about 80% of California. Los Angeles,
-          Sacramento and a few other areas run their own grids and aren&apos;t shown here. Grid Watch is
-          not an official CAISO product.
-        </p>
+        <div className={`${CONTENT} grid gap-6 py-8 text-small desktop:grid-cols-12`}>
+          <div className="flex flex-col gap-1 desktop:col-span-4 desktop:border-t desktop:border-transparent desktop:pt-3 desktop:pr-6">
+            <p className="font-strong">Grid Watch</p>
+            <p className="max-w-prose text-pretty">A live console for California&apos;s power grid, with replays of past emergencies.</p>
+          </div>
+          <dl className="grid gap-x-6 tablet:grid-cols-3 desktop:col-span-8">
+            {FOOTER_NOTES.map(([name, text]) => (
+              <div key={name} className="flex flex-col gap-1 border-t border-line py-3">
+                <dt className="font-strong">{name}</dt>
+                <dd className="text-pretty">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </footer>
     </div>
   );
