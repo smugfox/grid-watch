@@ -45,6 +45,7 @@ export function Emissions({ view }: { view: View | null }) {
       <Plot
         scale={s}
         unit="tons"
+        gutter="ml-[88px]"
         now={latest.t}
         nowValue={latest.co2Total}
         className={HEIGHT}
@@ -73,7 +74,7 @@ function Row({ name, value, word }: { name: string; value: number | null; word?:
       <dt>{name}</dt>
       <dd className="text-right whitespace-nowrap">
         {word && value !== null && value < 0 && `${word}, `}
-        {value === null ? "No data" : num(value)}
+        {value === null ? "No data" : `${num(value)} tons`}
       </dd>
     </div>
   );

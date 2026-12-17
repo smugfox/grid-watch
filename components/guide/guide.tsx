@@ -67,7 +67,7 @@ export function Guide() {
       <Section
         side
         title="How to read this page"
-        help="Power has to be made at the moment it is used. This page shows how close California is to running short, and why. If you only read one thing, read the big number at the top: it is the power left to spare. Days in 2020 have no capacity forecast, so there it is the power in use."
+        help="Power has to be made at the moment it is used. This page shows how close California is to running short, and why. If you only read one thing, read the big number at the top: it is the power left to spare. Days before Aug 2021 have no capacity forecast, so there it is the power in use."
         source="Alert meanings are simplified from CAISO's Emergency Notifications fact sheet, August 2023."
       >
         <div className="flex flex-col gap-8">

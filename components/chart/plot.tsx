@@ -71,6 +71,7 @@ export function Plot({
   children,
   sofar,
   labels,
+  gutter = GUTTER,
 }: {
   scale: Scale;
   unit: string;
@@ -84,6 +85,8 @@ export function Plot({
   /** What ends at now. It is uncovered as the marker moves. */
   sofar: React.ReactNode;
   labels?: React.ReactNode;
+  /** Left room for the axis labels. Wider when the top label is long, like "10,000 tons". */
+  gutter?: string;
 }) {
   const span = scale.hi - scale.lo;
   const step = [1_000, 2_000, 5_000, 10_000, 20_000].find((s) => span / s <= 6) ?? 20_000;
@@ -98,7 +101,7 @@ export function Plot({
 
   return (
     <div role="img" aria-label={label} className="@container pt-6 text-axis">
-      <div ref={plot} className={`relative ${GUTTER} ${className}`}>
+      <div ref={plot} className={`relative ${gutter} ${className}`}>
         {ticks.map((v) => (
           <div key={v} className="absolute inset-x-0" style={{ top: `${scale.y(v)}%` }}>
             <div
