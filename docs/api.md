@@ -105,6 +105,6 @@ type Alert = {
 ## The page
 
 - `/` is live. The server draws the first view from `getLiveGrid`; the page then asks `/api/grid` every minute and builds a `View` with `liveView` (`lib/grid/view-at.ts`). Status is worked out again in the browser against the clock, so a page that stops getting answers turns delayed.
-- `/replay/{date}` is replay, prerendered for every stored day. `/replay` opens Sep 6, 2022. `/replay/today` replays today so far from the live data, and stops at the latest reading; the picker offers it at the top. The clock runs in the browser, and `viewAt` decides what is known at each moment.
+- `/replay/{date}` is replay, prerendered for every stored day. `/replay` opens `/replay/today`, which replays today so far from the live data, and stops at the latest reading. With no readings yet it opens Sep 6, 2022. The clock runs in the browser, and `viewAt` decides what is known at each moment.
 - Moments for the event log come from `getMoments` (`lib/grid/moments.ts`), and the evening ramp from `eveningRamp` (`lib/grid/ramp.ts`).
 - **Two peak numbers exist.** The 5-minute peak (from intervals) is lower than CAISO's instantaneous record. We only serve the 5-minute values.
