@@ -140,7 +140,7 @@ Supply, emissions and the log stay on light panels in every state.
 - **Day picker:** starts with the heat wave, Aug 31 to Sep 9, 2022. Then August 2020, then July 20, 2023, then normal days. The default is Sep 6, 2022.
 - **Speed:** slow (an hour in 1 minute), medium (12 seconds) and fast (4 seconds). Starts at medium, where a full day takes about 5 minutes. The brief said 1x to 60x, but readings come every 5 minutes, so when Robin tried 1x and 60x both looked frozen.
 - **Nothing jumps:** in replay, space is kept for the day's longest sentence and its alerts, so sections stay put as the level changes. Only the event log grows. Opening a stress day starts an hour before its first Flex Alert or emergency, not at midnight.
-- **Scrubber:** the whole day, with alert windows marked on it, so people can jump to the moment that matters. This is the one place that shows what is coming.
+- **Scrubber:** the whole day, with tight in yellow and emergency in taller red, so people can jump to the moment that matters. This is the one place that shows what is coming.
 - **Working in the wireframe:** day, play, speed and scrubber all run on stored days, with native controls. The final ones use React Aria.
 - **Desktop:** controls sit in the mode bar. **Phone:** they are fixed to the bottom, within reach of a thumb.
 
