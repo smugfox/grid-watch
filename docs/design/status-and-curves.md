@@ -45,4 +45,4 @@ The line shows the level across the whole day: thin yellow for tight, taller red
 
 ## Next
 
-Motion (the rising flag, ticking numbers), then the same finish for replay controls, supply mix, emissions, event log and guide.
+Motion (the rising flag, ticking numbers), then the same finish for supply mix, emissions, event log and guide.

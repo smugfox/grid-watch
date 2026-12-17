@@ -130,7 +130,7 @@ Supply, emissions and the log stay on light panels in every state.
 | | Live | Replay |
 | --- | --- | --- |
 | Mode bar | "Live", today's date, clock | "Replay", the past date, the replay clock |
-| Controls | None | Day picker, play or pause, speed, scrubber, "Back to live" |
+| Controls | None | Day picker, play or pause, scrubber, speed. The Live tab is the way back |
 | Freshness | "Updated 2 minutes ago" | Not shown |
 | Delayed state | Possible | Never. Missing data says "No data" |
 | Now marker | Moves every 5 minutes | Moves with the replay clock |
@@ -141,7 +141,7 @@ Supply, emissions and the log stay on light panels in every state.
 - **Speed:** slow (an hour in 1 minute), medium (12 seconds) and fast (4 seconds). Starts at medium, where a full day takes about 5 minutes. The brief said 1x to 60x, but readings come every 5 minutes, so when Robin tried 1x and 60x both looked frozen.
 - **Nothing jumps:** in replay, space is kept for the day's longest sentence and its alerts, so sections stay put as the level changes. Only the event log grows. Opening a stress day starts an hour before its first Flex Alert or emergency, not at midnight.
 - **Scrubber:** the whole day, with tight in yellow and emergency in taller red, so people can jump to the moment that matters. This is the one place that shows what is coming.
-- **Working in the wireframe:** day, play, speed and scrubber all run on stored days, with native controls. The final ones use React Aria.
+- **Working in the wireframe:** day, play, speed and scrubber all run on stored days. The finished controls are in `docs/design/replay-controls.md`.
 - **Desktop:** controls sit in the mode bar. **Phone:** they are fixed to the bottom, within reach of a thumb.
 
 ## Source labels
