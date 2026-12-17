@@ -79,7 +79,15 @@ export function StatusHeader({ view }: { view: View | null }) {
               <span className="text-[max(0.17em,1rem)] leading-[1.05] tracking-[0]">
                 {captionFor(headroom).map((l) => (
                   <span key={l} className="block">
-                    {l}{" "}
+                    {/* The narrowest phones have no room for "forecast". The sentence below says it. */}
+                    {l.startsWith("forecast ") ? (
+                      <>
+                        <span className="@max-[300px]:hidden">forecast </span>
+                        {l.slice(9)}
+                      </>
+                    ) : (
+                      l
+                    )}{" "}
                   </span>
                 ))}
               </span>
@@ -109,7 +117,7 @@ export function StatusHeader({ view }: { view: View | null }) {
         </div>
         <div className="flex min-w-0 flex-col gap-6 border-t border-current pt-4 desktop:col-span-4 desktop:border-t-0 desktop:border-l desktop:pt-0 desktop:pl-6">
           <ActiveAlerts view={view} />
-          <dl className="grid grid-cols-2 gap-x-4 border-t border-current pt-3">
+          <dl className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-x-4 gap-y-2 border-t border-current pt-3">
             <Fact
               name={mode === "live" && !status.dataDelayed ? "In use now" : "In use"}
               value={current?.demand ?? null}
