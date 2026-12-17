@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
 import { ReplayControls } from "@/components/replay-controls/replay-controls";
 import type { Speed } from "@/components/replay-controls/speed-picker";
@@ -12,6 +12,7 @@ import { viewAt, wholeDay, type StoredDay } from "./view-at";
 
 const HOUR = 60 * 60_000;
 const TICK = 250;
+const STEP = 5 * 60_000;
 
 /** The last 5-minute reading of the day. */
 const lastMoment = (s: StoredDay) => Date.parse(s.day.intervals[0].t) + 24 * HOUR - 5 * 60_000;
@@ -54,9 +55,16 @@ export function ReplayConsole({
     return () => clearInterval(timer);
   }, [playing, held, speed, end]);
 
-  const view = useMemo(() => viewAt(stored, new Date(now).toISOString(), "replay"), [stored, now]);
+  // Readings come every 5 minutes, so the page only changes that often. It also follows the clock at lower
+  // priority: the slider keeps up with a finger, and a slow phone skips the steps it has no time to draw.
+  const step = Math.floor(now / STEP) * STEP;
+  const latest = useMemo(() => ({ stored, step }), [stored, step]);
+  const shown = useDeferredValue(latest);
+  const view = useMemo(() => viewAt(shown.stored, new Date(shown.step).toISOString(), "replay"), [shown]);
+  const clock = new Date(now).toISOString();
 
-  async function pick(next: string) {
+  const current = stored.day.date;
+  const pick = useCallback(async (next: string) => {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -73,16 +81,17 @@ export function ReplayConsole({
       setNow(openingMoment({ day, alerts }));
     } catch {
       if (controller.signal.aborted) return;
-      setDate(stored.day.date);
+      setDate(current);
       setError("That day didn't load. Try again.");
     } finally {
       if (request.current === controller) setLoading(false);
     }
-  }
+  }, [current]);
 
   const controls = (
     <ReplayControls
-      view={view}
+      start={stored.day.intervals[0].t}
+      now={clock}
       days={days}
       date={date}
       stretches={wholeDay(stored).stretches}
@@ -102,9 +111,9 @@ export function ReplayConsole({
       }}
     />
   );
-  if (!barOnly) return <Console view={view} controls={controls} />;
+  if (!barOnly) return <Console view={view} now={clock} controls={controls} />;
   return (
-    <ModeBar view={view} hrefs={MODE_HREFS}>
+    <ModeBar view={view} now={clock} hrefs={MODE_HREFS}>
       <div className={`${CONTENT} border-t border-line py-2`}>{controls}</div>
     </ModeBar>
   );

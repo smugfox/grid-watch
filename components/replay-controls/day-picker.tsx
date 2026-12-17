@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import {
   Button,
   Header,
@@ -29,8 +30,8 @@ function split(label: string): [string, string] {
   return [date, what && what[0].toUpperCase() + what.slice(1)];
 }
 
-/** The stored days, grouped. Opens below the bar, or above it on a phone. */
-export function DayPicker({
+/** The stored days, grouped. Opens below the bar, or above it on a phone. Remembered, so it sits out every tick of the clock. */
+export const DayPicker = memo(function DayPicker({
   days,
   date,
   onDate,
@@ -89,4 +90,4 @@ export function DayPicker({
       </Popover>
     </Select>
   );
-}
+});

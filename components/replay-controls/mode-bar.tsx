@@ -6,10 +6,13 @@ import type { View } from "../view";
 /** Live or replay, the date and the clock. Stays in view and stays light in every state. */
 export function ModeBar({
   view,
+  now = view?.now,
   hrefs,
   children,
 }: {
   view: View | null;
+  /** The clock, when it runs ahead of the view. */
+  now?: string;
   hrefs: { live: string; replay: string };
   children?: React.ReactNode;
 }) {
@@ -29,15 +32,15 @@ export function ModeBar({
           </Link>
         </nav>
         <p className="ml-auto text-right">
-          {view ? (
+          {view && now ? (
             <>
               <span className="block font-strong">
                 {/* On a phone the Replay tab beside it says this. */}
                 {replay && <span className="hidden tablet:inline">Replay, </span>}
-                {day(view.now)}
+                {day(now)}
               </span>
               <span className="block text-small">
-                {time(view.now)}
+                {time(now)}
                 {!replay && view.status.asOf && (
                   <span className="hidden tablet:inline">. Last update {time(view.status.asOf)}</span>
                 )}

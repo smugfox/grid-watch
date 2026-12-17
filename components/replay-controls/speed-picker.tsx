@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
 
 export const SPEEDS = [60, 300, 900] as const;
@@ -13,7 +14,7 @@ const NAMES: Record<Speed, [name: string, detail: string]> = {
 };
 
 /** Three choices, all in view. */
-export function SpeedPicker({
+export const SpeedPicker = memo(function SpeedPicker({
   speed,
   onSpeed,
   className = "",
@@ -46,4 +47,4 @@ export function SpeedPicker({
       ))}
     </RadioGroup>
   );
-}
+});

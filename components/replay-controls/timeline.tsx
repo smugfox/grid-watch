@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { Slider, SliderThumb, SliderTrack } from "react-aria-components";
-import { makeScale } from "../chart/plot";
 import { time } from "../format";
-import type { Stretch, View } from "../view";
+import type { Stretch } from "../view";
 
 const STEP_MS = 5 * 60_000;
+const DAY_MS = 24 * 60 * 60_000;
 const LAST = 287;
 const HOUR = 12;
 
@@ -15,29 +15,33 @@ const HOUR = 12;
  * move 5 minutes, Page Up and Page Down an hour, Home and End to the ends.
  */
 export function Timeline({
-  view,
+  start: startIso,
+  now,
   stretches,
   loading = false,
   onSeek,
   className = "",
 }: {
-  view: View;
+  /** Midnight of the day, Pacific time. */
+  start: string;
+  now: string;
   stretches: Stretch[];
   loading?: boolean;
   /** `done` is false while the thumb is still held. */
   onSeek: (now: string, done: boolean) => void;
   className?: string;
 }) {
-  const x = makeScale(view.day.intervals, [0, 1], 1).x;
-  const start = Date.parse(view.day.intervals[0].t);
-  const step = Math.min(LAST, Math.max(0, Math.floor((Date.parse(view.now) - start) / STEP_MS)));
+  const start = Date.parse(startIso);
+  const x = (iso: string) => Math.min(100, Math.max(0, ((Date.parse(iso) - start) / DAY_MS) * 100));
+  const step = Math.min(LAST, Math.max(0, Math.floor((Date.parse(now) - start) / STEP_MS)));
   const at = (step / LAST) * 100;
   const seek = (to: number, done: boolean) =>
     onSeek(new Date(start + Math.min(LAST, Math.max(0, to)) * STEP_MS).toISOString(), done);
 
   // The slider would read out "217". Say the time and the level instead.
   const input = useRef<HTMLInputElement>(null);
-  const spoken = `${time(view.now)}, ${view.status.level}`;
+  const level = stretches.find((s) => now >= s.from && now < s.to)?.level ?? "no data";
+  const spoken = `${time(now)}, ${level}`;
   useEffect(() => input.current?.setAttribute("aria-valuetext", spoken));
 
   return (
@@ -75,7 +79,7 @@ export function Timeline({
           )}
           <SliderThumb
             inputRef={input}
-            className="top-1/2 size-6 cursor-grab rounded-round border-2 border-ink bg-page data-[dragging]:cursor-grabbing data-[dragging]:bg-ink data-[hovered]:bg-page-sunken data-[focus-visible]:outline-3 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ink"
+            className="top-1/2 size-6 cursor-grab rounded-round border-2 border-ink bg-page data-[dragging]:cursor-grabbing data-[focus-visible]:outline-3 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ink"
           />
         </SliderTrack>
       </div>
@@ -85,7 +89,7 @@ export function Timeline({
           className="absolute font-strong whitespace-nowrap"
           style={{ left: `${at}%`, transform: `translateX(-${at}%)` }}
         >
-          {loading ? "Loading" : time(view.now)}
+          {loading ? "Loading" : time(now)}
         </span>
         <span className={at > 70 ? "invisible" : ""}>12 am</span>
       </div>

@@ -3,13 +3,15 @@
 import { Button } from "react-aria-components";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
 import { PlayPause } from "../icons/play-pause";
-import type { Stretch, View } from "../view";
+import type { Stretch } from "../view";
 import { DayPicker } from "./day-picker";
 import { SpeedPicker, type Speed } from "./speed-picker";
 import { Timeline } from "./timeline";
 
 export type ReplayControlsProps = {
-  view: View;
+  /** Midnight of the day, Pacific time. */
+  start: string;
+  now: string;
   days: ReplayDayInfo[];
   date: string;
   /** The level across the whole day, also what is still to come. */
@@ -31,7 +33,7 @@ export type ReplayControlsProps = {
  * One row on desktop, two on a tablet, three on a phone. "Live" in the mode bar is the way back.
  */
 export function ReplayControls(props: ReplayControlsProps) {
-  const { view, playing, loading = false } = props;
+  const { start, now, playing, loading = false } = props;
   return (
     <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 bg-page text-ink tablet:grid-cols-[auto_minmax(0,1fr)_auto] desktop:grid-cols-[minmax(0,min(26vw,24rem))_auto_minmax(0,1fr)_auto] desktop:gap-x-6">
       <DayPicker
@@ -53,7 +55,7 @@ export function ReplayControls(props: ReplayControlsProps) {
           <span className={`[grid-area:1/1] ${playing ? "" : "invisible"}`}>Pause</span>
         </span>
       </Button>
-      <Timeline view={view} stretches={props.stretches} loading={loading} onSeek={props.onSeek} />
+      <Timeline start={start} now={now} stretches={props.stretches} loading={loading} onSeek={props.onSeek} />
       <SpeedPicker speed={props.speed} onSpeed={props.onSpeed} className="col-span-full tablet:col-span-1" />
       {props.error && (
         <p role="alert" className="col-span-full text-small font-strong">
