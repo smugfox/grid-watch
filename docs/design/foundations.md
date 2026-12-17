@@ -232,16 +232,18 @@ The page always says it is not an official CAISO product.
 | `motion-tick` | 240ms | `ease-out` | A number counts to its new value |
 | `motion-chart` | 400ms | `ease-out` | Lines extend, the now marker moves |
 | `motion-raise` | 600ms | `ease-out` | The flag rises to a higher level |
-| `motion-lower` | 400ms | `ease-in-out` | The flag clears to a lower level |
+| `motion-lower` | 400ms | `ease-in-out` | The flag sinks to a lower level |
 
 `ease-out` is `cubic-bezier(0.2, 0, 0, 1)`. `ease-in-out` is `cubic-bezier(0.4, 0, 0.2, 1)`.
 
 - **A tick** means new data arrived. Only changed numbers move.
-- **A rising field** means things got worse. It fills from the bottom edge up, once. Going from EEA 1 to EEA 2, the red grows past the flag to fill the screen.
-- **A fading field** means things eased. It is quieter than the rise.
+- **A rising field** means things got worse. It fills from the bottom edge up, once. For EEA 2 and 3 it starts at the bottom of the screen and covers the chart too.
+- **A sinking field** means things eased. The color goes back down the way it came, faster than it rose.
+- **Only time moves the field.** It moves live and while replay plays. Dragging, picking a time or a day, and opening the page change it at once.
+- Late data is not a worse grid, so delayed neither rises nor sinks.
 - **The marker moving** means time passed. In replay it moves at a steady speed.
 - Nothing loops, pulses, shakes or flashes, even in an emergency.
-- Text color changes with the field in one step, so it never crosses a low-contrast moment. If a field rises behind text, the text fades out first and returns on the new color.
+- The old page and the new page are both drawn in full, and only the edge between them moves. Text is always on its own color, so it never crosses a low-contrast moment.
 
 **Reduced motion.** One switch, `useMotionPrefs`. Numbers, fields and lines change at once, and the marker steps from interval to interval. Nothing is lost, because icon, word and field size already carry the meaning.
 

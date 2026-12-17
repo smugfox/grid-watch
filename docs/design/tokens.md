@@ -134,13 +134,13 @@ Step names are multiples of 4px. Other steps don't exist.
 
 ## Motion
 
-Use through `useMotionPrefs` once it exists. The `motion-*` utilities turn off under reduced motion.
+Use through `useMotionPrefs` in `components/motion.ts`, which repeats these values for the Motion library. Change both together. The `motion-*` utilities turn off under reduced motion.
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `--motion-tick` | `240ms` | A number counts to its new value |
 | `--motion-chart` | `400ms` | Lines extend, the now marker moves |
 | `--motion-raise` | `600ms` | The flag rises to a higher level |
-| `--motion-lower` | `400ms` | The flag clears to a lower level |
+| `--motion-lower` | `400ms` | The flag sinks to a lower level |
 | `--ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | Ticks, charts, rising |
 | `--ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | Clearing |

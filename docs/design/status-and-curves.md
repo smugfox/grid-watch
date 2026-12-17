@@ -45,4 +45,4 @@ The line shows the level across the whole day: thin yellow for tight, taller red
 
 ## Next
 
-Motion: the rising flag and ticking numbers.
+Motion. The rising flag is built (`components/status-header/rising-field.tsx`, rules in `foundations.md` section 8). Ticking numbers and charts come after Robin has seen it.
