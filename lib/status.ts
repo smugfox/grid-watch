@@ -19,8 +19,15 @@ export type StatusLevel = "normal" | "tight" | "emergency" | "delayed";
 
 export type Status = {
   level: StatusLevel;
-  /** One plain sentence. Never empty. */
+  /** One or two plain sentences. Never empty. Always `reasonParts` joined. */
   reason: string;
+  /**
+   * The reason in parts, so the UI can show the cause on its own.
+   * `cause`: why the level is what it is (an alert, a shortfall, late data).
+   * `detail`: the numbers behind it, when an alert is the cause.
+   * `late`: set when an alert holds the level but the data is late.
+   */
+  reasonParts: { cause: string; detail: string | null; late: string | null };
   /** The interval the status describes (latest actual at or before now). */
   asOf: string | null;
   /** MW. RA capacity forecast minus demand, if both are known. */
@@ -51,11 +58,16 @@ export function formatPacificTime(iso: string): string {
 }
 
 const ALERT_ORDER = ["eea_3", "eea_2", "eea_1", "eea_watch", "flex", "rmo", "other"];
+/** EEA steps in order. A higher one replaces the lower ones and the watch. */
+const EEA_STEPS = ["eea_watch", "eea_1", "eea_2", "eea_3"];
 
+/** Alerts in effect at `now`, most severe first, without EEA steps a higher one has replaced. */
 function activeAt(alerts: Alert[], now: string): Alert[] {
   const t = Date.parse(now);
-  return alerts
-    .filter((a) => Date.parse(a.start) <= t && (a.end === null || t < Date.parse(a.end)))
+  const active = alerts.filter((a) => Date.parse(a.start) <= t && (a.end === null || t < Date.parse(a.end)));
+  const highestStep = Math.max(-1, ...active.map((a) => EEA_STEPS.indexOf(a.level)));
+  return active
+    .filter((a) => !EEA_STEPS.includes(a.level) || EEA_STEPS.indexOf(a.level) === highestStep)
     .sort((a, b) => ALERT_ORDER.indexOf(a.level) - ALERT_ORDER.indexOf(b.level));
 }
 
@@ -118,51 +130,59 @@ export function getStatus(day: GridDay, alerts: Alert[], now: string): Status {
     dataDelayed,
   };
 
-  const marginTail = headroom !== null ? ` ${marginSentence(headroom)}.` : "";
+  const result = (level: StatusLevel, cause: string, detail: string | null = null, late: string | null = null): Status => ({
+    ...base,
+    level,
+    reason: [cause, detail, late].filter((x) => x !== null).join(" "),
+    reasonParts: { cause, detail, late },
+  });
+  const shortfallSentence = (p: { t: string; margin: number; reserve: number }) =>
+    `The margin is forecast to fall to ${mw(p.margin)} at ${formatPacificTime(p.t)}, less than the ${mw(p.reserve)} reserve requirement.`;
 
-  if (top && EMERGENCY_LEVELS.includes(top.level)) {
-    return { ...base, level: "emergency", reason: alertSentence(top) + marginTail };
-  }
-  if (top && TIGHT_LEVELS.includes(top.level)) {
-    return { ...base, level: "tight", reason: alertSentence(top) + marginTail };
+  if (top && (EMERGENCY_LEVELS.includes(top.level) || TIGHT_LEVELS.includes(top.level))) {
+    // An alert sets the level. The second sentence is the most useful number: a shortfall now,
+    // then one forecast later today, then the plain margin.
+    let detail: string | null = null;
+    if (headroom !== null && reserve !== null && headroom < reserve) {
+      detail = `${marginSentence(headroom)}, less than the ${mw(reserve)} reserve requirement.`;
+    } else if (firstShort) {
+      detail = shortfallSentence(firstShort);
+    } else if (headroom !== null) {
+      detail = `${marginSentence(headroom)}.`;
+    }
+    const late = !dataDelayed ? null : current ? `Data is ${minutesBehind} minutes late.` : "No demand data from CAISO yet today.";
+    return result(EMERGENCY_LEVELS.includes(top.level) ? "emergency" : "tight", alertSentence(top), detail, late);
   }
 
   if (dataDelayed) {
-    const reason = current
-      ? `CAISO data is ${minutesBehind} minutes behind. Last update ${formatPacificTime(current.t)}.`
-      : "No demand data from CAISO yet today.";
-    return { ...base, level: "delayed", reason };
+    return result(
+      "delayed",
+      current
+        ? `CAISO data is ${minutesBehind} minutes behind. Last update ${formatPacificTime(current.t)}.`
+        : "No demand data from CAISO yet today.",
+    );
   }
 
   if (headroom === null) {
-    return { ...base, level: "normal", reason: "No capacity forecast for this day, so status comes from CAISO alerts only." };
+    return result("normal", "No capacity forecast for this day, so status comes from CAISO alerts only.");
   }
 
   if (reserve !== null && headroom < reserve) {
-    return {
-      ...base,
-      level: "tight",
-      reason: `${marginSentence(headroom)}, less than the ${mw(reserve)} reserve requirement.`,
-    };
+    return result("tight", `${marginSentence(headroom)}, less than the ${mw(reserve)} reserve requirement.`);
   }
 
   if (firstShort && Date.parse(firstShort.t) - nowMs <= LOOKAHEAD_MINUTES * 60_000) {
-    return {
-      ...base,
-      level: "tight",
-      reason: `The margin is forecast to fall to ${mw(firstShort.margin)} at ${formatPacificTime(firstShort.t)}, less than the ${mw(firstShort.reserve)} reserve requirement.`,
-    };
+    return result("tight", shortfallSentence(firstShort));
   }
 
   if (firstShort) {
     // Shortfall forecast, but more than LOOKAHEAD_MINUTES away: stay normal, say what's coming.
-    return {
-      ...base,
-      level: "normal",
-      reason: `${marginSentence(headroom)}, but the margin is forecast to fall below reserves at ${formatPacificTime(firstShort.t)}.`,
-    };
+    return result(
+      "normal",
+      `${marginSentence(headroom)}, but the margin is forecast to fall below reserves at ${formatPacificTime(firstShort.t)}.`,
+    );
   }
 
   const peakTail = peak ? `, with a forecast peak of ${mw(peak.mw)} at ${formatPacificTime(peak.t)}` : "";
-  return { ...base, level: "normal", reason: `${marginSentence(headroom)}${peakTail}.` };
+  return result("normal", `${marginSentence(headroom)}${peakTail}.`);
 }

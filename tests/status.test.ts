@@ -96,8 +96,43 @@ describe("getStatus", () => {
     const flex = alert("flex", "Flex Alert", "2022-09-06T23:00:00.000Z", "2022-09-07T04:00:00.000Z");
     const s = getStatus(day([{}, { demand: 52_000 }, {}, {}]), [flex, eea3], now);
     expect(s.level).toBe("emergency");
-    expect(s.reason).toBe("EEA 3 in effect until 8:00 pm PT. Demand is 2,000 MW above forecast capacity.");
+    expect(s.reason).toBe(
+      "EEA 3 in effect until 8:00 pm PT. Demand is 2,000 MW above forecast capacity, less than the 3,000 MW reserve requirement.",
+    );
     expect(s.activeAlerts.map((a) => a.label)).toEqual(["EEA 3", "Flex Alert"]);
+  });
+
+  it("splits the reason into cause and detail", () => {
+    const flex = alert("flex", "Flex Alert", "2022-09-06T23:00:00.000Z", "2022-09-07T04:00:00.000Z");
+    const s = getStatus(day([{}, {}, {}, {}]), [flex], now);
+    expect(s.reasonParts).toEqual({
+      cause: "Flex Alert in effect until 9:00 pm PT.",
+      detail: "Demand is 10,000 MW below forecast capacity.",
+      late: null,
+    });
+    const plain = getStatus(day([{}, { demand: 48_000 }, {}, {}]), [], now);
+    expect(plain.reasonParts).toEqual({ cause: plain.reason, detail: null, late: null });
+  });
+
+  it("an alert names a forecast shortfall instead of the margin now", () => {
+    const flex = alert("flex", "Flex Alert", "2022-09-06T23:00:00.000Z", "2022-09-07T04:00:00.000Z");
+    const s = getStatus(day([{}, {}, {}, { demandForecastHA: 49_000 }]), [flex], now);
+    expect(s.reason).toBe(
+      "Flex Alert in effect until 9:00 pm PT. The margin is forecast to fall to 1,000 MW at 4:15 pm PT, less than the 3,000 MW reserve requirement.",
+    );
+  });
+
+  it("a higher EEA replaces lower ones and the watch, but not the Flex Alert", () => {
+    const start = "2022-09-06T22:00:00.000Z";
+    const end = "2022-09-07T04:00:00.000Z";
+    const alerts = [
+      alert("eea_watch", "EEA Watch", start, end),
+      alert("eea_1", "EEA 1", start, end),
+      alert("eea_3", "EEA 3", start, end),
+      alert("eea_2", "EEA 2", start, end),
+      alert("flex", "Flex Alert", start, end),
+    ];
+    expect(getStatus(day([{}, {}, {}, {}]), alerts, now).activeAlerts.map((a) => a.label)).toEqual(["EEA 3", "Flex Alert"]);
   });
 
   it("ignores alerts that haven't started or have ended", () => {
@@ -130,6 +165,8 @@ describe("getStatus", () => {
     const s = getStatus(day([{}, {}, {}, {}]), [eea], "2022-09-06T23:40:00.000Z");
     expect(s.level).toBe("emergency");
     expect(s.dataDelayed).toBe(true);
+    expect(s.reasonParts.late).toBe("Data is 25 minutes late.");
+    expect(s.reason).toMatch(/ Data is 25 minutes late\.$/);
   });
 
   it("no capacity forecast: says so instead of guessing", () => {
