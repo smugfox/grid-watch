@@ -1,3 +1,5 @@
+import { scaleLinear } from "d3-scale";
+import { area, line } from "d3-shape";
 import type { Interval } from "@/lib/grid/types";
 import { num, time } from "../format";
 
@@ -15,44 +17,26 @@ export function makeScale(intervals: Interval[], values: number[], step = 10_000
   const start = Date.parse(intervals[0].t);
   const lo = Math.floor(Math.min(...values) / step) * step;
   const hi = Math.ceil(Math.max(...values) / step) * step;
-  return {
-    x: (iso) => Math.min(100, Math.max(0, ((Date.parse(iso) - start) / DAY_MS) * 100)),
-    y: (v) => ((hi - v) / (hi - lo)) * 100,
-    lo,
-    hi,
-  };
+  const x = scaleLinear([start, start + DAY_MS], [0, 100]).clamp(true);
+  return { x: (iso) => x(Date.parse(iso)), y: scaleLinear([lo, hi], [100, 0]), lo, hi };
 }
-
-const P = (n: number) => (n * 10).toFixed(1);
 
 /** A line that breaks at nulls instead of bridging them. */
-export function linePath(intervals: Interval[], get: (iv: Interval) => number | null, s: Scale): string {
-  let d = "";
-  let pen = false;
-  for (const iv of intervals) {
-    const v = get(iv);
-    if (v === null) {
-      pen = false;
-      continue;
-    }
-    d += `${pen ? "L" : "M"}${P(s.x(iv.t))} ${P(s.y(v))}`;
-    pen = true;
-  }
-  return d;
-}
+export const linePath = (intervals: Interval[], get: (iv: Interval) => number | null, s: Scale): string =>
+  line<Interval>()
+    .defined((iv) => get(iv) !== null)
+    .x((iv) => s.x(iv.t) * 10)
+    .y((iv) => s.y(get(iv) ?? 0) * 10)
+    .digits(1)(intervals) ?? "";
 
-/** The area between two values. */
-export function bandPath(intervals: Interval[], get: (iv: Interval) => [number, number] | null, s: Scale): string {
-  const points = intervals.flatMap((iv) => {
-    const v = get(iv);
-    return v ? [{ x: P(s.x(iv.t)), a: P(s.y(v[0])), b: P(s.y(v[1])) }] : [];
-  });
-  if (points.length === 0) return "";
-  return `M${points.map((p) => `${p.x} ${p.a}`).join("L")}L${points
-    .toReversed()
-    .map((p) => `${p.x} ${p.b}`)
-    .join("L")}Z`;
-}
+/** The area between two values. Breaks at nulls too. */
+export const bandPath = (intervals: Interval[], get: (iv: Interval) => [number, number] | null, s: Scale): string =>
+  area<Interval>()
+    .defined((iv) => get(iv) !== null)
+    .x((iv) => s.x(iv.t) * 10)
+    .y0((iv) => s.y(get(iv)?.[0] ?? 0) * 10)
+    .y1((iv) => s.y(get(iv)?.[1] ?? 0) * 10)
+    .digits(1)(intervals) ?? "";
 
 /** Axis labels live in a left gutter this wide. Other rows can line up with it. */
 export const GUTTER = "ml-[76px]";
