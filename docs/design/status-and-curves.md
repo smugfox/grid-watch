@@ -23,7 +23,7 @@ The big number and the chart are the same fact shown twice. The number says how 
 - The number is said once at full size and once in the sentence. There is no extra caption.
 - In replay, "In use now" becomes "In use", because it isn't now. Late live data does the same.
 
-- **Why "how full":** 38,352 MW means nothing on its own, and Robin found the normal page a little empty. A first version compared megawatts to spare, with bars on both sides of a zero line. It confused people: a short bar meant trouble. A container that fills up needs no explaining, and passing 100% is visible as overflow. It takes the space alerts use. Bars stay in the text color, because color means status. It is left out on days with no capacity forecast, and Sep 6, 2022 doesn't compare with itself.
+- **Why "how full":** 38,352 MW means nothing on its own, and Robin found the normal page a little empty. A first version compared megawatts to spare, with bars on both sides of a zero line. It confused people: a short bar meant trouble. A container that fills up needs no explaining, and passing 100% is visible as overflow. It takes the space alerts use. The fill uses the status colors: black for normal, yellow for tight, red for a real emergency. Tight also says the word. A forecast is never red, because only a CAISO alert makes an emergency. It is left out on days with no capacity forecast, and Sep 6, 2022 doesn't compare with itself.
 
 ## Replay slider
 
