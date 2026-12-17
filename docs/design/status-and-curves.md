@@ -17,13 +17,13 @@ The big number and the chart are the same fact shown twice. The number says how 
 | Sentence | Why the level is what it is, from `getStatus` |
 | Line under it | How to read the number |
 | Alerts | Most severe first, with the top one explained |
-| Power to spare, compared | Only when no alert is in effect. Bars for now, the lowest forecast later that day, and the lowest point of the Sep 6, 2022 emergency |
+| How full is the grid? | Only when no alert is in effect. Demand as a share of forecast capacity: now, at its fullest later that day, and at the worst of the Sep 6, 2022 emergency (105%) |
 | In use, Forecast peak | Where demand is, and how high it is expected to go today |
 
 - The number is said once at full size and once in the sentence. There is no extra caption.
 - In replay, "In use now" becomes "In use", because it isn't now. Late live data does the same.
 
-- **Why the comparison:** Robin found the normal page a little empty, and 38,352 MW means nothing on its own. It takes the space alerts use, so the calm page gives scale and the stressed page gives alerts. Bars stay in the text color, because color means status. It is left out on days with no capacity forecast, and Sep 6, 2022 doesn't compare with itself.
+- **Why "how full":** 38,352 MW means nothing on its own, and Robin found the normal page a little empty. A first version compared megawatts to spare, with bars on both sides of a zero line. It confused people: a short bar meant trouble. A container that fills up needs no explaining, and passing 100% is visible as overflow. It takes the space alerts use. Bars stay in the text color, because color means status. It is left out on days with no capacity forecast, and Sep 6, 2022 doesn't compare with itself.
 
 ## Replay slider
 
@@ -31,7 +31,8 @@ The line shows the level across the whole day: thin yellow for tight, taller red
 
 ## Curves
 
-- **Margin bar:** runs from demand to capacity at the current time. If the gap is under a quarter of the chart height, its label moves above the lines.
+- **Margin bar:** runs from demand to capacity at the current time. If the gap is under a quarter of the chart height, its label moves above the lines. The label runs right of the bar until noon and left after. On phones it is the number alone.
+- **Line names:** sit at the left of the chart and step aside while the margin bar is there. The key always has them.
 - **Evening ramp:** a shaded wedge under net demand. It replaced a full-height gray block that was heavier than the data and looked like the reserves.
 - **Alert bars:** share the chart's time axis.
 - On a day with no capacity forecast there is no bar and no margin.
