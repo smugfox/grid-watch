@@ -109,7 +109,7 @@ Supply, emissions and the log stay on light panels in every state.
 - **No capacity data:** no capacity line or reserve band, and a note in their place. 2020 days have no net demand forecast either, so the ramp appears only as it happens.
 
 **Supply mix and emissions**
-- The list follows the stack order. On a phone the five largest come first, but colors never change.
+- The table follows the stack order at every size. The six small sources share one row that opens.
 - Charging and exporting are words, not only minus signs.
 - If one report fails, only its section says "No data", and the strip above the flag names it. The wireframe uses the CO2 report.
 
@@ -155,7 +155,7 @@ One line at the bottom of each section, never in a tooltip.
 | Curves | Source: CAISO Today's Outlook, 3:00 pm PT. If the day-ahead forecast is shown, add "same as OASIS" |
 | Supply mix | Source: CAISO Today's Outlook, 3:00 pm PT |
 | Emissions | Source: CAISO Today's Outlook, 3:00 pm PT |
-| Event log | On each alert row. Other rows are worked out from Today's Outlook, and the section says so |
+| Event log | One line for the section: where alerts come from, and that the rest is worked out from Today's Outlook |
 
 ## What the drawings cover
 

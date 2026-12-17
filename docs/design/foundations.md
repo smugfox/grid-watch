@@ -91,7 +91,7 @@ The last row is the honest limit: 13 colors can't all stay apart by color alone.
 
 - The seven large fuels (solar, wind, natural gas, large hydro, nuclear, batteries, imports) carry the chart. In the 46 stored days, no small fuel passes 1,000 MW, coal peaks at 25 MW and "other" is always 0.
 - A 1px `page` line separates every band.
-- Large bands are labeled directly. A list beside the chart, in stack order, names every fuel with its value.
+- Large bands are labeled directly. A table beside the chart, in stack order, has the seven large fuels and one row for the six small ones. That row opens to name them.
 - Text is never set in a fuel color. A swatch sits next to the name.
 - Fuel colors only appear on `page`. The supply mix stays on a light panel when the screen turns red.
 
@@ -185,14 +185,14 @@ Line length: 46 characters for the reason on a phone, 70 at most on desktop.
 | Kind | Rule | Example |
 | --- | --- | --- |
 | Power | Whole MW with commas. Never GW | 50,418 MW |
-| Emissions | Whole mTCO2/h. Spell out once: metric tons of CO2 per hour | 16,310 mTCO2/h |
-| Share | Whole percent. Under 1 becomes words | 52%, under 1% |
+| Emissions | Whole number, with the unit spelled out. Never mTCO2/h | 16,310 metric tons of CO2 per hour |
+| Share | Whole percent. Under 1 says so | 52%, <1% |
 | Margin | No minus sign. Use "below" or "above" | 2,322 MW above forecast capacity |
 | Negative | A real minus sign (U+2212), plus a word | Charging, −1,917 MW |
 | Zero | A value, so show it | 0 MW |
 | Null | Never 0, never blank | No data |
 
-**Negative values.** Charging batteries and exports both draw below the zero line in their usual fuel color. The words are "Charging" for batteries and "Exporting" for imports. CO2 from imports can be negative too. Slightly negative solar at night draws as it is, with no special word.
+**Negative values.** Charging batteries and exports both draw below the zero line in their usual fuel color. The words are "charging" for batteries and "exporting" for imports. In the supply table they take the place of the share. CO2 from imports can be negative too. Slightly negative solar at night draws as it is, with no special word.
 
 **Shares** are of total supply, counting positive values only. Say so beside the list.
 
