@@ -42,3 +42,6 @@ next-env.d.ts
 
 # CAISO spike response cache
 scripts/spike/.cache/
+
+# Local design review notes (unslop skill)
+.unslop-anything/
