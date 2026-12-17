@@ -72,7 +72,7 @@ export function StatusHeader({ view }: { view: View | null }) {
             <p className="my-4 text-level">No data</p>
           ) : (
             <p
-              className={`${GLANCE} mt-1 -ml-[0.03em] flex gap-[0.07em] [align-items:last_baseline] ${level === "delayed" ? "font-regular" : ""}`}
+              className={`${GLANCE} mt-1 -ml-[0.03em] flex gap-[0.07em] [align-items:last_baseline]`}
               style={GLANCE_SIZE}
             >
               <Ticking value={value} />
