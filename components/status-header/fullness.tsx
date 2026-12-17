@@ -56,9 +56,9 @@ export function Fullness({ view }: { view: View }) {
                 className={`absolute inset-y-0 left-0 border border-ink ${FILLS[r.level]}`}
                 style={{ width: `${Math.min(100, (r.share ?? 0) * FULL)}%` }}
               />
-              {/* Where full is. Drawn across the fill when it overflows. */}
+              {/* Where full is. A white gap, so the part past full stands apart. */}
               {r.share !== null && r.share > 1 && (
-                <div className="absolute inset-y-0 w-[2px] bg-ink" style={{ left: `${FULL}%` }} />
+                <div className="absolute inset-y-0 w-[3px] bg-page" style={{ left: `${FULL}%` }} />
               )}
             </div>
           </div>
