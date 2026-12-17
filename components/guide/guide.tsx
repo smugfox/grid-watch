@@ -31,7 +31,7 @@ const WORDS = [
   },
   {
     name: "Replay",
-    text: "Plays back a past day. Drag the circle to any time. Yellow on the line is when the grid was tight. The taller red part is an emergency.",
+    text: "Plays back a past day. Press Play, or drag the circle to any time. Fast plays an hour in 4 seconds, Medium in 12, Slow in a minute. Yellow on the line is when the grid was tight. The taller red part is an emergency.",
   },
 ];
 

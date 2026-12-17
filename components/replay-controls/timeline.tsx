@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { Slider, SliderThumb, SliderTrack } from "react-aria-components";
+import { makeScale } from "../chart/plot";
+import { time } from "../format";
+import type { Stretch, View } from "../view";
+
+const STEP_MS = 5 * 60_000;
+const LAST = 287;
+const HOUR = 12;
+
+/**
+ * The whole day as a slider, with tight and emergency marked on it. Arrow keys
+ * move 5 minutes, Page Up and Page Down an hour, Home and End to the ends.
+ */
+export function Timeline({
+  view,
+  stretches,
+  loading = false,
+  onSeek,
+  className = "",
+}: {
+  view: View;
+  stretches: Stretch[];
+  loading?: boolean;
+  /** `done` is false while the thumb is still held. */
+  onSeek: (now: string, done: boolean) => void;
+  className?: string;
+}) {
+  const x = makeScale(view.day.intervals, [0, 1], 1).x;
+  const start = Date.parse(view.day.intervals[0].t);
+  const step = Math.min(LAST, Math.max(0, Math.floor((Date.parse(view.now) - start) / STEP_MS)));
+  const at = (step / LAST) * 100;
+  const seek = (to: number, done: boolean) =>
+    onSeek(new Date(start + Math.min(LAST, Math.max(0, to)) * STEP_MS).toISOString(), done);
+
+  // The slider would read out "217". Say the time and the level instead.
+  const input = useRef<HTMLInputElement>(null);
+  const spoken = `${time(view.now)}, ${view.status.level}`;
+  useEffect(() => input.current?.setAttribute("aria-valuetext", spoken));
+
+  return (
+    <Slider
+      aria-label="Time of day"
+      minValue={0}
+      maxValue={LAST}
+      value={step}
+      isDisabled={loading}
+      onChange={(v) => seek(v, false)}
+      onChangeEnd={(v) => seek(v, true)}
+      className={`min-w-0 ${className}`}
+    >
+      <div
+        onKeyDownCapture={(e) => {
+          const by = { PageUp: HOUR, PageDown: -HOUR }[e.key];
+          if (by === undefined || loading) return;
+          e.preventDefault();
+          e.stopPropagation();
+          seek(step + by, true);
+        }}
+      >
+        {/* Drawn 24px tall, but 44px tall to a finger. */}
+        <SliderTrack className="relative h-6 cursor-pointer before:absolute before:-inset-x-2 before:-inset-y-[10px]">
+          <div className="absolute inset-x-0 top-1/2 border-t border-ink" />
+          {/* Emergency is taller as well as red, so the two levels differ without color. */}
+          {stretches.map((s) =>
+            s.level === "tight" || s.level === "emergency" ? (
+              <div
+                key={s.from}
+                className={`absolute top-1/2 -translate-y-1/2 border border-ink ${s.level === "tight" ? "h-2 bg-tight" : "h-4 bg-emergency"}`}
+                style={{ left: `${x(s.from)}%`, width: `${x(s.to) - x(s.from)}%` }}
+              />
+            ) : null,
+          )}
+          <SliderThumb
+            inputRef={input}
+            className="top-1/2 size-6 cursor-grab rounded-round border-2 border-ink bg-page data-[dragging]:cursor-grabbing data-[dragging]:bg-ink data-[hovered]:bg-page-sunken data-[focus-visible]:outline-3 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ink"
+          />
+        </SliderTrack>
+      </div>
+      <div className="pointer-events-none relative flex justify-between text-axis" aria-hidden="true">
+        <span className={at < 30 ? "invisible" : ""}>12 am</span>
+        <span
+          className="absolute font-strong whitespace-nowrap"
+          style={{ left: `${at}%`, transform: `translateX(-${at}%)` }}
+        >
+          {loading ? "Loading" : time(view.now)}
+        </span>
+        <span className={at > 70 ? "invisible" : ""}>12 am</span>
+      </div>
+    </Slider>
+  );
+}

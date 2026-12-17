@@ -14,7 +14,7 @@ export function Console({ view, controls }: { view: View | null; controls?: Reac
   const replay = view?.mode === "replay";
   const red = view !== null && fillsScreen(view.status);
   return (
-    <div className={replay ? "pb-[176px] desktop:pb-0" : ""}>
+    <div className={replay ? "pb-[11.5rem] tablet:pb-[8.5rem] desktop:pb-0" : ""}>
       <ModeBar view={view} hrefs={MODE_HREFS}>
         {replay && (
           <div className={`${CONTENT} hidden border-t border-line py-2 desktop:block`}>

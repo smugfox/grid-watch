@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
-import { ReplayControls, type Speed } from "@/components/replay-controls/replay-controls";
+import { ReplayControls } from "@/components/replay-controls/replay-controls";
+import type { Speed } from "@/components/replay-controls/speed-picker";
 import { CONTENT } from "@/components/section";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
 import { Console } from "./console";
@@ -39,16 +40,19 @@ export function ReplayConsole({
   const [now, setNow] = useState(() => Date.parse(firstNow));
   const [wantsPlay, setWantsPlay] = useState(false);
   const [speed, setSpeed] = useState<Speed>(300);
+  const [held, setHeld] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
   const request = useRef<AbortController>(null);
 
   const end = lastMoment(stored);
   const playing = wantsPlay && now < end;
   useEffect(() => {
-    if (!playing) return;
+    // While the slider is held, the clock waits for it.
+    if (!playing || held) return;
     const timer = setInterval(() => setNow((t) => Math.min(end, t + TICK * speed)), TICK);
     return () => clearInterval(timer);
-  }, [playing, speed, end]);
+  }, [playing, held, speed, end]);
 
   const view = useMemo(() => viewAt(stored, new Date(now).toISOString(), "replay"), [stored, now]);
 
@@ -58,6 +62,7 @@ export function ReplayConsole({
     request.current = controller;
     setDate(next);
     setWantsPlay(false);
+    setLoading(true);
     setError(undefined);
     try {
       const res = await fetch(`/api/replay/${next}`, { signal: controller.signal });
@@ -70,6 +75,8 @@ export function ReplayConsole({
       if (controller.signal.aborted) return;
       setDate(stored.day.date);
       setError("That day didn't load. Try again.");
+    } finally {
+      if (request.current === controller) setLoading(false);
     }
   }
 
@@ -81,15 +88,18 @@ export function ReplayConsole({
       stretches={wholeDay(stored).stretches}
       playing={playing}
       speed={speed}
+      loading={loading}
       error={error}
-      liveHref={MODE_HREFS.live}
       onDate={pick}
       onPlaying={(play) => {
         if (play && now >= end) setNow(Date.parse(stored.day.intervals[0].t));
         setWantsPlay(play);
       }}
       onSpeed={setSpeed}
-      onSeek={(t) => setNow(Date.parse(t))}
+      onSeek={(t, done) => {
+        setNow(Date.parse(t));
+        setHeld(!done);
+      }}
     />
   );
   if (!barOnly) return <Console view={view} controls={controls} />;
