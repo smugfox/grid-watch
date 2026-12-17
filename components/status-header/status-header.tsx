@@ -1,6 +1,6 @@
 import type { Alert } from "@/lib/grid/types";
 import { STALE_AFTER_MINUTES, type StatusLevel } from "@/lib/status";
-import { alertMeaning } from "../alerts";
+import { alertMeaning, alertSource } from "../alerts";
 import { day, keepTogether, time, timeRange } from "../format";
 import { StatusIcon } from "../icons/status-icon";
 import { CONTENT } from "../section";
@@ -105,7 +105,10 @@ export function StatusHeader({ view }: { view: View | null }) {
                 {time(asOf)}
               </span>
             )}
-            <a href="#guide" className="underline underline-offset-2">
+            <a
+              href="#guide"
+              className="relative underline underline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-3"
+            >
               How to read this page
             </a>
           </p>
@@ -180,8 +183,10 @@ function ActiveAlerts({ view }: { view: View }) {
   const alerts: Alert[] = view.status.activeAlerts;
   const keepRoom = mode === "replay" && view.alertsInDay > 0;
   const hidden = (shown: number) => alerts.length - shown;
+  // Days without a capacity forecast never show the bars, so a phone needs less room.
+  const room = view.day.intervals.some((i) => i.raCapacity !== null) ? "min-h-[12lh]" : "min-h-[9lh]";
   return (
-    <div className={keepRoom ? "min-h-[12lh] desktop:min-h-[14lh]" : ""}>
+    <div className={keepRoom ? `${room} desktop:min-h-[14lh]` : ""}>
       <h2 className="font-strong">Alerts</h2>
       {alerts.length === 0 ? (
         <>
@@ -202,7 +207,7 @@ function ActiveAlerts({ view }: { view: View }) {
           {hidden(1) > 0 && <p className="mt-2 desktop:hidden">{hidden(1)} more in the event log</p>}
           {hidden(3) > 0 && <p className="mt-2 hidden desktop:block">{hidden(3)} more in the event log</p>}
           <p className="mt-2 text-small">
-            Source: {mode === "live" ? "CAISO alerts" : "CAISO Grid Emergencies History Report"}
+            Source: {alertSource(mode)}
           </p>
         </>
       )}

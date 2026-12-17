@@ -2,18 +2,17 @@
 
 
 import { memo } from "react";
-import { Curves } from "@/components/curves/curves";
-import { Emissions } from "@/components/emissions/emissions";
-import { EventLog } from "@/components/event-log/event-log";
-import { Guide } from "@/components/guide/guide";
-import { ModeBar } from "@/components/replay-controls/mode-bar";
-import { type Time, TimeContext } from "@/components/motion";
-import { CONTENT } from "@/components/section";
-import { RisingField } from "@/components/status-header/rising-field";
-import { DataStrip, StatusHeader } from "@/components/status-header/status-header";
-import { SupplyMix } from "@/components/supply-mix/supply-mix";
-import type { View } from "@/components/view";
-import { MODE_HREFS } from "./links";
+import { Curves } from "../curves/curves";
+import { Emissions } from "../emissions/emissions";
+import { EventLog } from "../event-log/event-log";
+import { Guide } from "../guide/guide";
+import { ModeBar } from "../replay-controls/mode-bar";
+import { type Time, TimeContext } from "../motion";
+import { CONTENT } from "../section";
+import { RisingField } from "../status-header/rising-field";
+import { DataStrip, StatusHeader } from "../status-header/status-header";
+import { SupplyMix } from "../supply-mix/supply-mix";
+import type { View } from "../view";
 
 const STILL: Time = { runs: false };
 
@@ -22,18 +21,21 @@ export function Console({
   view,
   now,
   time = STILL,
+  hrefs,
   controls,
 }: {
   view: View | null;
   now?: string;
   /** How time runs. Keep the same object until it changes. */
   time?: Time;
+  /** Where the Live and Replay tabs go. */
+  hrefs: { live: string; replay: string };
   controls?: React.ReactNode;
 }) {
   const replay = view?.mode === "replay";
   return (
     <div className={replay ? "pb-[11.5rem] tablet:pb-[8.5rem] desktop:pb-0" : ""}>
-      <ModeBar view={view} now={now} hrefs={MODE_HREFS}>
+      <ModeBar view={view} now={now} hrefs={hrefs}>
         {replay && (
           // One copy: fixed to the bottom on a phone, in the bar on desktop.
           <div className="fixed inset-x-0 bottom-0 border-t border-ink bg-page px-4 py-3 desktop:static desktop:mx-auto desktop:w-full desktop:max-w-content desktop:border-line desktop:px-16 desktop:py-2">

@@ -14,3 +14,7 @@ export function alertMeaning(a: Alert): string | null {
   if (a.label === "Transmission Emergency") return "Trouble on the power lines";
   return BY_LEVEL[a.level] ?? null;
 }
+
+/** Where alert times come from. Every section that shows one says so. */
+export const alertSource = (mode: "live" | "replay") =>
+  mode === "live" ? "CAISO alerts" : "CAISO Grid Emergencies History Report";

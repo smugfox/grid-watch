@@ -86,7 +86,7 @@ export function Plot({
   labels?: React.ReactNode;
 }) {
   const span = scale.hi - scale.lo;
-  const step = [1_000, 2_000, 5_000, 10_000, 20_000].find((s) => span / s <= 5) ?? 20_000;
+  const step = [1_000, 2_000, 5_000, 10_000, 20_000].find((s) => span / s <= 6) ?? 20_000;
   const ticks: number[] = [];
   for (let v = Math.ceil(scale.lo / step) * step; v <= scale.hi; v += step) ticks.push(v);
   const top = ticks.at(-1);

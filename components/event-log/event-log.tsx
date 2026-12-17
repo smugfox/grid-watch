@@ -1,3 +1,4 @@
+import { alertSource } from "../alerts";
 import { time } from "../format";
 import { LoadingBlock, Section } from "../section";
 import { StatusChip } from "../status-chip";
@@ -14,7 +15,6 @@ export function EventLog({ view }: { view: View | null }) {
       </Section>
     );
   }
-  const alertSource = view.mode === "live" ? "CAISO alerts" : "CAISO Grid Emergencies History Report";
   // Things that happened together share one time.
   const groups: { t: string; moments: Moment[] }[] = [];
   for (const m of view.moments.toReversed()) {
@@ -27,7 +27,7 @@ export function EventLog({ view }: { view: View | null }) {
       side
       title="Event log"
       help={HELP}
-      source={`${view.alertsInDay > 0 ? `Source for alerts: ${alertSource}. The rest is` : "Source:"} worked out from CAISO Today's Outlook.`}
+      source={`${view.alertsInDay > 0 ? `Source for alerts: ${alertSource(view.mode)}. The rest is` : "Source:"} worked out from CAISO Today's Outlook.`}
     >
       {groups.length === 0 ? (
         <p>Nothing notable yet today.</p>

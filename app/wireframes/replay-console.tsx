@@ -6,7 +6,7 @@ import { ReplayControls } from "@/components/replay-controls/replay-controls";
 import type { Speed } from "@/components/replay-controls/speed-picker";
 import { CONTENT } from "@/components/section";
 import type { ReplayDayInfo } from "@/lib/grid/replay";
-import { Console } from "./console";
+import { Console } from "@/components/console/console";
 import { MODE_HREFS } from "./links";
 import { viewAt, wholeDay, type StoredDay } from "./view-at";
 
@@ -112,7 +112,7 @@ export function ReplayConsole({
       }}
     />
   );
-  if (!barOnly) return <Console view={view} now={clock} time={runs} controls={controls} />;
+  if (!barOnly) return <Console hrefs={MODE_HREFS} view={view} now={clock} time={runs} controls={controls} />;
   return (
     <ModeBar view={view} now={clock} hrefs={MODE_HREFS}>
       <div className={`${CONTENT} border-t border-line py-2`}>{controls}</div>

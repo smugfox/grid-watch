@@ -1,7 +1,7 @@
 "use client";
 
 import type { Interval } from "@/lib/grid/types";
-import { alertMeaning } from "../alerts";
+import { alertMeaning, alertSource } from "../alerts";
 import type { Glide } from "../chart/glide";
 import { bandPath, GUTTER, linePath, makeScale, Plot, PlotLabel } from "../chart/plot";
 import { mw, time, timeRange } from "../format";
@@ -10,6 +10,8 @@ import { fillsScreen, type View } from "../view";
 import { eveningRamp } from "./ramp";
 
 const RAMP_OPACITY = 0.18;
+/** On a phone, the words above an alert's track use the full width. An alert can last days, and its dates are long. */
+const WIDE = "-ml-[76px] tablet:ml-0";
 const HEIGHT = "h-[280px] desktop:h-[400px]";
 const demandForecast = (iv: Interval) => iv.demandForecastHA ?? iv.demandForecastDA;
 
@@ -88,7 +90,7 @@ export function Curves({ view }: { view: View | null }) {
     <Section
       title={title}
       help={hasCapacity ? HELP : HELP_NO_CAPACITY}
-      source={`Source: CAISO Today's Outlook, ${time(asOf)}`}
+      source={`Source: CAISO Today's Outlook, ${time(asOf)}${rows > 0 ? `. Alerts: ${alertSource(mode)}` : ""}`}
       aside={
         <p className="min-h-[2lh] basis-full text-small tablet:min-h-0 desktop:basis-auto">
           <span className="font-strong">Evening ramp</span>:{" "}
@@ -239,7 +241,7 @@ export function Curves({ view }: { view: View | null }) {
 
       {rows > 0 && (
         <div className={`${GUTTER} mt-3 text-small`}>
-          <h3 className="font-strong">When each alert {mode === "live" ? "is" : "was"} in effect</h3>
+          <h3 className={`font-strong ${WIDE}`}>When each alert {mode === "live" ? "is" : "was"} in effect</h3>
           {/* One slot per alert, filled or not, so the page stays put as alerts start. */}
           {Array.from({ length: rows }, (_, n) => {
             const a = alerts[n];
@@ -247,12 +249,12 @@ export function Curves({ view }: { view: View | null }) {
               <div key={a?.id ?? n} className="pt-3">
                 {a ? (
                   <>
-                    <div className="tablet:flex tablet:justify-between tablet:gap-x-6">
+                    <div className={`tablet:flex tablet:justify-between tablet:gap-x-6 ${WIDE}`}>
                       <p className="truncate">
                         <span className="font-strong">{a.label}</span>
                         {alertMeaning(a) && <span className="hidden tablet:inline">. {alertMeaning(a)}</span>}
                       </p>
-                      <p className="whitespace-nowrap">{timeRange(a.start, a.end)}</p>
+                      <p className="tablet:whitespace-nowrap">{timeRange(a.start, a.end)}</p>
                     </div>
                     {/* The track is the whole day, under the same hours as the chart. */}
                     <div
@@ -267,7 +269,7 @@ export function Curves({ view }: { view: View | null }) {
                   </>
                 ) : (
                   <>
-                    <p className="min-h-[2lh] tablet:min-h-[1lh]">{n === 0 && "None yet"}</p>
+                    <p className={`min-h-[2lh] tablet:min-h-[1lh] ${WIDE}`}>{n === 0 && "None yet"}</p>
                     <div className="mt-1 h-2" />
                   </>
                 )}
