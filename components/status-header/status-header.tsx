@@ -236,6 +236,7 @@ export function DataStrip({ view }: { view: View | null }) {
   // In replay, a missing report is a fact about the past, and its section says so.
   if (mode === "live") {
     for (const r of d.missingReports) messages.push(`${REPORTS[r] ?? r} data from CAISO is missing.`);
+    if (view.alertsMissing) messages.push("CAISO alerts didn't load, so an alert may be missing.");
   }
   if (messages.length === 0) return null;
   return (

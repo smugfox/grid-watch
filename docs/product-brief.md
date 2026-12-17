@@ -56,7 +56,7 @@ v1 is one main console plus a replay mode, read-only, with no accounts.
 2. **Today's curves.** Demand and net demand against forecast for the whole day, with a "now" marker that moves every five minutes and the evening ramp highlighted.
 3. **Supply mix.** What's powering the grid right now (solar, wind, gas, imports, batteries, and others), plus how it changed over the day.
 4. **Emissions.** Current CO2 rate next to the supply mix, so the link between the two is obvious.
-5. **Replay.** Pick a past event, like the September 2022 heat wave, and play it back at 1x to 60x speed. The whole console behaves as if it were that day, alerts included.
+5. **Replay.** Pick a past event, like the September 2022 heat wave, and play it back at 60x, 300x or 900x speed. The whole console behaves as if it were that day, alerts included.
 6. **Event log.** A timeline of alerts and notable moments (daily peak, renewable records, alert start and end) for the current day or the replayed one.
 
 ## Out of scope for v1
@@ -104,7 +104,7 @@ The product metrics prove the console is fresh, accurate, and readable. The port
 | Accuracy | Our values match Today's Outlook for 20 random intervals | Manual spot check |
 | Glance test | A first-time viewer can say whether the grid is okay in under 5 seconds | Hallway test with 5 people |
 | No false alarms | The status never reads "tight" or "emergency" without a stated reason | Review status changes across the backfill |
-| Replay | The September 2022 heat wave plays end to end, alerts included | Watch it at 60x |
+| Replay | The September 2022 heat wave plays end to end, alerts included | Watch it at each speed |
 | Motion | Smooth updates, with a working reduced-motion mode | Profiler pass and the OS reduced-motion setting |
 | Accessibility | Full keyboard use; WCAG 2.1 AA contrast; status never shown by color alone | Keyboard-only pass and an automated audit |
 | Shipped | Live on a custom domain | It loads |

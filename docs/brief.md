@@ -12,7 +12,7 @@ v1 screens, all on one page:
 2. Today's curves: demand and net demand vs forecast, moving "now" marker, evening ramp highlighted
 3. Supply mix: what's powering the grid now and across the day
 4. Emissions: current CO2 rate next to the supply mix
-5. Replay: pick a past event, play it at 1x to 60x
+5. Replay: pick a past event, play it at 60x, 300x or 900x
 6. Event log: alerts and notable moments for the current or replayed day
 
 Read-only. No accounts. Desktop first, works on a phone.
@@ -154,7 +154,7 @@ Store times in UTC. Display in Pacific time, always labeled.
 1. **Data spike (days 1 to 2).** Fetch each live CSV, one OASIS forecast, and find historical data. Done when one full past day loads cleanly into a local script.
 2. **Data layer (days 3 to 5).** Parsers, Zod schemas, cached API route, status rules, backfill of the 2020 and 2022 heat waves plus 30 normal days. Done when 20 spot-checked intervals match Today's Outlook.
 3. **Live console (week 2).** Tokens, status header, curves, supply mix, emissions, live updates. Done when 5 people can say if the grid is okay in under 5 seconds.
-4. **Replay and event log (weeks 2 to 3).** Simulated clock, speed controls, alerts on the timeline. Done when the heat wave plays end to end at 60x.
+4. **Replay and event log (weeks 2 to 3).** Simulated clock, speed controls, alerts on the timeline. Done when the heat wave plays end to end at 60x, 300x and 900x.
 5. **Polish and ship (week 3).** Motion, reduced-motion mode, accessibility pass, data-delayed state, custom domain, case study on mrkitsune.com. Done when it's live and the case study is server-rendered.
 
 ## Open questions

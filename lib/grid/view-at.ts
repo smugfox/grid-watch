@@ -73,6 +73,7 @@ export function liveView(data: LiveData, now: string, levels: DayLevels = dayLev
     status,
     alerts: activeFirst(alerts, status.activeAlerts),
     alertsInDay: alerts.length,
+    alertsMissing: data.alerts === null,
     moments: getMoments(data.day, alerts, now, levels.changes),
   };
 }

@@ -56,6 +56,8 @@ describe("liveView", () => {
     const later = liveView({ day: today, alerts: null }, at(stored.day, "18:00"));
     expect(later.status.level).toBe("delayed");
     expect(later.alerts).toEqual([]);
+    expect(later.alertsMissing).toBe(true);
+    expect(view.alertsMissing).toBe(false);
   });
 
   it("lists active alerts first, then upcoming ones, and logs only what has started", () => {

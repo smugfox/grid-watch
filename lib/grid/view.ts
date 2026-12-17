@@ -17,6 +17,8 @@ export type View = {
   alertsInDay: number;
   /** Replay only: the longest reason at each level of the day, to keep room for them. */
   longestReasons?: string[];
+  /** Live only: CAISO's alerts API failed, so an alert may be missing. Not the same as no alerts. */
+  alertsMissing?: boolean;
   /** Notable moments up to `now`, oldest first. */
   moments: Moment[];
 };
