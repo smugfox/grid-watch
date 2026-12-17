@@ -106,7 +106,7 @@
         },
         {
           "term": "Delayed",
-          "definition": "Striped flag. Dashed circle with clock hands. The number drops to weight 400."
+          "definition": "Striped flag. Dashed circle with clock hands. The number keeps its weight; the stripes, the icon and the word say it is late."
         }
       ]
     }
