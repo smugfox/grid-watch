@@ -38,6 +38,9 @@ export function Timeline({
   const seek = (to: number, done: boolean) =>
     onSeek(new Date(start + Math.min(LAST, Math.max(0, to)) * STEP_MS).toISOString(), done);
 
+  // Some screen readers set the value directly. That never counts as holding, or the clock would wait forever.
+  const pressed = useRef(false);
+
   // The slider would read out "217". Say the time and the level instead.
   const input = useRef<HTMLInputElement>(null);
   const level = stretches.find((s) => now >= s.from && now < s.to)?.level ?? "no data";
@@ -51,11 +54,17 @@ export function Timeline({
       maxValue={LAST}
       value={step}
       isDisabled={loading}
-      onChange={(v) => seek(v, false)}
-      onChangeEnd={(v) => seek(v, true)}
+      onChange={(v) => seek(v, !pressed.current)}
+      onChangeEnd={(v) => {
+        pressed.current = false;
+        seek(v, true);
+      }}
       className={`min-w-0 ${className}`}
     >
       <div
+        onPointerDownCapture={() => {
+          pressed.current = true;
+        }}
         onKeyDownCapture={(e) => {
           const by = { PageUp: HOUR, PageDown: -HOUR }[e.key];
           if (by === undefined || loading) return;
