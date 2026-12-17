@@ -103,7 +103,7 @@ Each size sets its own line height, weight and, where needed, tracking. Pair `te
 | `--text-axis--font-weight` | `450` | Font weight for `--text-axis` |
 | `--stretch-glance` | `76%` | Width of the glance number |
 | `--stretch-figure` | `88%` | Width of section numbers |
-| `--font-weight-regular` | `400` | Body, and the number when data is late |
+| `--font-weight-regular` | `400` | Body |
 | `--font-weight-strong` | `700` | Emphasis and names in lists |
 
 ## Space and layout

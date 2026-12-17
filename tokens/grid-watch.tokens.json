@@ -896,7 +896,7 @@
     "regular": {
       "$type": "fontWeight",
       "$value": 400,
-      "$description": "Body, and the number when data is late",
+      "$description": "Body",
       "$extensions": {
         "app.gridwatch": {
           "css": "--font-weight-regular",

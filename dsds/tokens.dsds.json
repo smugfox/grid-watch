@@ -651,7 +651,7 @@
       "kind": "token",
       "id": "font-weight.regular",
       "name": "Font weight: regular",
-      "description": "Body, and the number when data is late",
+      "description": "Body",
       "metadata": {
         "status": {
           "status": "stable"

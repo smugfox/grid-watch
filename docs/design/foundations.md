@@ -125,7 +125,7 @@ WCAG 2.1 AA needs 4.5 for body text, and 3 for large text, icons and control bor
 | Tight | Triangle with "!", outline | Tight | Flag | 750 |
 | Emergency, EEA 1 | Octagon with "!", solid | Emergency | Flag | 750 |
 | Emergency, EEA 2 and 3 | Octagon with "!", solid | Emergency | Whole screen | 750 |
-| Delayed | Dashed circle with clock hands | Delayed | Striped flag | 400 |
+| Delayed | Dashed circle with clock hands | Delayed | Striped flag | 750 |
 
 - In black and white, the level still reads from icon shape, word and field size.
 - Every active alert is named with CAISO's wording ("EEA 3", "Stage 3 Emergency"). The most severe comes first.
