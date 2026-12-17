@@ -41,12 +41,17 @@ Replay computes status in the client for the simulated time with the same `getSt
 ```ts
 type Status = {
   level: "normal" | "tight" | "emergency" | "delayed";
-  reason: string;              // one sentence, always present
+  reason: string;              // one or two sentences, always present: reasonParts joined
+  reasonParts: {
+    cause: string;             // why the level is what it is: an alert, a shortfall, or late data
+    detail: string | null;     // with an alert: a shortfall now, one forecast later today, or the margin
+    late: string | null;       // with an alert and late data: "Data is 25 minutes late."
+  };
   asOf: string | null;         // interval the status describes
   headroom: number | null;     // MW, RA capacity forecast minus demand (negative = short)
   reserveRequirement: number | null;
   tightestAt: string | null;   // when the forecast margin is smallest later today
-  activeAlerts: Alert[];       // most severe first
+  activeAlerts: Alert[];       // most severe first; a higher EEA replaces lower ones and the EEA Watch
   dataDelayed: boolean;        // true if data is over 20 minutes old (alerts can still escalate)
 };
 
@@ -93,5 +98,13 @@ type Alert = {
 - **Null means "no value", not zero.** Future intervals have forecasts but null actuals. Fuel mix stops at "now".
 - **Status levels by alert:** EEA 1 to 3 is emergency. Flex Alert, EEA Watch and RMO are tight. `other` (e.g. Transmission Emergency) is shown but doesn't change the level.
 - **Every number has a source.** Intervals are Today's Outlook telemetry and forecasts. The day-ahead forecast is official market data (same as OASIS). Label accordingly.
-- **Delayed state:** show it when `state === "delayed"` or `status.level === "delayed"`. List `problems` in plain words, never a blank chart.
+- **Delayed state:** show it when `state === "delayed"` or `status.level === "delayed"`. Name missing reports from `day.missingReports`, in plain words; `problems` is for logs. Never a blank chart.
+- **Alerts API down:** `alerts: null` means CAISO's alerts API failed, which is not the same as no alerts. The page says "CAISO alerts didn't load, so an alert may be missing."
+- **Ended alerts in live:** the alerts API lists only current and upcoming alerts, so an alert that ended earlier today isn't in the live answer. Replay has every curated alert.
+
+## The page
+
+- `/` is live. The server draws the first view from `getLiveGrid`; the page then asks `/api/grid` every minute and builds a `View` with `liveView` (`lib/grid/view-at.ts`). Status is worked out again in the browser against the clock, so a page that stops getting answers turns delayed.
+- `/replay/{date}` is replay, prerendered for every stored day. `/replay` opens Sep 6, 2022. The clock runs in the browser, and `viewAt` decides what is known at each moment.
+- Moments for the event log come from `getMoments` (`lib/grid/moments.ts`), and the evening ramp from `eveningRamp` (`lib/grid/ramp.ts`).
 - **Two peak numbers exist.** The 5-minute peak (from intervals) is lower than CAISO's instantaneous record. We only serve the 5-minute values.
