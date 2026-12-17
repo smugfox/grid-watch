@@ -34,7 +34,7 @@ The line shows the level across the whole day: thin yellow for tight, taller red
 - **Margin bar:** runs from demand to capacity at the current time. If the gap is under a quarter of the chart height, its label moves above the lines. The label runs right of the bar until noon and left after. On phones it is the number alone.
 - **Line names:** sit at the left of the chart and step aside while the margin bar is there. The key always has them.
 - **Evening ramp:** a shaded wedge under net demand. It replaced a full-height gray block that was heavier than the data and looked like the reserves.
-- **Alert bars:** share the chart's time axis.
+- **Alert rows:** the alert and what it means on the left, its times on the right, and a track under both. The track is the whole day on the chart's time axis, and the filled part is when the alert was on. The first version hung the text on each bar, which left both floating at the right edge. On phones the times go under the name and the meaning is left to the flag and the log.
 - On a day with no capacity forecast there is no bar and no margin.
 
 ## Checked

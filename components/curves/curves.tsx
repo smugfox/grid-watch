@@ -231,33 +231,39 @@ export function Curves({ view }: { view: View | null }) {
       {!hasCapacity && <p className="text-small">No capacity or net demand forecast for this day.</p>}
 
       {rows > 0 && (
-        <div className={`${GUTTER} mt-3 text-axis`}>
-          <h3 className="pb-2 font-strong">When each alert {mode === "live" ? "is" : "was"} in effect</h3>
+        <div className={`${GUTTER} mt-3 text-small`}>
+          <h3 className="font-strong">When each alert {mode === "live" ? "is" : "was"} in effect</h3>
           {/* One slot per alert, filled or not, so the page stays put as alerts start. */}
           {Array.from({ length: rows }, (_, n) => {
             const a = alerts[n];
-            if (!a) {
-              return (
-                <div key={n} className="h-16">
-                  {n === 0 && "None yet"}
-                </div>
-              );
-            }
-            const from = s.x(a.start);
-            const to = a.end ? s.x(a.end) : 100;
-            // The text sits on its bar, lined up with whichever end leaves it room.
-            const side = to > 50 ? { right: `${100 - to}%`, textAlign: "right" as const } : { left: `${from}%` };
             return (
-              <div key={a.id} className="relative h-16">
-                <p className="absolute top-0 whitespace-nowrap" style={side}>
-                  <span className="font-strong">{a.label}</span>
-                  <span className="hidden tablet:inline">, {timeRange(a.start, a.end)}</span>
-                  <span className="block">{alertMeaning(a)}</span>
-                </p>
-                <div
-                  className="absolute bottom-4 h-2 bg-current"
-                  style={{ left: `${from}%`, width: `${to - from}%` }}
-                />
+              <div key={a?.id ?? n} className="pt-3">
+                {a ? (
+                  <>
+                    <div className="tablet:flex tablet:justify-between tablet:gap-x-6">
+                      <p className="truncate">
+                        <span className="font-strong">{a.label}</span>
+                        {alertMeaning(a) && <span className="hidden tablet:inline">. {alertMeaning(a)}</span>}
+                      </p>
+                      <p className="whitespace-nowrap">{timeRange(a.start, a.end)}</p>
+                    </div>
+                    {/* The track is the whole day, under the same hours as the chart. */}
+                    <div
+                      className="relative mt-1 h-2"
+                      style={{ background: onRed ? "var(--color-chart-reserve-on-emergency)" : "var(--color-line)" }}
+                    >
+                      <div
+                        className="absolute inset-y-0 bg-current"
+                        style={{ left: `${s.x(a.start)}%`, width: `${(a.end ? s.x(a.end) : 100) - s.x(a.start)}%` }}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="min-h-[2lh] tablet:min-h-[1lh]">{n === 0 && "None yet"}</p>
+                    <div className="mt-1 h-2" />
+                  </>
+                )}
               </div>
             );
           })}

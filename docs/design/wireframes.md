@@ -105,7 +105,7 @@ Supply, emissions and the log stay on light panels in every state.
 - **Key:** under the chart, with a sample of each line, dash and band next to its name.
 - **Line names** sit at the left, over the night hours, where the lines don't cross.
 - **Why net demand matters:** on Sep 6, 2022 demand peaked at 4:55 pm, but net demand peaked at 6:55 pm, after solar faded. Both peaks go in the event log once they have passed.
-- **Alert windows:** thin bars under the chart, on the same time axis, titled "When each alert was in effect". Each bar carries its alert's name, a few plain words on what it means, and its times from tablet up. Names at the far left read as unrelated to the bars.
+- **Alert windows:** one row per alert under the chart, on the same time axis. See `docs/design/status-and-curves.md`.
 - **No capacity data:** no capacity line or reserve band, and a note in their place. 2020 days have no net demand forecast either, so the ramp appears only as it happens.
 
 **Supply mix and emissions**
