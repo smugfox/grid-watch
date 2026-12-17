@@ -62,6 +62,7 @@ export function ReplayConsole({
   const shown = useDeferredValue(latest);
   const view = useMemo(() => viewAt(shown.stored, new Date(shown.step).toISOString(), "replay"), [shown]);
   const clock = new Date(now).toISOString();
+  const runs = useMemo(() => ({ runs: playing && !held, pace: STEP / 1000 / speed }), [playing, held, speed]);
 
   const current = stored.day.date;
   const pick = useCallback(async (next: string) => {
@@ -111,7 +112,7 @@ export function ReplayConsole({
       }}
     />
   );
-  if (!barOnly) return <Console view={view} now={clock} moves={playing && !held} controls={controls} />;
+  if (!barOnly) return <Console view={view} now={clock} time={runs} controls={controls} />;
   return (
     <ModeBar view={view} now={clock} hrefs={MODE_HREFS}>
       <div className={`${CONTENT} border-t border-line py-2`}>{controls}</div>

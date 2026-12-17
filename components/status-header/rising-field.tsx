@@ -29,16 +29,14 @@ type Change = { old: View; rises: boolean; wholeBlock: boolean };
  */
 export function RisingField({
   view,
-  moves,
   children,
 }: {
   view: View | null;
-  /** True while time runs by itself: live, or replay that is playing. */
-  moves: boolean;
   /** Draws the block for a view. The flag comes first. */
   children: (view: View | null) => React.ReactNode;
 }) {
   const prefs = useMotionPrefs();
+  const { raise, lower } = prefs;
   const [last, setLast] = useState(view);
   const [change, setChange] = useState<Change | null>(null);
   const [news, setNews] = useState<View | null>(null);
@@ -47,14 +45,14 @@ export function RisingField({
 
   if (view !== last) {
     setLast(view);
-    const ran = moves && view !== null && last !== null && follows(last, view);
+    const ran = prefs.runs && view !== null && last !== null && follows(last, view);
     if (ran && view.status.level !== last.status.level) setNews(view);
     if (!ran) setChange(null);
     else if (rank(view) !== rank(last)) {
       setChange(
-        prefs.reduced
-          ? null
-          : { old: last, rises: rank(view) > rank(last), wholeBlock: Math.max(rank(view), rank(last)) === 3 },
+        prefs.moves
+          ? { old: last, rises: rank(view) > rank(last), wholeBlock: Math.max(rank(view), rank(last)) === 3 }
+          : null,
       );
     }
   }
@@ -71,7 +69,7 @@ export function RisingField({
     const run = animate(
       layer,
       { clipPath: change.rises ? path : path.reverse() },
-      change.rises ? prefs.raise : prefs.lower,
+      change.rises ? raise : lower,
     );
     let live = true;
     run.then(() => live && setChange(null));
@@ -80,7 +78,7 @@ export function RisingField({
       run.cancel();
       layer.style.clipPath = "";
     };
-  }, [change, prefs]);
+  }, [change, raise, lower]);
 
   const message = news && `${LEVEL_WORDS[news.status.level]}. ${news.status.reason}`;
   const urgent = news?.status.level === "emergency";

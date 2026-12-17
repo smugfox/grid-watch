@@ -7,6 +7,7 @@ import { Emissions } from "@/components/emissions/emissions";
 import { EventLog } from "@/components/event-log/event-log";
 import { Guide } from "@/components/guide/guide";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
+import { type Time, TimeContext } from "@/components/motion";
 import { CONTENT } from "@/components/section";
 import { RisingField } from "@/components/status-header/rising-field";
 import { DataStrip, StatusHeader } from "@/components/status-header/status-header";
@@ -14,17 +15,19 @@ import { SupplyMix } from "@/components/supply-mix/supply-mix";
 import type { View } from "@/components/view";
 import { MODE_HREFS } from "./links";
 
+const STILL: Time = { runs: false };
+
 /** The whole page, in the order set by docs/design/wireframes.md. */
 export function Console({
   view,
   now,
-  moves = false,
+  time = STILL,
   controls,
 }: {
   view: View | null;
   now?: string;
-  /** Time runs by itself, so a change of level may move. */
-  moves?: boolean;
+  /** How time runs. Keep the same object until it changes. */
+  time?: Time;
   controls?: React.ReactNode;
 }) {
   const replay = view?.mode === "replay";
@@ -38,7 +41,9 @@ export function Console({
           </div>
         )}
       </ModeBar>
-      <Sections view={view} moves={moves} />
+      <TimeContext value={time}>
+        <Sections view={view} />
+      </TimeContext>
       <footer className="border-t border-line">
         <p className={`${CONTENT} py-6 text-small`}>
           Data from the California ISO. Grid Watch is not an official CAISO product.
@@ -59,14 +64,12 @@ const topOf = (view: View | null) => (
 );
 
 /** Everything under the bar. Remembered, so it redraws only when the view changes, not when the clock ticks. */
-const Sections = memo(function Sections({ view, moves }: { view: View | null; moves: boolean }) {
+const Sections = memo(function Sections({ view }: { view: View | null }) {
   return (
     <main>
       <h1 className="sr-only">Grid Watch</h1>
       <DataStrip view={view} />
-      <RisingField view={view} moves={moves}>
-        {topOf}
-      </RisingField>
+      <RisingField view={view}>{topOf}</RisingField>
       <div className={`${CONTENT} grid gap-x-6 border-t border-line desktop:grid-cols-12`}>
         <div className="min-w-0 desktop:col-span-8">
           <SupplyMix view={view} />

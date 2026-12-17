@@ -1,7 +1,10 @@
+"use client";
+
 import type { Co2Source } from "@/lib/grid/types";
 import { linePath, makeScale, Plot } from "../chart/plot";
 import { num, time } from "../format";
 import { Figure, LoadingBlock, NoData, Section } from "../section";
+import { Ticking } from "../ticking";
 import type { View } from "../view";
 
 const HEIGHT = "h-[260px]";
@@ -38,7 +41,7 @@ export function Emissions({ view }: { view: View | null }) {
   const others = OTHERS.map((k) => latest.co2[k]).filter((v) => v !== null);
   return (
     <Section title="Emissions" help={HELP} source={`Source: CAISO Today's Outlook, ${time(latest.t)}`}>
-      <Figure value={num(latest.co2Total)}>metric tons of CO2 per hour</Figure>
+      <Figure value={<Ticking value={latest.co2Total} />}>metric tons of CO2 per hour</Figure>
       <Plot
         scale={s}
         unit="tons"
@@ -46,13 +49,14 @@ export function Emissions({ view }: { view: View | null }) {
         nowValue={latest.co2Total}
         className={HEIGHT}
         label={`CO2 rate across the day, ${num(latest.co2Total)} metric tons per hour at ${time(latest.t)}`}
-      >
-        <path
-          d={linePath(iv, (i) => i.co2Total, s)}
-          stroke="currentColor"
-          style={{ strokeWidth: "var(--stroke-width-net-demand)" }}
-        />
-      </Plot>
+        sofar={
+          <path
+            d={linePath(iv, (i) => i.co2Total, s)}
+            stroke="currentColor"
+            style={{ strokeWidth: "var(--stroke-width-net-demand)" }}
+          />
+        }
+      />
       <dl>
         <Row name="Natural gas" value={latest.co2.naturalGas} />
         <Row name="Imports" value={latest.co2.imports} word="Exporting" />

@@ -1,3 +1,5 @@
+"use client";
+
 import type { Fuel, Interval } from "@/lib/grid/types";
 import { bandPath, makeScale, Plot, PlotLabel, type Scale } from "../chart/plot";
 import { share, time } from "../format";
@@ -76,31 +78,36 @@ export function SupplyMix({ view }: { view: View | null }) {
               now={latest.t}
               className={HEIGHT}
               label="Supply by source across the day. The table has the current values."
-              labels={bandNames(iv, s).map((f) => (
-                <PlotLabel key={f.key} x={f.x} y={f.y} place="middle" className="bg-page px-1 text-ink">
-                  {f.name}
-                </PlotLabel>
-              ))}
-            >
-              {FUELS.map((f, n) =>
-                // Most sources never go below zero, so most of the lower half has nothing to draw.
-                ([1, -1] as const)
-                  .filter((sign) => iv.some((i) => part(i, f.key, sign) > 0))
-                  .map((sign) => (
-                    <path
-                      key={f.key + sign}
-                      fill={fuelColor(f.token)}
-                      stroke="var(--color-page)"
-                      d={bandPath(iv, (i) => [sign * sum(i, sign, n), sign * sum(i, sign, n + 1)], s)}
-                    />
-                  )),
-              )}
-              <path
-                d={`M0 ${s.y(0) * 10}H1000`}
-                stroke="currentColor"
-                style={{ strokeWidth: "var(--stroke-width-capacity)" }}
-              />
-            </Plot>
+              sofar={
+                FUELS.map((f, n) =>
+                  // Most sources never go below zero, so most of the lower half has nothing to draw.
+                  ([1, -1] as const)
+                    .filter((sign) => iv.some((i) => part(i, f.key, sign) > 0))
+                    .map((sign) => (
+                      <path
+                        key={f.key + sign}
+                        fill={fuelColor(f.token)}
+                        stroke="var(--color-page)"
+                        d={bandPath(iv, (i) => [sign * sum(i, sign, n), sign * sum(i, sign, n + 1)], s)}
+                      />
+                    )),
+                )
+              }
+              labels={
+                <>
+                  {/* The zero line, on top of the bands. */}
+                  <div
+                    className="absolute inset-x-0 -translate-y-1/2 bg-current"
+                    style={{ top: `${s.y(0)}%`, height: "var(--stroke-width-capacity)" }}
+                  />
+                  {bandNames(iv, s).map((f) => (
+                    <PlotLabel key={f.key} x={f.x} y={f.y} place="middle" className="bg-page px-1 text-ink">
+                      {f.name}
+                    </PlotLabel>
+                  ))}
+                </>
+              }
+            />
           </div>
           <div className="min-w-0 @min-[42rem]:col-span-3">
             <FuelTable values={latest.fuel} total={total} />

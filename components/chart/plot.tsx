@@ -2,6 +2,7 @@ import { scaleLinear } from "d3-scale";
 import { area, line } from "d3-shape";
 import type { Interval } from "@/lib/grid/types";
 import { num, time } from "../format";
+import { type Glide, useGlide } from "./glide";
 
 /**
  * Shared frame for charts across one Pacific day. Lines are drawn in a
@@ -68,6 +69,7 @@ export function Plot({
   className,
   onRed = false,
   children,
+  sofar,
   labels,
 }: {
   scale: Scale;
@@ -77,7 +79,10 @@ export function Plot({
   label: string;
   className: string;
   onRed?: boolean;
-  children: React.ReactNode;
+  /** What is drawn across the whole day, under the rest. */
+  children?: React.ReactNode;
+  /** What ends at now. It is uncovered as the marker moves. */
+  sofar: React.ReactNode;
   labels?: React.ReactNode;
 }) {
   const span = scale.hi - scale.lo;
@@ -86,10 +91,14 @@ export function Plot({
   for (let v = Math.ceil(scale.lo / step) * step; v <= scale.hi; v += step) ticks.push(v);
   const top = ticks.at(-1);
   const nowX = scale.x(now);
+  const nowY = nowValue == null ? null : scale.y(nowValue);
+  const plot = useGlide(nowX, nowY, `${scale.lo} ${scale.hi}`);
+  // At midnight the window still needs some width to be divided by.
+  const shown = Math.max(nowX, 0.1);
 
   return (
     <div role="img" aria-label={label} className="@container pt-6 text-axis">
-      <div className={`relative ${GUTTER} ${className}`}>
+      <div ref={plot} className={`relative ${GUTTER} ${className}`}>
         {ticks.map((v) => (
           <div key={v} className="absolute inset-x-0" style={{ top: `${scale.y(v)}%` }}>
             <div
@@ -102,26 +111,29 @@ export function Plot({
             </span>
           </div>
         ))}
-        <svg
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-          fill="none"
-          className="absolute inset-0 size-full overflow-visible [&_path]:[vector-effect:non-scaling-stroke]"
-        >
-          {children}
-        </svg>
+        {children && <Canvas className="w-full">{children}</Canvas>}
+        {/* A window from midnight to now. When it slides, the drawing inside slides back, so only its edge moves. */}
+        <div data-glide={"along" satisfies Glide} className="absolute inset-y-0 left-0 overflow-x-clip" style={{ width: `${shown}%` }}>
+          <Canvas glide="back" style={{ width: `${10_000 / shown}%` }}>
+            {sofar}
+          </Canvas>
+        </div>
         {labels}
-        <div className="absolute inset-y-0 border-l border-current" style={{ left: `${nowX}%` }}>
+        <div
+          data-glide={"along" satisfies Glide}
+          className="absolute inset-y-0 border-l border-current"
+          style={{ left: `${nowX}%` }}>
           <span
             className={`absolute bottom-full whitespace-nowrap pb-1 font-strong ${nowX > 70 ? "right-0 translate-x-2" : "left-0 -translate-x-2"}`}
           >
             {time(now)}
           </span>
         </div>
-        {nowValue != null && (
+        {nowY !== null && (
           <span
+            data-glide={"point" satisfies Glide}
             className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-round bg-current"
-            style={{ left: `${nowX}%`, top: `${scale.y(nowValue)}%` }}
+            style={{ left: `${nowX}%`, top: `${nowY}%` }}
           />
         )}
       </div>
@@ -141,12 +153,39 @@ export function Plot({
   );
 }
 
+/** The stretched drawing surface. Strokes keep their width. */
+function Canvas({
+  glide,
+  className = "",
+  style,
+  children,
+}: {
+  glide?: Glide;
+  className?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
+}) {
+  return (
+    <svg
+      data-glide={glide}
+      viewBox="0 0 1000 1000"
+      preserveAspectRatio="none"
+      fill="none"
+      className={`absolute inset-y-0 left-0 h-full max-w-none overflow-visible [&_path]:[vector-effect:non-scaling-stroke] ${className}`}
+      style={style}
+    >
+      {children}
+    </svg>
+  );
+}
+
 /** Text placed on a plot by percent. */
 export function PlotLabel({
   x,
   y,
   place = "above",
   align = "center",
+  glide,
   className = "",
   children,
 }: {
@@ -154,13 +193,14 @@ export function PlotLabel({
   y: number;
   place?: "above" | "below" | "middle";
   align?: "left" | "center" | "right";
+  glide?: Glide;
   className?: string;
   children: React.ReactNode;
 }) {
   const ty = { above: "-translate-y-[calc(100%+6px)]", below: "translate-y-[6px]", middle: "-translate-y-1/2" }[place];
   const tx = { left: "", center: "-translate-x-1/2", right: "-translate-x-full" }[align];
   return (
-    <span className={`absolute whitespace-nowrap ${ty} ${tx} ${className}`} style={{ left: `${x}%`, top: `${y}%` }}>
+    <span data-glide={glide} className={`absolute whitespace-nowrap ${ty} ${tx} ${className}`} style={{ left: `${x}%`, top: `${y}%` }}>
       {children}
     </span>
   );

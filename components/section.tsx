@@ -59,7 +59,7 @@ function Source({ text, className = "" }: { text: string; className?: string }) 
 }
 
 /** The one number a section leads with, and what it counts. */
-export function Figure({ value, children }: { value: string; children: React.ReactNode }) {
+export function Figure({ value, children }: { value: React.ReactNode; children: React.ReactNode }) {
   return (
     <p>
       <span className="block text-figure stretch-figure">{value}</span>

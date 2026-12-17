@@ -1,5 +1,8 @@
+"use client";
+
 import type { Interval } from "@/lib/grid/types";
 import { alertMeaning } from "../alerts";
+import type { Glide } from "../chart/glide";
 import { bandPath, GUTTER, linePath, makeScale, Plot, PlotLabel } from "../chart/plot";
 import { mw, time, timeRange } from "../format";
 import { LoadingBlock, NoData, Section } from "../section";
@@ -108,6 +111,20 @@ export function Curves({ view }: { view: View | null }) {
         className={HEIGHT}
         onRed={onRed}
         label={`Demand is ${mw(current.demand ?? 0)} at ${time(asOf)}. ${status.reason}`}
+        sofar={
+          <>
+            <path
+              d={linePath(iv, (i) => i.netDemand, s)}
+              stroke={color("net-demand")}
+              style={{ strokeWidth: "var(--stroke-width-net-demand)" }}
+            />
+            <path
+              d={linePath(iv, (i) => i.demand, s)}
+              stroke={color("demand")}
+              style={{ strokeWidth: "var(--stroke-width-demand)" }}
+            />
+          </>
+        }
         labels={
           <>
             {capacityNight.length > 0 && (
@@ -177,20 +194,10 @@ export function Curves({ view }: { view: View | null }) {
           style={{ strokeWidth: "var(--stroke-width-capacity)" }}
         />
         <path
-          d={linePath(iv, (i) => i.netDemand, s)}
-          stroke={color("net-demand")}
-          style={{ strokeWidth: "var(--stroke-width-net-demand)" }}
-        />
-        <path
           d={linePath(future, (i) => i.netDemandForecast, s)}
           stroke={color("net-demand")}
           strokeLinecap={onRed ? "round" : "butt"}
           style={netDash}
-        />
-        <path
-          d={linePath(iv, (i) => i.demand, s)}
-          stroke={color("demand")}
-          style={{ strokeWidth: "var(--stroke-width-demand)" }}
         />
         <path
           d={linePath(future, demandForecast, s)}
@@ -297,6 +304,7 @@ function Spare({
   return (
     <>
       <div
+        data-glide={"along" satisfies Glide}
         className="absolute w-3 -translate-x-1/2 border-y-2 border-current"
         style={{ left: `${x}%`, top: `${top}%`, height: `${bottom - top}%` }}
       >
@@ -307,6 +315,7 @@ function Spare({
         y={roomy ? (top + bottom) / 2 : clear}
         place={roomy ? "middle" : "above"}
         align={textRight ? "left" : "right"}
+        glide="along"
         className="px-2 font-strong tablet:px-3 tablet:text-body"
       >
         {children}

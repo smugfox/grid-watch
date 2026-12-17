@@ -1,10 +1,11 @@
 import type { Alert } from "@/lib/grid/types";
 import { STALE_AFTER_MINUTES, type StatusLevel } from "@/lib/status";
 import { alertMeaning } from "../alerts";
-import { day, keepTogether, mw, num, time, timeRange } from "../format";
+import { day, keepTogether, time, timeRange } from "../format";
 import { StatusIcon } from "../icons/status-icon";
 import { CONTENT } from "../section";
 import { LEVEL_WORDS } from "../status-chip";
+import { Ticking } from "../ticking";
 import type { View } from "../view";
 import { Fullness } from "./fullness";
 
@@ -68,7 +69,7 @@ export function StatusHeader({ view }: { view: View | null }) {
               className={`${GLANCE} mt-1 -ml-[0.03em] flex gap-[0.07em] [align-items:last_baseline] ${level === "delayed" ? "font-regular" : ""}`}
               style={GLANCE_SIZE}
             >
-              {num(Math.abs(value))}
+              <Ticking value={value} />
               {/* The unit and what it counts, stacked so the last line sits on the number's baseline. */}
               <span className="text-[max(0.17em,1rem)] leading-[1.05] tracking-[0]">
                 {captionFor(headroom).map((l) => (
@@ -151,7 +152,7 @@ function Fact({ name, value, note }: { name: string; value: number | null; note:
     <div className="min-w-0">
       <dt className="text-small">{name}</dt>
       <dd>
-        <span className="block text-heading">{value === null ? "No data" : mw(value)}</span>
+        <span className="block text-heading">{value === null ? "No data" : <><Ticking value={value} /> MW</>}</span>
         <span className="text-small">{note}</span>
       </dd>
     </div>
