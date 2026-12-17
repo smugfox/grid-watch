@@ -11,13 +11,14 @@ import {
   Select,
   SelectValue,
 } from "react-aria-components";
-import type { ReplayDayInfo } from "@/lib/grid/replay";
+import type { ReplayDayChoice } from "@/lib/grid/replay";
 import { Check } from "../icons/check";
 import { ChevronDown } from "../icons/chevron-down";
 
-const inRange = (from: string, to: string) => (d: ReplayDayInfo) => d.date >= from && d.date <= to;
-/** Stress days first, starting with the heat wave. */
-const GROUPS: { title: string; match: (d: ReplayDayInfo) => boolean }[] = [
+const inRange = (from: string, to: string) => (d: ReplayDayChoice) => d.date >= from && d.date <= to;
+/** Today first, when offered. Then stress days, starting with the heat wave. */
+const GROUPS: { title: string; match: (d: ReplayDayChoice) => boolean }[] = [
+  { title: "Today", match: (d) => d.kind === "today" },
   { title: "Heat wave, September 2022", match: inRange("2022-08-31", "2022-09-09") },
   { title: "Rotating outages, August 2020", match: inRange("2020-08-14", "2020-08-18") },
   { title: "Other stress days", match: (d) => d.kind === "stress" && d.date > "2022-09-09" },
@@ -37,7 +38,7 @@ export const DayPicker = memo(function DayPicker({
   onDate,
   className = "",
 }: {
-  days: ReplayDayInfo[];
+  days: ReplayDayChoice[];
   date: string;
   onDate: (date: string) => void;
   className?: string;
@@ -77,7 +78,7 @@ export const DayPicker = memo(function DayPicker({
                       <>
                         <span className="w-[6.25em] shrink-0 tablet:w-[7.5em]">{when}</span>
                         {/* "Normal day" under "Normal days" says nothing new. */}
-                        <span className="min-w-0 grow">{d.kind === "stress" && what}</span>
+                        <span className="min-w-0 grow">{d.kind !== "normal" && what}</span>
                         {isSelected && <Check className="size-icon-control shrink-0" />}
                       </>
                     )}

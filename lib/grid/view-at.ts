@@ -25,11 +25,27 @@ export function wholeDay(stored: StoredDay): DayLevels {
 
 const HOUR = 60 * 60_000;
 
-/** Where replay starts on a day: an hour before the first Flex Alert or emergency, or noon on a day without one. */
-export function openingMoment({ day, alerts }: StoredDay): number {
+/**
+ * The last reading of a day, where replay stops. For a stored day that is the end of the day;
+ * for today so far it is the latest reading, so replay never runs into hours that haven't happened.
+ */
+export function lastReading({ day }: StoredDay): number {
+  for (let i = day.intervals.length - 1; i >= 0; i--) {
+    if (day.intervals[i].demand !== null) return Date.parse(day.intervals[i].t);
+  }
+  return day.intervals.length > 0 ? Date.parse(day.intervals[0].t) : 0;
+}
+
+/**
+ * Where replay starts on a day: an hour before the first Flex Alert or emergency, or noon on a day
+ * without one. Never after the last reading.
+ */
+export function openingMoment(stored: StoredDay): number {
+  const { day, alerts } = stored;
   const midnight = Date.parse(day.intervals[0].t);
   const starts = alerts.filter((a) => /^(flex|eea_[123])$/.test(a.level)).map((a) => Date.parse(a.start));
-  return starts.length > 0 ? Math.max(midnight, Math.min(...starts) - HOUR) : midnight + 12 * HOUR;
+  const opening = starts.length > 0 ? Math.max(midnight, Math.min(...starts) - HOUR) : midnight + 12 * HOUR;
+  return Math.min(opening, lastReading(stored));
 }
 
 /** A stored day as it looked at `now`: later readings and alerts are hidden. */

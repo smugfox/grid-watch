@@ -1,24 +1,37 @@
 "use client";
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
 import { ReplayControls } from "@/components/replay-controls/replay-controls";
 import type { Speed } from "@/components/replay-controls/speed-picker";
 import { CONTENT } from "@/components/section";
-import type { ReplayDayInfo } from "@/lib/grid/replay";
 import { Console } from "@/components/console/console";
-import { openingMoment, viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
+import type { LiveAnswer } from "@/app/live-console";
+import { pacificDate } from "@/lib/caiso/time";
+import { todayChoice, type ReplayDayInfo } from "@/lib/grid/replay";
+import { lastReading, openingMoment, viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
 
-const HOUR = 60 * 60_000;
 const TICK = 250;
 const STEP = 5 * 60_000;
 
-/** The last 5-minute reading of the day. */
-const lastMoment = (s: StoredDay) => Date.parse(s.day.intervals[0].t) + 24 * HOUR - 5 * 60_000;
+/** Today's Pacific date, read in the browser: the replay pages are built ahead of time. */
+const noSubscribe = () => () => {};
+const useToday = () => useSyncExternalStore(noSubscribe, () => pacificDate(new Date()), () => null);
+
+/** Today so far, from the same live data the Live tab uses. Alerts that ended earlier today aren't in it. */
+async function fetchToday(signal: AbortSignal): Promise<StoredDay> {
+  const res = await fetch("/api/grid", { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const { day, alerts }: LiveAnswer = await res.json();
+  if (!day?.intervals.some((i) => i.demand !== null)) throw new Error("No readings yet today");
+  return { day, alerts: alerts?.current ?? [] };
+}
 
 /**
  * Replay: pick a day, play it, change speed, drag the time. The clock runs in the browser.
- * `barOnly` shows just the mode bar. With `dayPath`, each day has an address (`{dayPath}/{date}`), kept in step as days are picked.
+ * Besides the stored days it offers today so far, which stops at the latest reading.
+ * `barOnly` shows just the mode bar. With `dayPath`, each day has an address (`{dayPath}/{date}`,
+ * or `{dayPath}/today`), kept in step as days are picked.
  */
 export function ReplayConsole({
   days,
@@ -26,9 +39,12 @@ export function ReplayConsole({
   now: firstNow,
   hrefs,
   dayPath,
+  today: todayFromServer,
   barOnly = false,
 }: {
   days: ReplayDayInfo[];
+  /** Set when the page opens on today so far, so the picker can name it before the browser takes over. */
+  today?: string;
   stored: StoredDay;
   now: string;
   hrefs: { live: string; replay: string };
@@ -45,7 +61,10 @@ export function ReplayConsole({
   const [error, setError] = useState<string>();
   const request = useRef<AbortController>(null);
 
-  const end = lastMoment(stored);
+  const today = useToday() ?? todayFromServer ?? null;
+  const choices = useMemo(() => (today ? [todayChoice(today), ...days] : days), [today, days]);
+
+  const end = lastReading(stored);
   const playing = wantsPlay && now < end;
   useEffect(() => {
     // While the slider is held, the clock waits for it.
@@ -73,13 +92,19 @@ export function ReplayConsole({
     setLoading(true);
     setError(undefined);
     try {
-      const res = await fetch(`/api/replay/${next}`, { signal: controller.signal });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { day, alerts }: StoredDay = await res.json();
+      let loaded: StoredDay;
+      if (next === today) {
+        loaded = await fetchToday(controller.signal);
+      } else {
+        const res = await fetch(`/api/replay/${next}`, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const { day, alerts }: StoredDay = await res.json();
+        loaded = { day, alerts };
+      }
       if (controller.signal.aborted) return;
-      setStored({ day, alerts });
-      setNow(openingMoment({ day, alerts }));
-      if (dayPath) window.history.replaceState(null, "", `${dayPath}/${next}`);
+      setStored(loaded);
+      setNow(openingMoment(loaded));
+      if (dayPath) window.history.replaceState(null, "", `${dayPath}/${next === today ? "today" : next}`);
     } catch {
       if (controller.signal.aborted) return;
       setDate(current);
@@ -87,13 +112,13 @@ export function ReplayConsole({
     } finally {
       if (request.current === controller) setLoading(false);
     }
-  }, [current, dayPath]);
+  }, [current, dayPath, today]);
 
   const controls = (
     <ReplayControls
       start={stored.day.intervals[0].t}
       now={clock}
-      days={days}
+      days={choices}
       date={date}
       stretches={wholeDay(stored).stretches}
       playing={playing}
@@ -107,7 +132,8 @@ export function ReplayConsole({
       }}
       onSpeed={setSpeed}
       onSeek={(t, done) => {
-        setNow(Date.parse(t));
+        // Today so far stops at the latest reading.
+        setNow(Math.min(end, Date.parse(t)));
         setHeld(!done);
       }}
     />

@@ -34,6 +34,16 @@ export const replayDaySchema = z.object({
 export const replayDaysFileSchema = z.object({ days: z.array(replayDaySchema) });
 export type ReplayDayInfo = z.infer<typeof replayDaySchema>;
 
+/** A day the replay picker offers: a stored day, or today so far (built from live data). */
+export type ReplayDayChoice = { date: string; label: string; kind: ReplayDayInfo["kind"] | "today" };
+
+const dateLabel = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/** Today's entry in the picker, labeled like the stored days: "Dec 17, 2026: today so far". */
+export function todayChoice(date: string): ReplayDayChoice {
+  return { date, label: `${dateLabel.format(new Date(`${date}T12:00:00Z`))}: today so far`, kind: "today" };
+}
+
 /** What the backfill writes to data/replay/{date}.json. */
 export type StoredReplayDay = GridDay & {
   /** CAISO's own data-quality notes for this date (data-messages.json). */

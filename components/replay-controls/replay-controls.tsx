@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "react-aria-components";
-import type { ReplayDayInfo } from "@/lib/grid/replay";
+import type { ReplayDayChoice } from "@/lib/grid/replay";
 import { PlayPause } from "../icons/play-pause";
 import type { Stretch } from "../view";
 import { DayPicker } from "./day-picker";
@@ -12,7 +12,7 @@ export type ReplayControlsProps = {
   /** Midnight of the day, Pacific time. */
   start: string;
   now: string;
-  days: ReplayDayInfo[];
+  days: ReplayDayChoice[];
   date: string;
   /** The level across the whole day, also what is still to come. */
   stretches: Stretch[];

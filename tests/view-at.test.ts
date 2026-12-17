@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { liveView, viewAt } from "@/lib/grid/view-at";
+import { todayChoice } from "@/lib/grid/replay";
+import { lastReading, liveView, openingMoment, viewAt } from "@/lib/grid/view-at";
 import { getStatus } from "@/lib/status";
 import { ACTUAL_KEYS, at, storedDay } from "./helpers/days";
 
@@ -67,5 +68,25 @@ describe("liveView", () => {
     expect(view.alerts.at(-1)).toBe(upcoming);
     expect(view.alerts[0].level).toBe("eea_3");
     expect(view.moments.some((m) => m.t === upcoming.start)).toBe(false);
+  });
+});
+
+describe("today so far", () => {
+  const stored = storedDay("2022-09-06");
+  // As the live API would hold it at 10:00 am: readings stop there.
+  const morning = { day: viewAt(stored, at(stored.day, "10:00"), "live").day, alerts: [] };
+
+  it("stops at the latest reading", () => {
+    expect(new Date(lastReading(morning)).toISOString()).toBe(at(stored.day, "10:00"));
+    expect(new Date(lastReading(stored)).toISOString()).toBe(at(stored.day, "23:55"));
+  });
+
+  it("never opens after the latest reading", () => {
+    expect(openingMoment(morning)).toBe(lastReading(morning)); // noon hasn't come yet
+    expect(new Date(openingMoment({ ...stored, alerts: [] })).toISOString()).toBe(at(stored.day, "12:00"));
+  });
+
+  it("is labeled like the stored days", () => {
+    expect(todayChoice("2026-12-17")).toEqual({ date: "2026-12-17", label: "Dec 17, 2026: today so far", kind: "today" });
   });
 });
