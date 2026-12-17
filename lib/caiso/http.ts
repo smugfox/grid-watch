@@ -7,7 +7,7 @@ export const OUTLOOK_CURRENT_BASE = "https://www.caiso.com/outlook/current";
 export const OUTLOOK_HISTORY_BASE = "https://www.caiso.com/outlook/history";
 export const OASIS_BASE = "https://oasis.caiso.com/oasisapi";
 
-const SITE = "https://mrkitsune.com";
+const SITE = "https://gridwatch.mrkitsune.com";
 
 /** Identifies us to CAISO. Email is optional and only added when set. */
 export function userAgent(): string {
