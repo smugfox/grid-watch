@@ -5,4 +5,5 @@ export const SECTIONS = [
   { id: "emissions", name: "Emissions", note: "The current CO2 rate. Sits beside the supply mix on desktop, after it on a phone." },
   { id: "replay", name: "Mode bar and replay", note: "Live or replay, the date and the clock. Controls are drawn, not working." },
   { id: "log", name: "Event log", note: "What has happened so far, newest first." },
+  { id: "guide", name: "How to read this page", note: "Plain meanings for the levels, words and alerts. The same in every state." },
 ];

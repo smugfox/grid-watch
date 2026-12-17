@@ -79,6 +79,12 @@ export function StatusHeader({ view }: { view: View | null }) {
               : `${headroom >= 0 ? "below" : "above"} forecast capacity`}
             {status.dataDelayed && asOf && `, at ${time(asOf)}`}
           </p>
+          <p className="max-w-prose text-pretty">
+            {helpFor(value, headroom)}{" "}
+            <a href="#guide" className="underline">
+              How to read this page
+            </a>
+          </p>
           <p className="mt-3 max-w-prose text-reason text-pretty">{keepTogether(status.reason)}</p>
           {asOf && (
             <p className="mt-3 text-small">
@@ -101,6 +107,15 @@ export function StatusHeader({ view }: { view: View | null }) {
       </div>
     </section>
   );
+}
+
+/** What the big number means, for someone who has never seen one. */
+function helpFor(value: number | null, headroom: number | null): string {
+  if (value === null) return "";
+  if (headroom === null) return "The power in use at this moment.";
+  return headroom >= 0
+    ? "The power left to spare. The smaller this gets, the closer the grid is to running short."
+    : "More power is in use than CAISO expected to have. The bigger this gets, the bigger the gap.";
 }
 
 function ActiveAlerts({ alerts, mode }: { alerts: Alert[]; mode: View["mode"] }) {

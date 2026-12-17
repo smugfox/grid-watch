@@ -16,11 +16,13 @@ const SOURCES: { key: Co2Source; name: string }[] = [
   { key: "coal", name: "Coal" },
 ];
 
+const HELP = "CO2 released to make this power. It climbs when more natural gas is burned.";
+
 /** The CO2 rate that comes with the current supply mix. */
 export function Emissions({ view }: { view: View | null }) {
   if (!view) {
     return (
-      <Section title="Emissions">
+      <Section title="Emissions" help={HELP}>
         <LoadingBlock className={HEIGHT} />
       </Section>
     );
@@ -29,7 +31,7 @@ export function Emissions({ view }: { view: View | null }) {
   const latest = iv.at(-1);
   if (!latest || latest.co2Total === null) {
     return (
-      <Section title="Emissions">
+      <Section title="Emissions" help={HELP}>
         <NoData className={HEIGHT}>CAISO&apos;s emissions report is missing. We check again every 5 minutes.</NoData>
       </Section>
     );
@@ -40,7 +42,7 @@ export function Emissions({ view }: { view: View | null }) {
     5_000,
   );
   return (
-    <Section title="Emissions" source={`Source: CAISO Today's Outlook, ${time(latest.t)}`}>
+    <Section title="Emissions" help={HELP} source={`Source: CAISO Today's Outlook, ${time(latest.t)}`}>
       <div>
         <p className="text-figure stretch-figure">{num(latest.co2Total)} mTCO2/h</p>
         <p>metric tons of CO2 per hour</p>

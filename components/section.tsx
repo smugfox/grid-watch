@@ -1,12 +1,14 @@
-/** A console section: title, content, and one source line at the bottom. */
+/** A console section: title, one plain line on how to read it, content, and one source line at the bottom. */
 export function Section({
   title,
+  help,
   source,
   aside,
   children,
   className = "",
 }: {
   title: string;
+  help?: string;
   source?: string;
   aside?: React.ReactNode;
   children: React.ReactNode;
@@ -18,6 +20,7 @@ export function Section({
         <h2 className="text-heading">{title}</h2>
         {aside}
       </div>
+      {help && <p className="max-w-prose text-pretty">{help}</p>}
       {children}
       {source && <p className="text-small">{source}</p>}
     </section>

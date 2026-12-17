@@ -2,18 +2,20 @@ import { time } from "../format";
 import { LoadingBlock, Section } from "../section";
 import type { View } from "../view";
 
+const HELP = "What has happened so far, newest first.";
+
 /** What has happened so far, newest first. Never anything after the clock. */
 export function EventLog({ view }: { view: View | null }) {
   if (!view) {
     return (
-      <Section title="Event log">
+      <Section title="Event log" help={HELP}>
         <LoadingBlock className="h-24" />
       </Section>
     );
   }
   const alertSource = view.mode === "live" ? "CAISO alerts" : "CAISO history report";
   return (
-    <Section title="Event log" source="Rows without a source are worked out from CAISO Today's Outlook.">
+    <Section title="Event log" help={HELP} source="Rows without a source are worked out from CAISO Today's Outlook.">
       {view.moments.length === 0 ? (
         <p>Nothing notable yet today.</p>
       ) : (

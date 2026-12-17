@@ -7,11 +7,14 @@ import type { View } from "../view";
 
 const HEIGHT = "h-[260px] desktop:h-[388px]";
 
+const HELP =
+  "Where the power comes from. A thicker band means more power. Below zero, batteries are charging or power is being sent to other grids.";
+
 /** What is meeting demand now, and how that changed across the day. */
 export function SupplyMix({ view }: { view: View | null }) {
   if (!view) {
     return (
-      <Section title="Supply mix">
+      <Section title="Supply mix" help={HELP}>
         <LoadingBlock className={HEIGHT} />
       </Section>
     );
@@ -20,7 +23,7 @@ export function SupplyMix({ view }: { view: View | null }) {
   const latest = iv.at(-1);
   if (!latest) {
     return (
-      <Section title="Supply mix">
+      <Section title="Supply mix" help={HELP}>
         <NoData className={HEIGHT}>CAISO&apos;s supply report is missing.</NoData>
       </Section>
     );
@@ -47,6 +50,7 @@ export function SupplyMix({ view }: { view: View | null }) {
   return (
     <Section
       title="Supply mix"
+      help={HELP}
       source={`Source: CAISO Today's Outlook, ${time(latest.t)}. Shares are of supply above zero.`}
     >
       <div className="@container">

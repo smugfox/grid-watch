@@ -1,6 +1,7 @@
 import { Curves } from "@/components/curves/curves";
 import { Emissions } from "@/components/emissions/emissions";
 import { EventLog } from "@/components/event-log/event-log";
+import { Guide } from "@/components/guide/guide";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
 import { ReplayControls } from "@/components/replay-controls/replay-controls";
 import { CONTENT } from "@/components/section";
@@ -41,6 +42,9 @@ export function Console({ view, label }: { view: View | null; label: string }) {
         <div className={CONTENT}>
           <div className="border-t border-line">
             <EventLog view={view} />
+          </div>
+          <div className="border-t border-line">
+            <Guide />
           </div>
         </div>
       </main>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Curves } from "@/components/curves/curves";
 import { Emissions } from "@/components/emissions/emissions";
 import { EventLog } from "@/components/event-log/event-log";
+import { Guide } from "@/components/guide/guide";
 import { ModeBar } from "@/components/replay-controls/mode-bar";
 import { DayPicker, ReplayControls } from "@/components/replay-controls/replay-controls";
 import { CONTENT } from "@/components/section";
@@ -87,7 +88,12 @@ export default async function SectionPage({ params }: PageProps<"/wireframes/sec
         <h1 className="text-level">{section.name}</h1>
         <p className="max-w-prose">{section.note}</p>
       </div>
-      {states.map((s) => (
+      {id === "guide" && (
+        <div className={CONTENT}>
+          <Guide />
+        </div>
+      )}
+      {(id === "guide" ? [] : states).map((s) => (
         <div key={s.id} className="mt-12">
           <div className={`${CONTENT} bg-page-sunken py-2`}>
             <h2 className="font-strong">{s.name}</h2>

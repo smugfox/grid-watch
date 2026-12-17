@@ -8,11 +8,16 @@ import { eveningRamp } from "./ramp";
 const HEIGHT = "h-[260px] desktop:h-[340px]";
 const demandForecast = (iv: Interval) => iv.demandForecastHA ?? iv.demandForecastDA;
 
+const HELP =
+  "The top line is the power CAISO expects to have. The thick line is the power in use. The closer they get, the less there is to spare.";
+const HELP_NO_CAPACITY =
+  "The thick line is the power in use. The thin line is what is left to cover after solar and wind.";
+
 /** Demand and net demand against forecast capacity, and the ramp between them. */
 export function Curves({ view }: { view: View | null }) {
   if (!view) {
     return (
-      <Section title="Today's curves">
+      <Section title="Today's curves" help={HELP}>
         <LoadingBlock className={HEIGHT} />
       </Section>
     );
@@ -52,6 +57,7 @@ export function Curves({ view }: { view: View | null }) {
   return (
     <Section
       title={title}
+      help={hasCapacity ? HELP : HELP_NO_CAPACITY}
       source={`Source: CAISO Today's Outlook, ${time(asOf)}`}
       aside={
         ramp && (
