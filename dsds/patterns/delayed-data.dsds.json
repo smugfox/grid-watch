@@ -1,0 +1,93 @@
+{
+  "kind": "entry",
+  "id": "delayed-data",
+  "name": "Delayed data",
+  "description": "What the page does when CAISO's numbers are late or a report fails: it says so, and never shows old numbers as current.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "pattern.delayed-data"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Switch to delayed when the latest reading is over 20 minutes old, or there is no demand data. Readings normally arrive about 12 minutes old.",
+          "id": "threshold",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test",
+              "note": "delayed: no demand data, and not delayed at 18 minutes."
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Keep a level that an alert holds. If an alert holds tight or emergency, keep the field and add a page-colored strip above it with the clock icon: \"Data is 25 minutes late. Last update 5:05 pm PT.\"",
+          "id": "alerts-win",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test",
+              "note": "still escalates on alerts when data is late."
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "When one report fails, show the same strip naming what is missing. The level doesn't change.",
+          "id": "one-report",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Show a failed CAISO response as delayed, never as a blank or broken chart.",
+          "id": "never-blank",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't animate into or out of delayed. Late data is not a worse grid.",
+          "refs": [
+            {
+              "to": "motion#delayed-still",
+              "rel": "same-as"
+            }
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-header"
+    },
+    {
+      "to": "status-levels"
+    }
+  ]
+}

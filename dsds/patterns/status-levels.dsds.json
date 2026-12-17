@@ -1,0 +1,128 @@
+{
+  "kind": "entry",
+  "id": "status-levels",
+  "name": "Status levels",
+  "description": "How the page decides between normal, tight, emergency and delayed, and how each level looks. The level is worked out by `getStatus` in `lib/status.ts` from CAISO's numbers and its alerts.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "pattern.status-levels"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Go to emergency only when CAISO has an EEA 1, 2 or 3 in effect. Numbers alone never make an emergency.",
+          "id": "emergency-from-caiso",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test",
+              "note": "emergency: an EEA in effect outranks everything."
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Go to tight when a Flex Alert, EEA Watch or Restricted Maintenance Operations is in effect, or when the margin is below the reserve requirement now or is forecast to be within 2 hours.",
+          "id": "tight-rule",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Use both the numbers and the alerts. Tested on stored days, the numbers alone never went tight across 30 normal days, but missed Sep 2 and Sep 9, 2022 and the Jul 20, 2023 EEA 1, which CAISO flagged.",
+          "id": "both-inputs",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../scripts/calibrate-status.ts",
+              "role": "test"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Fill the flag with yellow for tight and red for EEA 1. Fill the whole screen with red for EEA 2 and 3.",
+          "id": "field-size",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Give every level a one-sentence reason.",
+          "refs": [
+            {
+              "to": "status-header#reason",
+              "rel": "same-as"
+            }
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Levels",
+      "context": "app.gridwatch.levels",
+      "items": [
+        {
+          "term": "Normal",
+          "definition": "No field. Circle with a check. \"There is enough power, with room to spare.\""
+        },
+        {
+          "term": "Tight",
+          "definition": "Yellow flag. Triangle with \"!\". Spare power is low now or within 2 hours, or CAISO has an early warning out."
+        },
+        {
+          "term": "Emergency, EEA 1",
+          "definition": "Red flag. Solid octagon with \"!\"."
+        },
+        {
+          "term": "Emergency, EEA 2 and 3",
+          "definition": "Red whole screen. Solid octagon with \"!\". The step is said in words."
+        },
+        {
+          "term": "Delayed",
+          "definition": "Striped flag. Dashed circle with clock hands. The number drops to weight 400."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-header"
+    },
+    {
+      "to": "status-chip"
+    },
+    {
+      "to": "status-icon"
+    },
+    {
+      "to": "rising-field"
+    }
+  ]
+}

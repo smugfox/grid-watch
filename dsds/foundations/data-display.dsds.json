@@ -1,0 +1,129 @@
+{
+  "kind": "entry",
+  "id": "data-display",
+  "name": "Data display",
+  "description": "How numbers, times, charts and sources are written, so the same fact always looks the same.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.data-display"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Label every time as Pacific: \"6:05 pm PT\". A range carries one label: \"4:00 to 9:00 pm PT\".",
+          "id": "pacific-time",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test",
+              "note": "formatPacificTime labels Pacific time."
+            },
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Show a missing value as \"No data\". Never 0, never blank.",
+          "id": "null-is-no-data",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Break a line at a gap. Never connect across missing values.",
+          "id": "break-at-gaps",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Draw measured values solid and forecasts dashed. Only forecasts appear right of now.",
+          "id": "solid-and-dashed",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/view-at.test.ts",
+              "role": "test",
+              "note": "viewAt never shows the future."
+            },
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Put one source line under each section, naming the report and its time.",
+          "id": "source-line",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Name lines directly. Use a legend only where direct labels don't fit.",
+          "id": "direct-labels"
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't put a minus sign on the margin. Use \"below\" or \"above\".",
+          "id": "margin-words",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Formats",
+      "context": "app.gridwatch.formats",
+      "items": [
+        {
+          "term": "Power",
+          "definition": "Whole MW with commas. Never GW. \"50,418 MW\"."
+        },
+        {
+          "term": "Emissions",
+          "definition": "Whole number, with the unit spelled out. \"16,310 metric tons of CO2 per hour\"."
+        },
+        {
+          "term": "Share",
+          "definition": "Whole percent of total supply, positive values only. Under 1 says so: \"<1%\"."
+        },
+        {
+          "term": "Negative",
+          "definition": "A real minus sign (U+2212), plus a word: \"Charging, −1,917 MW\"."
+        },
+        {
+          "term": "Other days",
+          "definition": "Any day but today includes the date: \"Sep 6, 2022, 5:30 pm PT\"."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "kind": "entry",
+  "id": "space-and-layout",
+  "name": "Space and layout",
+  "description": "A 4px scale, a 12-column grid on desktop, square corners and no shadows. The flag is roomy and everything under it is compact.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.space-and-layout"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use the scale: 4, 8, 12, 16, 24, 32, 48, 64 and 96px. Nothing between.",
+          "id": "scale-only",
+          "checks": [
+            {
+              "kind": "manual",
+              "note": "Tailwind's own spacing is cleared in app/globals.css, so other steps don't exist as classes."
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Give anything that can be tapped a 44px target.",
+          "id": "tap-target",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Use 48px between sections and 12px between a title and its content.",
+          "id": "section-rhythm"
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't round corners. The one exception is the round slider thumb.",
+          "id": "square",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't use shadows. Menus and tooltips use page with a 1px ink border.",
+          "id": "no-shadows",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Grid",
+      "context": "app.gridwatch.grid",
+      "items": [
+        {
+          "term": "Desktop, 1080px and up",
+          "definition": "12 columns, 24px gutters, 64px side margins, content up to 1440px. Fields run the full width of the window."
+        },
+        {
+          "term": "Tablet, 720 to 1079px",
+          "definition": "8 columns, 24px gutters, 32px margins."
+        },
+        {
+          "term": "Phone, under 720px",
+          "definition": "4 columns, 16px gutters, 16px margins."
+        },
+        {
+          "term": "Rows",
+          "definition": "32px, and 44px when they can be tapped."
+        },
+        {
+          "term": "Borders",
+          "definition": "1px line between sections and rows. No boxes around sections on a normal day."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "spacing.4"
+    },
+    {
+      "to": "spacing.12"
+    },
+    {
+      "to": "spacing.target"
+    },
+    {
+      "to": "breakpoint.tablet"
+    },
+    {
+      "to": "breakpoint.desktop"
+    },
+    {
+      "to": "container.content"
+    },
+    {
+      "to": "radius.round"
+    }
+  ]
+}

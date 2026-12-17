@@ -1,0 +1,190 @@
+{
+  "kind": "entry",
+  "id": "color",
+  "name": "Color",
+  "description": "How Grid Watch uses color: neutrals for everything, yellow and red only for status, and a set of chart and fuel colors that only appear in data.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.color"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use yellow and red only for the tight and emergency fields, and for things that stand for them, like the chip and the timeline.",
+          "id": "status-colors-only-for-status",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Set text on yellow and red at full strength. No muted text on a status field.",
+          "id": "no-muted-on-fields",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Keep the focus ring in the text color of its surface: ink on page and yellow, white on red. There is no separate focus color.",
+          "id": "focus-ring-color",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Meet WCAG 2.1 AA: 4.5 for body text, 3 for large text, icons and control borders. The pairs and their ratios are listed below.",
+          "id": "contrast",
+          "checks": [
+            {
+              "kind": "manual",
+              "note": "The /foundations page (dev only) measures every pair from the token values."
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "On red, tell chart lines apart by weight, dash and direct labels. Color can't do it there, since every line is white.",
+          "id": "lines-on-red"
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't use a fuel color for text. A swatch sits next to the fuel's name.",
+          "id": "no-fuel-text",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't use red or yellow for a fuel. Solar is orange so it can't read as tight.",
+          "id": "no-status-fuels",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Contrast",
+      "context": "app.gridwatch.contrast",
+      "items": [
+        {
+          "term": "ink on page",
+          "definition": "17.9. Pass."
+        },
+        {
+          "term": "ink on page-sunken",
+          "definition": "16.2. Pass."
+        },
+        {
+          "term": "ink-muted on page",
+          "definition": "6.3. Pass."
+        },
+        {
+          "term": "ink-muted on page-sunken",
+          "definition": "5.7. Pass."
+        },
+        {
+          "term": "on-tight on tight",
+          "definition": "12.7. Pass."
+        },
+        {
+          "term": "on-emergency on emergency",
+          "definition": "5.7. Pass."
+        },
+        {
+          "term": "on-emergency on the red reserve band",
+          "definition": "7.7. Pass."
+        },
+        {
+          "term": "ink on delayed stripes",
+          "definition": "14.9. Pass."
+        },
+        {
+          "term": "ink-muted on delayed stripes",
+          "definition": "5.2. Pass."
+        },
+        {
+          "term": "line-strong on page",
+          "definition": "3.7. Pass for controls."
+        },
+        {
+          "term": "chart-net-demand on page",
+          "definition": "6.0. Pass."
+        },
+        {
+          "term": "chart-net-demand on the reserve band",
+          "definition": "4.8. Pass."
+        },
+        {
+          "term": "chart-capacity on page",
+          "definition": "6.3. Pass."
+        },
+        {
+          "term": "line on page",
+          "definition": "1.4. Decoration only."
+        },
+        {
+          "term": "tight on page",
+          "definition": "1.4. Field edge only. The icon and the word carry the status."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "for": "all",
+      "title": "Fuel colors and color blindness",
+      "freeform": [
+        {
+          "title": "Thirteen fuels",
+          "body": "Fuel colors are listed in stack order, bottom to top, and the order never changes. Measured as OKLab distance times 100, with protan, deutan and tritan vision simulated, the seven large fuels stay at least 8.4 apart and stack neighbors at least 8.8. Any two of all 13 can be as close as 1.9 (other and wind, protan)."
+        },
+        {
+          "title": "Why that is acceptable",
+          "body": "The seven large fuels carry the chart. In the stored days no small fuel passes 1,000 MW, coal peaks at 25 MW and \"other\" is always 0. A 1px page line separates every band, large bands are labeled directly, and the table beside the chart names every fuel."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "color.page"
+    },
+    {
+      "to": "color.ink"
+    },
+    {
+      "to": "color.tight"
+    },
+    {
+      "to": "color.emergency"
+    },
+    {
+      "to": "color.delayed"
+    }
+  ]
+}

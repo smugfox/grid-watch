@@ -1,0 +1,84 @@
+{
+  "kind": "component",
+  "id": "fullness",
+  "name": "How full is the grid",
+  "description": "Bars that show demand as a share of forecast capacity: now, at its fullest later in the day, and at the worst of the Sep 6, 2022 emergency (105%). A container that fills needs no explaining, and passing 100% shows as overflow.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.status"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Show only when no alert is in effect. It takes the space the alerts use."
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't show on a day with no capacity forecast, or on Sep 6, 2022 itself, which can't compare with itself.",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Fill in the status colors: black for normal, yellow for tight, red only for a real emergency.",
+          "id": "fill-colors",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't draw a forecast in red. Only a CAISO alert makes an emergency.",
+          "id": "forecast-not-red",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-header"
+    },
+    {
+      "to": "color.ink"
+    },
+    {
+      "to": "color.tight"
+    },
+    {
+      "to": "color.emergency"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/status-header/fullness.tsx"
+    }
+  ]
+}

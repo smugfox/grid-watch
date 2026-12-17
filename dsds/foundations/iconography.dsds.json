@@ -1,0 +1,78 @@
+{
+  "kind": "entry",
+  "id": "iconography",
+  "name": "Iconography",
+  "description": "Four status icons drawn for Grid Watch, and Lucide for controls.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.iconography"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Put a status icon beside its word. An icon never stands for a level alone.",
+          "id": "icon-with-word",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Give an icon-only button an accessible name and a 44px target.",
+          "id": "icon-button-name",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Size icons 16px in text, 20px in controls and 24px in lists. Status icons are 1.1 times their label.",
+          "id": "icon-sizes"
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Status icons",
+      "context": "app.gridwatch.icons",
+      "items": [
+        {
+          "term": "Normal",
+          "definition": "Circle with a check, outline."
+        },
+        {
+          "term": "Tight",
+          "definition": "Triangle with \"!\", outline."
+        },
+        {
+          "term": "Emergency",
+          "definition": "Octagon with \"!\", solid, so it is the heaviest."
+        },
+        {
+          "term": "Delayed",
+          "definition": "Dashed circle with clock hands."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-icon"
+    }
+  ]
+}

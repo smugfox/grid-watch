@@ -1,0 +1,103 @@
+{
+  "kind": "component",
+  "id": "supply-mix",
+  "name": "Supply mix",
+  "description": "What is meeting demand now and across the day: a stacked chart of 13 fuels, headed by the largest source and its share.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.chart"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use below the flag, on a page-colored panel even when the screen is red."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Lead with the largest source and its share, such as \"Solar, 64%\".",
+          "id": "headline",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Include zero, drawn as a 1.5px ink line, with room below it for charging and exports.",
+          "id": "zero",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Name a band only where the band covers the whole name. The table has every color."
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "context": "anatomy",
+      "items": [
+        {
+          "term": "Headline",
+          "definition": "The largest source and its share."
+        },
+        {
+          "term": "Chart",
+          "definition": "Fuels stacked in a fixed order, bottom to top."
+        },
+        {
+          "term": "Table",
+          "definition": "Every fuel, with its swatch.",
+          "uses": [
+            {
+              "to": "fuel-table"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "color.fuel-solar"
+    },
+    {
+      "to": "color.fuel-wind"
+    },
+    {
+      "to": "color.fuel-natural-gas"
+    },
+    {
+      "to": "data-display"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/supply-mix/supply-mix.tsx"
+    }
+  ]
+}

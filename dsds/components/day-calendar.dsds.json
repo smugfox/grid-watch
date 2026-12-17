@@ -1,0 +1,102 @@
+{
+  "kind": "component",
+  "id": "day-calendar",
+  "name": "Day picker",
+  "description": "A calendar for picking the day to replay, any day from April 10, 2018. Days that got tight or reached an emergency are marked, and the notable days are one click away.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.replay"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use to choose any past day to replay."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Mark each day at its worst level, by height as well as color: a thin yellow line for tight, a taller red one for emergency.",
+          "id": "marks-not-color-alone",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Keep the focus ring visible on every day and button.",
+          "id": "focus",
+          "tags": [
+            "accessibility"
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Offer the notable days, such as Sep 6, 2022, as one-click choices beside the calendar."
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "context": "keyboard",
+      "items": [
+        {
+          "term": "Enter, Space, arrows",
+          "definition": "Open the picker."
+        },
+        {
+          "term": "Arrows",
+          "definition": "Move between days."
+        },
+        {
+          "term": "Page Up, Page Down",
+          "definition": "Change month."
+        },
+        {
+          "term": "Escape",
+          "definition": "Close without picking."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "replay-controls"
+    },
+    {
+      "to": "color.tight"
+    },
+    {
+      "to": "color.emergency"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/replay-controls/day-calendar.tsx"
+    }
+  ]
+}

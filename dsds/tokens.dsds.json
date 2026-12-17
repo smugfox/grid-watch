@@ -1,0 +1,1055 @@
+{
+  "$schema": "https://designsystemdocspec.org/v0.25.1/dsds.bundled.schema.json",
+  "schemaVersion": "0.25.1",
+  "name": "Grid Watch tokens",
+  "entries": [
+    {
+      "kind": "token",
+      "id": "color.page",
+      "name": "Color: page",
+      "description": "Page and chart background",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.neutrals"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/page"
+    },
+    {
+      "kind": "token",
+      "id": "color.page-sunken",
+      "name": "Color: page sunken",
+      "description": "Controls, table headers, pressed states",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.neutrals"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/page-sunken"
+    },
+    {
+      "kind": "token",
+      "id": "color.ink",
+      "name": "Color: ink",
+      "description": "Text and icons",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.neutrals"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/ink"
+    },
+    {
+      "kind": "token",
+      "id": "color.ink-muted",
+      "name": "Color: ink muted",
+      "description": "Sources, axis labels, secondary text. Never on yellow or red",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.neutrals"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/ink-muted"
+    },
+    {
+      "kind": "token",
+      "id": "color.line",
+      "name": "Color: line",
+      "description": "Dividers and gridlines. Decoration only",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.neutrals"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/line"
+    },
+    {
+      "kind": "token",
+      "id": "color.line-strong",
+      "name": "Color: line strong",
+      "description": "Borders of controls",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.neutrals"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/line-strong"
+    },
+    {
+      "kind": "token",
+      "id": "color.tight",
+      "name": "Color: tight",
+      "description": "Tight field",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.status"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/tight"
+    },
+    {
+      "kind": "token",
+      "id": "color.on-tight",
+      "name": "Color: on tight",
+      "description": "Text and icons on the tight field",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.status"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/on-tight"
+    },
+    {
+      "kind": "token",
+      "id": "color.emergency",
+      "name": "Color: emergency",
+      "description": "Emergency field: the flag at EEA 1, the whole screen at EEA 2 and 3",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.status"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/emergency"
+    },
+    {
+      "kind": "token",
+      "id": "color.on-emergency",
+      "name": "Color: on emergency",
+      "description": "Text, icons and all chart lines on red",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.status"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/on-emergency"
+    },
+    {
+      "kind": "token",
+      "id": "color.delayed",
+      "name": "Color: delayed",
+      "description": "Stripes of the delayed field, over page",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.status"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/delayed"
+    },
+    {
+      "kind": "token",
+      "id": "color.chart-demand",
+      "name": "Color: chart demand",
+      "description": "Demand and its forecast",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/chart-demand"
+    },
+    {
+      "kind": "token",
+      "id": "color.chart-net-demand",
+      "name": "Color: chart net demand",
+      "description": "Net demand and its forecast",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/chart-net-demand"
+    },
+    {
+      "kind": "token",
+      "id": "color.chart-capacity",
+      "name": "Color: chart capacity",
+      "description": "Forecast capacity",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/chart-capacity"
+    },
+    {
+      "kind": "token",
+      "id": "color.chart-reserve",
+      "name": "Color: chart reserve",
+      "description": "Reserve band below the capacity line",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/chart-reserve"
+    },
+    {
+      "kind": "token",
+      "id": "color.chart-reserve-on-emergency",
+      "name": "Color: chart reserve on emergency",
+      "description": "Reserve band on red",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/chart-reserve-on-emergency"
+    },
+    {
+      "kind": "token",
+      "id": "stroke-width.demand",
+      "name": "Stroke width: demand",
+      "description": "Demand, measured",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/stroke-width/demand"
+    },
+    {
+      "kind": "token",
+      "id": "stroke-width.net-demand",
+      "name": "Stroke width: net demand",
+      "description": "Net demand, measured",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/stroke-width/net-demand"
+    },
+    {
+      "kind": "token",
+      "id": "stroke-width.forecast",
+      "name": "Stroke width: forecast",
+      "description": "Any forecast",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/stroke-width/forecast"
+    },
+    {
+      "kind": "token",
+      "id": "stroke-width.capacity",
+      "name": "Stroke width: capacity",
+      "description": "Forecast capacity, and the zero line",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/stroke-width/capacity"
+    },
+    {
+      "kind": "token",
+      "id": "dash.forecast",
+      "name": "Dash: forecast",
+      "description": "Forecast lines",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "strokeStyle",
+      "source": "../tokens/grid-watch.tokens.json#/dash/forecast"
+    },
+    {
+      "kind": "token",
+      "id": "dash.net-demand-on-emergency",
+      "name": "Dash: net demand on emergency",
+      "description": "Net demand forecast on red, with round caps",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.chart"
+      },
+      "tokenType": "strokeStyle",
+      "source": "../tokens/grid-watch.tokens.json#/dash/net-demand-on-emergency"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-nuclear",
+      "name": "Color: fuel nuclear",
+      "description": "Nuclear in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-nuclear"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-geothermal",
+      "name": "Color: fuel geothermal",
+      "description": "Geothermal in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-geothermal"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-biomass",
+      "name": "Color: fuel biomass",
+      "description": "Biomass in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-biomass"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-biogas",
+      "name": "Color: fuel biogas",
+      "description": "Biogas in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-biogas"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-small-hydro",
+      "name": "Color: fuel small hydro",
+      "description": "Small hydro in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-small-hydro"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-large-hydro",
+      "name": "Color: fuel large hydro",
+      "description": "Large hydro in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-large-hydro"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-coal",
+      "name": "Color: fuel coal",
+      "description": "Coal in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-coal"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-natural-gas",
+      "name": "Color: fuel natural gas",
+      "description": "Natural gas in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-natural-gas"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-other",
+      "name": "Color: fuel other",
+      "description": "Other in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-other"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-imports",
+      "name": "Color: fuel imports",
+      "description": "Imports, and exports below zero in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-imports"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-wind",
+      "name": "Color: fuel wind",
+      "description": "Wind in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-wind"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-solar",
+      "name": "Color: fuel solar",
+      "description": "Solar in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-solar"
+    },
+    {
+      "kind": "token",
+      "id": "color.fuel-batteries",
+      "name": "Color: fuel batteries",
+      "description": "Batteries, and charging below zero in the supply mix: its band in the chart and its swatch in the table. Only on page, never for text.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.fuels"
+      },
+      "tokenType": "color",
+      "source": "../tokens/grid-watch.tokens.json#/color/fuel-batteries"
+    },
+    {
+      "kind": "token",
+      "id": "font.sans",
+      "name": "Font: sans",
+      "description": "Archivo, the only family. Loaded in `app/layout.tsx`",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "fontFamily",
+      "source": "../tokens/grid-watch.tokens.json#/font/sans"
+    },
+    {
+      "kind": "token",
+      "id": "text.glance",
+      "name": "Text: glance",
+      "description": "The one number people glance at",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/glance"
+    },
+    {
+      "kind": "token",
+      "id": "text.level",
+      "name": "Text: level",
+      "description": "Normal, Tight, Emergency, Delayed",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/level"
+    },
+    {
+      "kind": "token",
+      "id": "text.figure",
+      "name": "Text: figure",
+      "description": "Section numbers, such as the CO2 rate",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/figure"
+    },
+    {
+      "kind": "token",
+      "id": "text.heading",
+      "name": "Text: heading",
+      "description": "Section titles",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/heading"
+    },
+    {
+      "kind": "token",
+      "id": "text.reason",
+      "name": "Text: reason",
+      "description": "The status sentence",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/reason"
+    },
+    {
+      "kind": "token",
+      "id": "text.body",
+      "name": "Text: body",
+      "description": "Body, lists, controls",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/body"
+    },
+    {
+      "kind": "token",
+      "id": "text.small",
+      "name": "Text: small",
+      "description": "Sources and times",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/small"
+    },
+    {
+      "kind": "token",
+      "id": "text.axis",
+      "name": "Text: axis",
+      "description": "Chart labels. Nothing smaller",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "typography",
+      "source": "../tokens/grid-watch.tokens.json#/text/axis"
+    },
+    {
+      "kind": "token",
+      "id": "stretch.glance",
+      "name": "Width: glance",
+      "description": "Width of the glance number",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "number",
+      "source": "../tokens/grid-watch.tokens.json#/stretch/glance"
+    },
+    {
+      "kind": "token",
+      "id": "stretch.figure",
+      "name": "Width: figure",
+      "description": "Width of section numbers",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "number",
+      "source": "../tokens/grid-watch.tokens.json#/stretch/figure"
+    },
+    {
+      "kind": "token",
+      "id": "font-weight.regular",
+      "name": "Font weight: regular",
+      "description": "Body, and the number when data is late",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "fontWeight",
+      "source": "../tokens/grid-watch.tokens.json#/font-weight/regular"
+    },
+    {
+      "kind": "token",
+      "id": "font-weight.strong",
+      "name": "Font weight: strong",
+      "description": "Emphasis and names in lists",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.type"
+      },
+      "tokenType": "fontWeight",
+      "source": "../tokens/grid-watch.tokens.json#/font-weight/strong"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.0",
+      "name": "Space: 0",
+      "description": "No space, where two parts touch.",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/0"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.1",
+      "name": "Space: 1",
+      "description": "Icon to word, inside small parts",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/1"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.2",
+      "name": "Space: 2",
+      "description": "Between close items",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/2"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.3",
+      "name": "Space: 3",
+      "description": "Section title to its content",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/3"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.4",
+      "name": "Space: 4",
+      "description": "Phone margin and gutter",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/4"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.6",
+      "name": "Space: 6",
+      "description": "Desktop gutter",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/6"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.8",
+      "name": "Space: 8",
+      "description": "Tablet margin",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/8"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.12",
+      "name": "Space: 12",
+      "description": "Between sections",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/12"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.16",
+      "name": "Space: 16",
+      "description": "Desktop margin",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/16"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.24",
+      "name": "Space: 24",
+      "description": "Largest gap",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/24"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.row",
+      "name": "Space: row",
+      "description": "Height of a list row",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/row"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.target",
+      "name": "Space: target",
+      "description": "Smallest tap target",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/target"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.icon-text",
+      "name": "Space: icon text",
+      "description": "Icon in text",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/icon-text"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.icon-control",
+      "name": "Space: icon control",
+      "description": "Icon in a control",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/icon-control"
+    },
+    {
+      "kind": "token",
+      "id": "spacing.icon-list",
+      "name": "Space: icon list",
+      "description": "Icon in a list",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/spacing/icon-list"
+    },
+    {
+      "kind": "token",
+      "id": "breakpoint.tablet",
+      "name": "Breakpoint: tablet",
+      "description": "720px and up: 8 columns",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/breakpoint/tablet"
+    },
+    {
+      "kind": "token",
+      "id": "breakpoint.desktop",
+      "name": "Breakpoint: desktop",
+      "description": "1080px and up: 12 columns",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/breakpoint/desktop"
+    },
+    {
+      "kind": "token",
+      "id": "container.content",
+      "name": "Width: content",
+      "description": "Widest content, 1440px",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/container/content"
+    },
+    {
+      "kind": "token",
+      "id": "container.reason",
+      "name": "Width: reason",
+      "description": "Widest reason on a phone",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "source": "../tokens/grid-watch.tokens.json#/container/reason"
+    },
+    {
+      "kind": "token",
+      "id": "container.prose",
+      "name": "Width: prose",
+      "description": "Widest line of text",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "source": "../tokens/grid-watch.tokens.json#/container/prose"
+    },
+    {
+      "kind": "token",
+      "id": "radius.round",
+      "name": "Radius: round",
+      "description": "Slider thumb only. Everything else is square",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.space-and-layout"
+      },
+      "tokenType": "dimension",
+      "source": "../tokens/grid-watch.tokens.json#/radius/round"
+    },
+    {
+      "kind": "token",
+      "id": "motion.tick",
+      "name": "Motion: tick",
+      "description": "A number counts to its new value",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.motion"
+      },
+      "tokenType": "duration",
+      "source": "../tokens/grid-watch.tokens.json#/motion/tick"
+    },
+    {
+      "kind": "token",
+      "id": "motion.chart",
+      "name": "Motion: chart",
+      "description": "Lines extend, the now marker moves",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.motion"
+      },
+      "tokenType": "duration",
+      "source": "../tokens/grid-watch.tokens.json#/motion/chart"
+    },
+    {
+      "kind": "token",
+      "id": "motion.raise",
+      "name": "Motion: raise",
+      "description": "The flag rises to a higher level",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.motion"
+      },
+      "tokenType": "duration",
+      "source": "../tokens/grid-watch.tokens.json#/motion/raise"
+    },
+    {
+      "kind": "token",
+      "id": "motion.lower",
+      "name": "Motion: lower",
+      "description": "The flag sinks to a lower level",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.motion"
+      },
+      "tokenType": "duration",
+      "source": "../tokens/grid-watch.tokens.json#/motion/lower"
+    },
+    {
+      "kind": "token",
+      "id": "ease.out",
+      "name": "Easing: out",
+      "description": "Ticks, charts, rising",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.motion"
+      },
+      "tokenType": "cubicBezier",
+      "source": "../tokens/grid-watch.tokens.json#/ease/out"
+    },
+    {
+      "kind": "token",
+      "id": "ease.in-out",
+      "name": "Easing: in out",
+      "description": "Clearing",
+      "metadata": {
+        "status": {
+          "status": "stable"
+        },
+        "group": "token.motion"
+      },
+      "tokenType": "cubicBezier",
+      "source": "../tokens/grid-watch.tokens.json#/ease/in-out"
+    }
+  ]
+}

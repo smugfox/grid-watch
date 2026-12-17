@@ -1,0 +1,91 @@
+{
+  "kind": "component",
+  "id": "speed-picker",
+  "name": "Speed picker",
+  "description": "Slow, Medium and Fast, all in view: an hour of the day in 1 minute, 12 seconds or 4 seconds.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.replay"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use in replay, after the time slider."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Say what each speed means in its accessible name: \"Slow, 1 hour in 1 minute\".",
+          "id": "names",
+          "tags": [
+            "accessibility"
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't offer speeds slower than Slow. Readings come every 5 minutes, so slower looks frozen.",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "replay-controls"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/replay-controls/speed-picker.tsx"
+    }
+  ],
+  "traits": [
+    {
+      "traitType": "variant",
+      "kind": "enum",
+      "id": "speed",
+      "name": "Speed",
+      "description": "How fast replay plays.",
+      "values": [
+        {
+          "id": "60",
+          "description": "Slow: 1 hour in 1 minute."
+        },
+        {
+          "id": "300",
+          "description": "Medium: 1 hour in 12 seconds."
+        },
+        {
+          "id": "900",
+          "description": "Fast: 1 hour in 4 seconds."
+        }
+      ]
+    }
+  ]
+}

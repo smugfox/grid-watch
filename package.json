@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "tokens": "node scripts/build-tokens.mjs",
+    "dsds": "node scripts/validate-dsds.mjs"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
@@ -31,6 +33,9 @@
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "design-system-documentation-schema": "0.25.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",

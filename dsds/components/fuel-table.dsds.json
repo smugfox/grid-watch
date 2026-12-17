@@ -1,0 +1,75 @@
+{
+  "kind": "component",
+  "id": "fuel-table",
+  "name": "Fuel table",
+  "description": "The supply mix as a table, in the chart's stack order: seven large sources, then one row for the six small ones that opens to name them.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.chart"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use only inside the supply mix, beside its chart.",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Keep rows in stack order. They never change order, so replay is easy to follow.",
+          "id": "stable-order",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Put \"charging\" or \"exporting\" in place of the share when power goes out.",
+          "id": "outgoing",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Give columns set widths, so names wrap the same way whatever the numbers are."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "supply-mix"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/supply-mix/fuel-table.tsx"
+    }
+  ]
+}

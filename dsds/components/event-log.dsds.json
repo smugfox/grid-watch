@@ -1,0 +1,79 @@
+{
+  "kind": "component",
+  "id": "event-log",
+  "name": "Event log",
+  "description": "What has happened so far today, newest first: alerts, level changes and records, each with what it means.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.content"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use near the end of the page, after the data sections."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Show only what has started. Never an event after now.",
+          "id": "no-future",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/moments.test.ts",
+              "role": "test",
+              "note": "getMoments never returns anything after now."
+            },
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Group things that happened together under one time, with a level change first."
+        },
+        {
+          "level": "should",
+          "statement": "Show a level change as a chip.",
+          "uses": [
+            {
+              "to": "status-chip"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Use one source line for the whole section, not one per row."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-chip"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/event-log/event-log.tsx"
+    }
+  ]
+}

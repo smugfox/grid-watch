@@ -1,0 +1,93 @@
+{
+  "kind": "component",
+  "id": "status-icon",
+  "name": "Status icon",
+  "description": "The four icons drawn for Grid Watch's levels, on a 24px grid with 2px strokes and square ends. Always beside the level's word.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.status"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use wherever a level is named: the flag, the chip, the guide."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Sit next to the level's word. The icon is `aria-hidden`; the word is what is read.",
+          "id": "beside-word",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Size it at 1.1 times its label in the flag, and 1em in a chip."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "iconography"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/icons/status-icon.tsx"
+    }
+  ],
+  "imports": [
+    {
+      "platform": "react",
+      "code": "import { StatusIcon } from \"@/components/icons/status-icon\";"
+    }
+  ],
+  "traits": [
+    {
+      "traitType": "state",
+      "kind": "enum",
+      "id": "level",
+      "name": "Level",
+      "description": "The grid's level at this moment, from `getStatus` in `lib/status.ts`.",
+      "values": [
+        {
+          "id": "normal",
+          "description": "Enough power, with room to spare. No field color."
+        },
+        {
+          "id": "tight",
+          "description": "Spare power is low now or within 2 hours, or CAISO has an early warning out. Yellow."
+        },
+        {
+          "id": "emergency",
+          "description": "CAISO has declared an Energy Emergency Alert. Red."
+        },
+        {
+          "id": "delayed",
+          "description": "CAISO's numbers are over 20 minutes old. Striped, and says so."
+        }
+      ]
+    }
+  ]
+}

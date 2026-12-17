@@ -1,0 +1,122 @@
+{
+  "kind": "component",
+  "id": "timeline",
+  "name": "Time slider",
+  "description": "The whole day as a slider, with tight in thin yellow and emergency in taller red along it. It reads out the time, the level and the emergency step.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.replay"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use in replay to move through the day."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Mark stretches by height as well as color, so the day reads without color.",
+          "id": "height-and-color",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Read out the time and the level, not a number: \"5:20 pm PT, emergency, step 3 of 3\".",
+          "id": "value-text",
+          "tags": [
+            "accessibility"
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Wait while the thumb is held. `onSeek` says `done: false` until it is let go.",
+          "id": "hold",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "context": "keyboard",
+      "items": [
+        {
+          "term": "Arrows",
+          "definition": "5 minutes."
+        },
+        {
+          "term": "Page Up, Page Down",
+          "definition": "1 hour."
+        },
+        {
+          "term": "Home, End",
+          "definition": "The start and the end of the day."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "replay-controls"
+    },
+    {
+      "to": "color.tight"
+    },
+    {
+      "to": "color.emergency"
+    },
+    {
+      "to": "radius.round"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/replay-controls/timeline.tsx"
+    }
+  ],
+  "imports": [
+    {
+      "platform": "react",
+      "code": "import { Timeline } from \"@/components/replay-controls/timeline\";"
+    }
+  ],
+  "traits": [
+    {
+      "traitType": "state",
+      "kind": "boolean",
+      "id": "loading",
+      "name": "Loading",
+      "description": "A new day is loading. The slider says so and is off."
+    }
+  ]
+}

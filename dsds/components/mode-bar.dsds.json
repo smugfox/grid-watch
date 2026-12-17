@@ -1,0 +1,84 @@
+{
+  "kind": "component",
+  "id": "mode-bar",
+  "name": "Mode bar",
+  "description": "The bar at the top of every page: the name, the Live and Replay tabs, and the date and clock. In replay it holds the replay controls.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.navigation"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use once, at the top of the page. It stays in view while the page scrolls.",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Show the date and the time in Pacific time, with when the data was last updated.",
+          "id": "clock",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Let the Live tab do the job of \"back to live\". There is no separate button."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "replay-controls"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/replay-controls/mode-bar.tsx"
+    }
+  ],
+  "traits": [
+    {
+      "traitType": "state",
+      "kind": "enum",
+      "id": "mode",
+      "name": "Mode",
+      "description": "Whether the page shows now or a past day.",
+      "values": [
+        {
+          "id": "live",
+          "description": "Today, now. New data every 5 minutes."
+        },
+        {
+          "id": "replay",
+          "description": "A past day, or today so far, played back."
+        }
+      ]
+    }
+  ]
+}

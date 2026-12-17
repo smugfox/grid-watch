@@ -1,0 +1,127 @@
+{
+  "kind": "entry",
+  "id": "motion",
+  "name": "Motion",
+  "description": "Movement that means something: a number counts when new data arrives, a field rises when the grid gets worse and sinks when it eases. Nothing loops.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.motion"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Move only because time passed: live, or replay while it plays. Dragging, picking a time or a day, and opening the page change things at once.",
+          "id": "only-time-moves",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Turn every movement off under reduced motion, through one switch, `useMotionPrefs` in `components/motion.ts`.",
+          "id": "one-switch",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Sink a field faster than it rose: 400ms against 600ms.",
+          "id": "sink-faster"
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't loop, pulse, shake or flash, even in an emergency.",
+          "id": "no-loops",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't move the field for late data. Late data is not a worse grid.",
+          "id": "delayed-still",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Durations",
+      "context": "app.gridwatch.durations",
+      "items": [
+        {
+          "term": "motion-tick",
+          "definition": "240ms, ease-out. A number counts to its new value."
+        },
+        {
+          "term": "motion-chart",
+          "definition": "400ms, ease-out. Lines extend, the now marker moves."
+        },
+        {
+          "term": "motion-raise",
+          "definition": "600ms, ease-out. The field rises to a higher level."
+        },
+        {
+          "term": "motion-lower",
+          "definition": "400ms, ease-in-out. The field sinks to a lower level."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "for": "all",
+      "title": "Screen readers",
+      "freeform": [
+        {
+          "title": "What is announced",
+          "body": "A change of level is announced, politely for normal, tight and delayed, and at once for emergency. A new emergency step is announced too, so EEA 2 to EEA 3 is heard. Number ticks are not announced."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "motion.tick"
+    },
+    {
+      "to": "motion.chart"
+    },
+    {
+      "to": "motion.raise"
+    },
+    {
+      "to": "motion.lower"
+    },
+    {
+      "to": "ease.out"
+    },
+    {
+      "to": "ease.in-out"
+    },
+    {
+      "to": "rising-field"
+    }
+  ]
+}

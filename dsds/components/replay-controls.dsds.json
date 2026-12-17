@@ -1,0 +1,143 @@
+{
+  "kind": "component",
+  "id": "replay-controls",
+  "name": "Replay controls",
+  "description": "Works like a video player: pick a day, press play, drag the time, change the speed. The order is the same at every size, and it is also the tab order.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.replay"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use only in replay. Live mode doesn't load them.",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Hold no clock. The page passes `now` in and moves it; the controls only report seeks.",
+          "id": "no-clock",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Keep the play button's width when its word changes. Playing at the end of the day starts it over.",
+          "id": "play",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "If a day fails to load, go back to the day before and say \"That day didn't load. Try again.\"",
+          "id": "failed",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "context": "anatomy",
+      "items": [
+        {
+          "id": "day",
+          "term": "Day",
+          "definition": "Which day to replay.",
+          "uses": [
+            {
+              "to": "day-calendar"
+            }
+          ]
+        },
+        {
+          "id": "play-part",
+          "term": "Play",
+          "definition": "Plays and pauses. An icon alone on a phone, with its name kept."
+        },
+        {
+          "id": "time",
+          "term": "Time",
+          "definition": "The day as a slider.",
+          "uses": [
+            {
+              "to": "timeline"
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "term": "Speed",
+          "definition": "Slow, Medium or Fast.",
+          "uses": [
+            {
+              "to": "speed-picker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Layout",
+      "context": "app.gridwatch.layout",
+      "items": [
+        {
+          "term": "Desktop",
+          "definition": "One row in the mode bar: day, play, time, speed."
+        },
+        {
+          "term": "Tablet",
+          "definition": "Fixed to the bottom, two rows: day, then play, time and speed."
+        },
+        {
+          "term": "Phone",
+          "definition": "Fixed to the bottom, three rows: day, then play and time, then speed."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "replay"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/replay-controls/replay-controls.tsx"
+    }
+  ]
+}

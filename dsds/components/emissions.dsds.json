@@ -1,0 +1,63 @@
+{
+  "kind": "component",
+  "id": "emissions",
+  "name": "Emissions",
+  "description": "The current CO2 rate, with the unit spelled out, and where it comes from: natural gas, imports and everything else, against the day's high so far.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.chart"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use beside the supply mix on desktop, after it on a phone."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Spell out the unit: \"metric tons of CO2 per hour\". Never mTCO2/h.",
+          "id": "unit",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Start the chart at the same height as the supply chart, with the same hours, so gas and CO2 read together."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "data-display"
+    },
+    {
+      "to": "text.figure"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/emissions/emissions.tsx"
+    }
+  ]
+}

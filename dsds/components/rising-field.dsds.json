@@ -1,0 +1,98 @@
+{
+  "kind": "component",
+  "id": "rising-field",
+  "name": "Rising field",
+  "description": "Wraps the flag and the curves. When the grid gets worse, the new color rises over the old page from the bottom. When it eases, the old color sinks away. It also announces level changes to screen readers.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.status"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Wrap the flag and the chart under it, once per page."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Draw the old page and the new page in full, and move only the edge between them. Text is always on its own color, so it never crosses a low-contrast moment.",
+          "id": "both-pages",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "For EEA 2 and 3, start at the bottom of the screen and cover the chart too.",
+          "id": "whole-screen",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Move only between consecutive readings while time runs. A jump to another time changes at once.",
+          "id": "only-steps",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Announce a new level or a new emergency step: politely for normal, tight and delayed, as an alert for emergency.",
+          "id": "announce",
+          "tags": [
+            "accessibility"
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "motion"
+    },
+    {
+      "to": "status-header"
+    },
+    {
+      "to": "motion.raise"
+    },
+    {
+      "to": "motion.lower"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/status-header/rising-field.tsx"
+    }
+  ]
+}

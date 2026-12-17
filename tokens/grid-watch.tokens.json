@@ -1,0 +1,1307 @@
+{
+  "$description": "Grid Watch design tokens. Built from app/globals.css by scripts/build-tokens.mjs. Do not edit by hand.",
+  "color": {
+    "page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9804,
+          0.9843,
+          0.9725
+        ],
+        "hex": "#fafbf8"
+      },
+      "$description": "Page and chart background",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-page",
+          "cssValue": "#fafbf8"
+        }
+      }
+    },
+    "page-sunken": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.9412,
+          0.9255
+        ],
+        "hex": "#edf0ec"
+      },
+      "$description": "Controls, table headers, pressed states",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-page-sunken",
+          "cssValue": "#edf0ec"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.0784,
+          0.0706
+        ],
+        "hex": "#101412"
+      },
+      "$description": "Text and icons",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-ink",
+          "cssValue": "#101412"
+        }
+      }
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3333,
+          0.3765,
+          0.3569
+        ],
+        "hex": "#55605b"
+      },
+      "$description": "Sources, axis labels, secondary text. Never on yellow or red",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-ink-muted",
+          "cssValue": "#55605b"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8275,
+          0.851,
+          0.8314
+        ],
+        "hex": "#d3d9d4"
+      },
+      "$description": "Dividers and gridlines. Decoration only",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-line",
+          "cssValue": "#d3d9d4"
+        }
+      }
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4784,
+          0.5216,
+          0.498
+        ],
+        "hex": "#7a857f"
+      },
+      "$description": "Borders of controls",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-line-strong",
+          "cssValue": "#7a857f"
+        }
+      }
+    },
+    "tight": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8157,
+          0.1686
+        ],
+        "hex": "#ffd02b"
+      },
+      "$description": "Tight field",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-tight",
+          "cssValue": "#ffd02b"
+        }
+      }
+    },
+    "on-tight": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.0784,
+          0.0706
+        ],
+        "hex": "#101412"
+      },
+      "$description": "Text and icons on the tight field",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-on-tight",
+          "cssValue": "#101412"
+        }
+      }
+    },
+    "emergency": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7843,
+          0.1176,
+          0.1176
+        ],
+        "hex": "#c81e1e"
+      },
+      "$description": "Emergency field: the flag at EEA 1, the whole screen at EEA 2 and 3",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-emergency",
+          "cssValue": "#c81e1e"
+        }
+      }
+    },
+    "on-emergency": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text, icons and all chart lines on red",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-on-emergency",
+          "cssValue": "#ffffff"
+        }
+      }
+    },
+    "delayed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8902,
+          0.9059,
+          0.8863
+        ],
+        "hex": "#e3e7e2"
+      },
+      "$description": "Stripes of the delayed field, over page",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-delayed",
+          "cssValue": "#e3e7e2"
+        }
+      }
+    },
+    "chart-demand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.0784,
+          0.0706
+        ],
+        "hex": "#101412"
+      },
+      "$description": "Demand and its forecast",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-chart-demand",
+          "cssValue": "#101412"
+        }
+      }
+    },
+    "chart-net-demand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.3529,
+          0.7843
+        ],
+        "hex": "#1f5ac8"
+      },
+      "$description": "Net demand and its forecast",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-chart-net-demand",
+          "cssValue": "#1f5ac8"
+        }
+      }
+    },
+    "chart-capacity": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3333,
+          0.3765,
+          0.3569
+        ],
+        "hex": "#55605b"
+      },
+      "$description": "Forecast capacity",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-chart-capacity",
+          "cssValue": "#55605b"
+        }
+      }
+    },
+    "chart-reserve": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8667,
+          0.8863,
+          0.8667
+        ],
+        "hex": "#dde2dd"
+      },
+      "$description": "Reserve band below the capacity line",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-chart-reserve",
+          "cssValue": "#dde2dd"
+        }
+      }
+    },
+    "chart-reserve-on-emergency": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6471,
+          0.0863,
+          0.0863
+        ],
+        "hex": "#a51616"
+      },
+      "$description": "Reserve band on red",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-chart-reserve-on-emergency",
+          "cssValue": "#a51616"
+        }
+      }
+    },
+    "fuel-nuclear": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7216,
+          0.1373,
+          0.498
+        ],
+        "hex": "#b8237f"
+      },
+      "$description": "Nuclear",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-nuclear",
+          "cssValue": "#b8237f"
+        }
+      }
+    },
+    "fuel-geothermal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5882,
+          0.3412,
+          0.2196
+        ],
+        "hex": "#965738"
+      },
+      "$description": "Geothermal",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-geothermal",
+          "cssValue": "#965738"
+        }
+      }
+    },
+    "fuel-biomass": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5294,
+          0.5922,
+          0.2078
+        ],
+        "hex": "#879735"
+      },
+      "$description": "Biomass",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-biomass",
+          "cssValue": "#879735"
+        }
+      }
+    },
+    "fuel-biogas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1922,
+          0.2706,
+          0.0784
+        ],
+        "hex": "#314514"
+      },
+      "$description": "Biogas",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-biogas",
+          "cssValue": "#314514"
+        }
+      }
+    },
+    "fuel-small-hydro": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1961,
+          0.4392,
+          0.6157
+        ],
+        "hex": "#32709d"
+      },
+      "$description": "Small hydro",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-small-hydro",
+          "cssValue": "#32709d"
+        }
+      }
+    },
+    "fuel-large-hydro": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.2118,
+          0.4863
+        ],
+        "hex": "#25367c"
+      },
+      "$description": "Large hydro",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-large-hydro",
+          "cssValue": "#25367c"
+        }
+      }
+    },
+    "fuel-coal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.102,
+          0.0667
+        ],
+        "hex": "#1f1a11"
+      },
+      "$description": "Coal",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-coal",
+          "cssValue": "#1f1a11"
+        }
+      }
+    },
+    "fuel-natural-gas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3373,
+          0.3216,
+          0.2902
+        ],
+        "hex": "#56524a"
+      },
+      "$description": "Natural gas",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-natural-gas",
+          "cssValue": "#56524a"
+        }
+      }
+    },
+    "fuel-other": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.549,
+          0.5686,
+          0.5725
+        ],
+        "hex": "#8c9192"
+      },
+      "$description": "Other",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-other",
+          "cssValue": "#8c9192"
+        }
+      }
+    },
+    "fuel-imports": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0.3647,
+          0.7961
+        ],
+        "hex": "#8f5dcb"
+      },
+      "$description": "Imports, and exports below zero",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-imports",
+          "cssValue": "#8f5dcb"
+        }
+      }
+    },
+    "fuel-wind": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.6235,
+          0.6039
+        ],
+        "hex": "#189f9a"
+      },
+      "$description": "Wind",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-wind",
+          "cssValue": "#189f9a"
+        }
+      }
+    },
+    "fuel-solar": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8157,
+          0.4863,
+          0.1686
+        ],
+        "hex": "#d07c2b"
+      },
+      "$description": "Solar",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-solar",
+          "cssValue": "#d07c2b"
+        }
+      }
+    },
+    "fuel-batteries": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.4667,
+          0.1647
+        ],
+        "hex": "#17772a"
+      },
+      "$description": "Batteries, and charging below zero",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--color-fuel-batteries",
+          "cssValue": "#17772a"
+        }
+      }
+    }
+  },
+  "stroke-width": {
+    "demand": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Demand, measured",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--stroke-width-demand",
+          "cssValue": "4px"
+        }
+      }
+    },
+    "net-demand": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Net demand, measured",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--stroke-width-net-demand",
+          "cssValue": "2px"
+        }
+      }
+    },
+    "forecast": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Any forecast",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--stroke-width-forecast",
+          "cssValue": "2px"
+        }
+      }
+    },
+    "capacity": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Forecast capacity, and the zero line",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--stroke-width-capacity",
+          "cssValue": "1.5px"
+        }
+      }
+    }
+  },
+  "dash": {
+    "forecast": {
+      "$type": "strokeStyle",
+      "$value": {
+        "dashArray": [
+          {
+            "value": 6,
+            "unit": "px"
+          },
+          {
+            "value": 5,
+            "unit": "px"
+          }
+        ],
+        "lineCap": "butt"
+      },
+      "$description": "Forecast lines",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--dash-forecast",
+          "cssValue": "6 5"
+        }
+      }
+    },
+    "net-demand-on-emergency": {
+      "$type": "strokeStyle",
+      "$value": {
+        "dashArray": [
+          {
+            "value": 1,
+            "unit": "px"
+          },
+          {
+            "value": 5,
+            "unit": "px"
+          }
+        ],
+        "lineCap": "round"
+      },
+      "$description": "Net demand forecast on red, with round caps",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--dash-net-demand-on-emergency",
+          "cssValue": "1 5"
+        }
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Archivo",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Archivo, the only family. Loaded in `app/layout.tsx`",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--font-sans",
+          "cssValue": "var(--font-archivo), system-ui, sans-serif"
+        }
+      }
+    }
+  },
+  "text": {
+    "glance": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 4.5,
+          "unit": "rem"
+        },
+        "fontWeight": 750,
+        "lineHeight": 0.95,
+        "letterSpacing": {
+          "value": -1.8,
+          "unit": "px"
+        }
+      },
+      "$description": "The one number people glance at",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-glance",
+          "cssValue": "clamp(4.5rem, min(26vw, 30vh), 17rem)",
+          "note": "Fluid. fontSize is the smallest size; cssValue is the full rule.",
+          "letterSpacing": "-0.025em"
+        }
+      }
+    },
+    "level": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 1.875,
+          "unit": "rem"
+        },
+        "fontWeight": 700,
+        "lineHeight": 1.1,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Normal, Tight, Emergency, Delayed",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-level",
+          "cssValue": "clamp(1.875rem, 1.36rem + 2.1vw, 3.25rem)",
+          "note": "Fluid. fontSize is the smallest size; cssValue is the full rule."
+        }
+      }
+    },
+    "figure": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "fontWeight": 650,
+        "lineHeight": 1.1,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Section numbers, such as the CO2 rate",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-figure",
+          "cssValue": "2rem"
+        }
+      }
+    },
+    "heading": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 1.375,
+          "unit": "rem"
+        },
+        "fontWeight": 700,
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Section titles",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-heading",
+          "cssValue": "1.375rem"
+        }
+      }
+    },
+    "reason": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "fontWeight": 450,
+        "lineHeight": 1.4,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "The status sentence",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-reason",
+          "cssValue": "clamp(1.125rem, 0.985rem + 0.57vw, 1.5rem)",
+          "note": "Fluid. fontSize is the smallest size; cssValue is the full rule."
+        }
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Body, lists, controls",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-body",
+          "cssValue": "1rem"
+        }
+      }
+    },
+    "small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sources and times",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-small",
+          "cssValue": "0.875rem"
+        }
+      }
+    },
+    "axis": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 0.8125,
+          "unit": "rem"
+        },
+        "fontWeight": 450,
+        "lineHeight": 1.2,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Chart labels. Nothing smaller",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--text-axis",
+          "cssValue": "0.8125rem"
+        }
+      }
+    }
+  },
+  "stretch": {
+    "glance": {
+      "$type": "number",
+      "$value": 0.76,
+      "$description": "Width of the glance number",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--stretch-glance",
+          "cssValue": "76%",
+          "note": "font-stretch, as a share of normal width."
+        }
+      }
+    },
+    "figure": {
+      "$type": "number",
+      "$value": 0.88,
+      "$description": "Width of section numbers",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--stretch-figure",
+          "cssValue": "88%",
+          "note": "font-stretch, as a share of normal width."
+        }
+      }
+    }
+  },
+  "font-weight": {
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Body, and the number when data is late",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--font-weight-regular",
+          "cssValue": "400"
+        }
+      }
+    },
+    "strong": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Emphasis and names in lists",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--font-weight-strong",
+          "cssValue": "700"
+        }
+      }
+    }
+  },
+  "spacing": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "None",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-0",
+          "cssValue": "0px"
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Icon to word, inside small parts",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-1",
+          "cssValue": "4px"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Between close items",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-2",
+          "cssValue": "8px"
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Section title to its content",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-3",
+          "cssValue": "12px"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Phone margin and gutter",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-4",
+          "cssValue": "16px"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Desktop gutter",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-6",
+          "cssValue": "24px"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Tablet margin",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-8",
+          "cssValue": "32px"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Between sections",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-12",
+          "cssValue": "48px"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Desktop margin",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-16",
+          "cssValue": "64px"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Largest gap",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-24",
+          "cssValue": "96px"
+        }
+      }
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Height of a list row",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-row",
+          "cssValue": "32px"
+        }
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Smallest tap target",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-target",
+          "cssValue": "44px"
+        }
+      }
+    },
+    "icon-text": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Icon in text",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-icon-text",
+          "cssValue": "16px"
+        }
+      }
+    },
+    "icon-control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Icon in a control",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-icon-control",
+          "cssValue": "20px"
+        }
+      }
+    },
+    "icon-list": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Icon in a list",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--spacing-icon-list",
+          "cssValue": "24px"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "tablet": {
+      "$type": "dimension",
+      "$value": {
+        "value": 45,
+        "unit": "rem"
+      },
+      "$description": "720px and up: 8 columns",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--breakpoint-tablet",
+          "cssValue": "45rem"
+        }
+      }
+    },
+    "desktop": {
+      "$type": "dimension",
+      "$value": {
+        "value": 67.5,
+        "unit": "rem"
+      },
+      "$description": "1080px and up: 12 columns",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--breakpoint-desktop",
+          "cssValue": "67.5rem"
+        }
+      }
+    }
+  },
+  "container": {
+    "content": {
+      "$type": "dimension",
+      "$value": {
+        "value": 90,
+        "unit": "rem"
+      },
+      "$description": "Widest content, 1440px",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--container-content",
+          "cssValue": "90rem"
+        }
+      }
+    },
+    "reason": {
+      "$value": "46ch",
+      "$description": "Widest reason on a phone",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--container-reason",
+          "cssValue": "46ch",
+          "note": "DTCG has no ch unit, so this value is CSS."
+        }
+      }
+    },
+    "prose": {
+      "$value": "70ch",
+      "$description": "Widest line of text",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--container-prose",
+          "cssValue": "70ch",
+          "note": "DTCG has no ch unit, so this value is CSS."
+        }
+      }
+    }
+  },
+  "radius": {
+    "round": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Slider thumb only. Everything else is square",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--radius-round",
+          "cssValue": "9999px"
+        }
+      }
+    }
+  },
+  "motion": {
+    "tick": {
+      "$type": "duration",
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      },
+      "$description": "A number counts to its new value",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--motion-tick",
+          "cssValue": "240ms"
+        }
+      }
+    },
+    "chart": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Lines extend, the now marker moves",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--motion-chart",
+          "cssValue": "400ms"
+        }
+      }
+    },
+    "raise": {
+      "$type": "duration",
+      "$value": {
+        "value": 600,
+        "unit": "ms"
+      },
+      "$description": "The flag rises to a higher level",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--motion-raise",
+          "cssValue": "600ms"
+        }
+      }
+    },
+    "lower": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "The flag sinks to a lower level",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--motion-lower",
+          "cssValue": "400ms"
+        }
+      }
+    }
+  },
+  "ease": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Ticks, charts, rising",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--ease-out",
+          "cssValue": "cubic-bezier(0.2, 0, 0, 1)"
+        }
+      }
+    },
+    "in-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Clearing",
+      "$extensions": {
+        "app.gridwatch": {
+          "css": "--ease-in-out",
+          "cssValue": "cubic-bezier(0.4, 0, 0.2, 1)"
+        }
+      }
+    }
+  }
+}

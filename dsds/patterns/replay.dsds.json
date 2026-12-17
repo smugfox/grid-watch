@@ -1,0 +1,97 @@
+{
+  "kind": "entry",
+  "id": "replay",
+  "name": "Replay",
+  "description": "Playing back a past day, or today so far, minute by minute. Any day from April 10, 2018 can be replayed, with no database: a past day is fetched from CAISO once and kept, since it never changes.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "pattern.replay"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Keep \"Replay\" and the date in view at every level.",
+          "refs": [
+            {
+              "to": "status-header#replay-label",
+              "rel": "same-as"
+            }
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Build the view per reading, from the clock rounded down to 5 minutes, not per tick.",
+          "id": "per-reading",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Never show a reading after the replay clock.",
+          "id": "no-future",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/view-at.test.ts",
+              "role": "test",
+              "note": "viewAt never shows the future."
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Open on today so far, and fall back to Sep 6, 2022."
+        },
+        {
+          "level": "should",
+          "statement": "Let the slider go first: the view follows the clock through `useDeferredValue`, so a slow phone skips steps instead of making the thumb wait."
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Where days come from",
+      "context": "app.gridwatch.sources",
+      "items": [
+        {
+          "term": "Stored days",
+          "definition": "The September 2022 heat wave, the August 2020 rotating outages, every other emergency since 2018 and 30 normal days, kept in the repo as JSON with their alerts."
+        },
+        {
+          "term": "Any other day",
+          "definition": "Fetched from CAISO's history on request through `/api/history/{date}`, and cached for good. These days have no alert history, and the page says so."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "replay-controls"
+    },
+    {
+      "to": "mode-bar"
+    },
+    {
+      "to": "rising-field"
+    }
+  ]
+}

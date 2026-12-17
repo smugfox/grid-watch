@@ -1,0 +1,69 @@
+{
+  "kind": "component",
+  "id": "guide",
+  "name": "How to read this page",
+  "description": "Plain meanings for the levels, the words and CAISO's alerts, for someone new to the grid. Always open, so it can be searched and linked to.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.content"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use once, at the end of the page, linked from \"How to read this page\" under the flag."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Show the four levels as chips, so people see the color, the icon and the word together.",
+          "id": "chips",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Explain CAISO's alerts in plain words, including the names used before May 2022.",
+          "id": "alert-names",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-chip"
+    },
+    {
+      "to": "voice"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/guide/guide.tsx"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "kind": "component",
+  "id": "status-chip",
+  "name": "Status chip",
+  "description": "A level inside running text: its field color, its icon and its word in a small bordered box. A small piece of the flag.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.status"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use to name a level in a list or a sentence, such as a level change in the event log or a level in the guide."
+        },
+        {
+          "level": "should-not",
+          "statement": "Don't use in place of the flag to show the current level.",
+          "alternatives": [
+            {
+              "to": "status-header"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Show the icon and the word together with the color, so the chip reads without color.",
+          "id": "not-color-alone",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-icon"
+    },
+    {
+      "to": "color.tight"
+    },
+    {
+      "to": "color.emergency"
+    },
+    {
+      "to": "color.delayed"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/status-chip.tsx"
+    }
+  ],
+  "imports": [
+    {
+      "platform": "react",
+      "code": "import { StatusChip } from \"@/components/status-chip\";"
+    }
+  ],
+  "traits": [
+    {
+      "traitType": "state",
+      "kind": "enum",
+      "id": "level",
+      "name": "Level",
+      "description": "The grid's level at this moment, from `getStatus` in `lib/status.ts`.",
+      "values": [
+        {
+          "id": "normal",
+          "description": "Enough power, with room to spare. No field color."
+        },
+        {
+          "id": "tight",
+          "description": "Spare power is low now or within 2 hours, or CAISO has an early warning out. Yellow."
+        },
+        {
+          "id": "emergency",
+          "description": "CAISO has declared an Energy Emergency Alert. Red."
+        },
+        {
+          "id": "delayed",
+          "description": "CAISO's numbers are over 20 minutes old. Striped, and says so."
+        }
+      ]
+    }
+  ]
+}

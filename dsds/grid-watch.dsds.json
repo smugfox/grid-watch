@@ -1,0 +1,299 @@
+{
+  "$schema": "https://designsystemdocspec.org/v0.25.1/dsds.bundled.schema.json",
+  "schemaVersion": "0.25.1",
+  "name": "Grid Watch",
+  "entries": [
+    {
+      "kind": "system",
+      "id": "grid-watch",
+      "name": "Grid Watch",
+      "description": "The design system behind [Grid Watch](https://gridwatch.mrkitsune.com), a live console for California's power grid built on CAISO's public data. It answers one question at a glance, whether the grid is okay right now, stays quiet on a normal day, and gets louder only when the grid is under stress.",
+      "metadata": {
+        "origin": {
+          "method": "extracted",
+          "author": "generated",
+          "note": "Written by Claude from docs/design and the component code, Dec 17, 2026."
+        },
+        "status": {
+          "status": "stable"
+        },
+        "organization": "Robin Fox",
+        "url": "https://gridwatch.mrkitsune.com/design",
+        "version": "1.0.0",
+        "platforms": [
+          "react"
+        ],
+        "sourceRoot": ".."
+      },
+      "sections": [
+        {
+          "kind": "guidelines",
+          "for": "all",
+          "title": "Principles",
+          "items": [
+            {
+              "level": "must",
+              "statement": "Answer one question first. The level and the power to spare come before any chart.",
+              "id": "one-answer-first",
+              "checks": [
+                {
+                  "kind": "manual"
+                }
+              ]
+            },
+            {
+              "level": "must",
+              "statement": "Use color only to mean status. Yellow and red fields are never decoration, and on a normal day the only color is in the data.",
+              "id": "color-means-status",
+              "checks": [
+                {
+                  "kind": "manual"
+                }
+              ]
+            },
+            {
+              "level": "must",
+              "statement": "Make a worse grid bigger, then heavier. Stress gains area. It never blinks.",
+              "id": "louder-means-bigger",
+              "checks": [
+                {
+                  "kind": "manual"
+                }
+              ]
+            },
+            {
+              "level": "must",
+              "statement": "Say why, when and from where. Every level has a reason, and every number has a time and a source.",
+              "id": "say-why",
+              "checks": [
+                {
+                  "kind": "programmatic",
+                  "href": "../tests/status.test.ts",
+                  "role": "test",
+                  "note": "Every getStatus result carries a reason."
+                },
+                {
+                  "kind": "manual",
+                  "note": "A person checks each section names its source and time."
+                }
+              ]
+            },
+            {
+              "level": "must",
+              "statement": "Never hide a gap. Show late, missing and negative values as what they are.",
+              "id": "never-hide-a-gap",
+              "checks": [
+                {
+                  "kind": "programmatic",
+                  "href": "../tests/view-at.test.ts",
+                  "role": "test",
+                  "note": "Late data turns the status to delayed."
+                },
+                {
+                  "kind": "manual"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "definitions",
+          "for": "all",
+          "title": "Words this system uses",
+          "context": "terms",
+          "items": [
+            {
+              "id": "margin",
+              "term": "Margin",
+              "definition": "Forecast capacity minus demand, in MW. The big number on the page, shown as \"MW to spare\", or \"MW over forecast capacity\" when demand is higher."
+            },
+            {
+              "id": "forecast-capacity",
+              "term": "Forecast capacity",
+              "definition": "The power CAISO expects to have lined up for that hour: its resource adequacy capacity forecast."
+            },
+            {
+              "id": "reserve-requirement",
+              "term": "Reserve requirement",
+              "definition": "Extra power CAISO must keep ready in case a plant or line fails. When the margin is smaller than this, the grid is tight."
+            },
+            {
+              "id": "reading",
+              "term": "Reading",
+              "definition": "One 5-minute interval of CAISO data. The page redraws per reading, not per clock tick."
+            },
+            {
+              "id": "level",
+              "term": "Level",
+              "definition": "Normal, tight, emergency or delayed. See <dsds:status-levels>."
+            },
+            {
+              "id": "field",
+              "term": "Field",
+              "definition": "The color that fills the top of the page, or all of it, to show the level."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "for": "all",
+          "title": "How it is built",
+          "freeform": [
+            {
+              "title": "Code",
+              "body": "Next.js 16 and React 19, styled with Tailwind CSS v4. Tailwind's own palette, type scale, spacing and radii are cleared, so components can only use the tokens in `app/globals.css`. Interactive controls are React Aria Components. Charts are SVG drawn with `d3-scale` and `d3-shape`, with no chart library. Motion goes through the Motion library and one hook, `useMotionPrefs`."
+            },
+            {
+              "title": "Tokens",
+              "body": "`app/globals.css` holds every value. `docs/design/tokens.md` says what each is for. `pnpm tokens` builds both into `tokens/grid-watch.tokens.json` (W3C Design Tokens) and the token entries in `dsds/tokens.dsds.json`."
+            },
+            {
+              "title": "Data",
+              "body": "Every number comes from CAISO's public reports, through Grid Watch's own API routes. Nothing calls CAISO from the browser, and nothing on this page is made up. Times are stored in UTC and shown in Pacific time, always labeled."
+            }
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "href": "https://gridwatch.mrkitsune.com",
+          "rel": "demo",
+          "role": "The live site"
+        },
+        {
+          "href": "../app/globals.css",
+          "rel": "source",
+          "role": "Token values, read by Tailwind"
+        }
+      ]
+    },
+    {
+      "kind": "theme",
+      "id": "light",
+      "name": "Light",
+      "description": "The one theme in v1: near-white page, near-black ink, and status fields in yellow and red. Token names describe the job, not the color, so a second theme can reuse them.",
+      "metadata": {
+        "origin": {
+          "method": "extracted",
+          "author": "generated"
+        },
+        "status": {
+          "status": "stable"
+        }
+      },
+      "colorScheme": "light",
+      "source": "../tokens/grid-watch.tokens.json"
+    }
+  ],
+  "refs": [
+    {
+      "href": "./tokens.dsds.json",
+      "rel": "file",
+      "role": "Token entries, built from app/globals.css"
+    },
+    {
+      "href": "./foundations/color.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./foundations/typography.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./foundations/space-and-layout.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./foundations/iconography.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./foundations/motion.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./foundations/data-display.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./foundations/voice.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/status-icon.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/status-chip.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/fullness.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/status-header.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/rising-field.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/mode-bar.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/day-calendar.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/timeline.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/speed-picker.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/replay-controls.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/curves.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/fuel-table.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/supply-mix.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/emissions.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/event-log.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./components/guide.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./patterns/status-levels.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./patterns/delayed-data.dsds.json",
+      "rel": "file"
+    },
+    {
+      "href": "./patterns/replay.dsds.json",
+      "rel": "file"
+    }
+  ]
+}

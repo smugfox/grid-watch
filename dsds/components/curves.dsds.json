@@ -1,0 +1,133 @@
+{
+  "kind": "component",
+  "id": "curves",
+  "name": "Today's curves",
+  "description": "Demand and net demand against forecast capacity across the day, with the reserve band, the evening ramp and the alert windows. The upright bar at now is the big number, drawn where it comes from.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.chart"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "should",
+          "statement": "Use under the flag, inside the rising field, so the chart turns red with the page."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Draw the margin as an upright bar from demand to capacity at now, labeled with the same number as the flag.",
+          "id": "margin-bar",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Draw past readings solid and forecasts dashed. Only forecasts appear right of now.",
+          "refs": [
+            {
+              "to": "data-display#solid-and-dashed",
+              "rel": "same-as"
+            }
+          ],
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Hang the reserve band below the capacity line, so demand entering it shows why the grid is tight."
+        },
+        {
+          "level": "should",
+          "statement": "Shade the evening ramp as a wedge under net demand, not a full-height block."
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "context": "anatomy",
+      "items": [
+        {
+          "term": "Forecast capacity",
+          "definition": "1.5px step line in `chart-capacity`.",
+          "uses": [
+            {
+              "to": "color.chart-capacity"
+            }
+          ]
+        },
+        {
+          "term": "Demand",
+          "definition": "4px line in `chart-demand`, dashed as a forecast.",
+          "uses": [
+            {
+              "to": "color.chart-demand"
+            }
+          ]
+        },
+        {
+          "term": "Net demand",
+          "definition": "2px line in `chart-net-demand`: demand minus solar and wind.",
+          "uses": [
+            {
+              "to": "color.chart-net-demand"
+            }
+          ]
+        },
+        {
+          "term": "Reserve band",
+          "definition": "A pale band below capacity, the size of the reserve requirement.",
+          "uses": [
+            {
+              "to": "color.chart-reserve"
+            }
+          ]
+        },
+        {
+          "term": "Margin bar",
+          "definition": "4px ink bar at now, labeled \"30,152 MW to spare\"."
+        },
+        {
+          "term": "Alert rows",
+          "definition": "Each alert and what it means, its times, and a track on the chart's time axis."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "rising-field"
+    },
+    {
+      "to": "data-display"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/curves/curves.tsx"
+    }
+  ]
+}

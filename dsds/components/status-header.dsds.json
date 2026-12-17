@@ -1,0 +1,288 @@
+{
+  "kind": "component",
+  "id": "status-header",
+  "name": "Status flag",
+  "description": "The top of the page: the level, the power to spare, and the one sentence that says why. Everything else on the page explains it.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "component.status"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "framing": "when-to-use",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use once per page, at the top, in live and in replay.",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Show the level as icon, word and field together. In black and white the level still reads from icon shape, word and field size.",
+          "id": "three-signals",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Give every level a one-sentence reason from `getStatus`.",
+          "id": "reason",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test"
+            },
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "In replay, keep the word \"Replay\" and the date visible at every level, so a red screen from 2022 can't be mistaken for today.",
+          "id": "replay-label",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "While loading, show no field and no icon, the word \"Loading\" and an empty space the size of the number. Never show a level before it is known.",
+          "id": "loading",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Say the number once at full size and once in the sentence. No extra caption."
+        },
+        {
+          "level": "should",
+          "statement": "List alerts most severe first, with the top one explained."
+        }
+      ]
+    },
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "title": "Accessibility",
+      "tags": [
+        "accessibility"
+      ],
+      "items": [
+        {
+          "level": "must",
+          "statement": "Make the level line a heading, so jumping by heading lands on it first.",
+          "id": "level-heading",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Name the emergency step in words: \"Emergency, step 2 of 3\".",
+          "id": "step-words",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "context": "anatomy",
+      "items": [
+        {
+          "id": "icon-and-word",
+          "term": "Icon and word",
+          "definition": "The level, as a heading.",
+          "uses": [
+            {
+              "to": "status-icon"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "term": "Number",
+          "definition": "Power to spare right now, at `text-glance`."
+        },
+        {
+          "id": "reason-part",
+          "term": "Reason",
+          "definition": "Why the level is what it is, from `getStatus`."
+        },
+        {
+          "id": "how-to-read",
+          "term": "Line under it",
+          "definition": "How to read the number: \"The smaller this number gets, the closer the grid is to running short.\""
+        },
+        {
+          "id": "source",
+          "term": "Source line",
+          "definition": "The report and the time of the reading."
+        },
+        {
+          "id": "alerts",
+          "term": "Alerts",
+          "definition": "Active and upcoming CAISO alerts, most severe first."
+        },
+        {
+          "id": "fullness-part",
+          "term": "How full is the grid?",
+          "definition": "Demand as a share of forecast capacity, when no alert is in effect.",
+          "uses": [
+            {
+              "to": "fullness"
+            }
+          ]
+        },
+        {
+          "id": "in-use",
+          "term": "In use and forecast peak",
+          "definition": "Where demand is, and how high it is expected to go today. \"In use now\" becomes \"In use\" in replay."
+        },
+        {
+          "id": "data-strip",
+          "term": "Data strip",
+          "definition": "A page-colored strip above the field when data is late or a report failed. The level doesn't change."
+        }
+      ]
+    },
+    {
+      "kind": "examples",
+      "for": "all",
+      "title": "Real moments from stored days",
+      "items": [
+        {
+          "id": "normal",
+          "title": "Normal",
+          "description": "Jul 23, 2025, 3:00 pm PT, shown as live."
+        },
+        {
+          "id": "tight",
+          "title": "Tight",
+          "description": "Sep 1, 2022, 5:00 pm PT, shown as live."
+        },
+        {
+          "id": "emergency",
+          "title": "Emergency",
+          "description": "Sep 6, 2022, 5:30 pm PT, in replay."
+        },
+        {
+          "id": "delayed",
+          "title": "Delayed",
+          "description": "Jul 23, 2025, shown as live. Simulated: data 25 minutes late and the emissions report missing."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "status-levels"
+    },
+    {
+      "to": "color.tight"
+    },
+    {
+      "to": "color.emergency"
+    },
+    {
+      "to": "text.glance"
+    },
+    {
+      "to": "text.level"
+    },
+    {
+      "to": "text.reason"
+    }
+  ],
+  "source": [
+    {
+      "platform": "react",
+      "href": "components/status-header/status-header.tsx"
+    }
+  ],
+  "imports": [
+    {
+      "platform": "react",
+      "code": "import { StatusHeader, DataStrip } from \"@/components/status-header/status-header\";"
+    }
+  ],
+  "traits": [
+    {
+      "traitType": "state",
+      "kind": "enum",
+      "id": "level",
+      "name": "Level",
+      "description": "The grid's level at this moment, from `getStatus` in `lib/status.ts`.",
+      "values": [
+        {
+          "id": "normal",
+          "description": "Enough power, with room to spare. No field color."
+        },
+        {
+          "id": "tight",
+          "description": "Spare power is low now or within 2 hours, or CAISO has an early warning out. Yellow."
+        },
+        {
+          "id": "emergency",
+          "description": "CAISO has declared an Energy Emergency Alert. Red."
+        },
+        {
+          "id": "delayed",
+          "description": "CAISO's numbers are over 20 minutes old. Striped, and says so."
+        }
+      ]
+    },
+    {
+      "traitType": "state",
+      "kind": "enum",
+      "id": "mode",
+      "name": "Mode",
+      "description": "Whether the page shows now or a past day.",
+      "values": [
+        {
+          "id": "live",
+          "description": "Today, now. New data every 5 minutes."
+        },
+        {
+          "id": "replay",
+          "description": "A past day, or today so far, played back."
+        }
+      ]
+    }
+  ]
+}

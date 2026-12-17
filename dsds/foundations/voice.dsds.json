@@ -1,0 +1,87 @@
+{
+  "kind": "entry",
+  "id": "voice",
+  "name": "Voice",
+  "description": "How Grid Watch writes: short and plain, the fact first, CAISO's own names for alerts, and no predictions.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.voice"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use CAISO's name for an alert, exactly: \"EEA 3\", \"Stage 2 Emergency\".",
+          "id": "caiso-names",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "State the fact, then the number, then the time.",
+          "id": "fact-number-time"
+        },
+        {
+          "level": "should",
+          "statement": "Say \"demand\" and \"forecast capacity\", not \"load\" and \"RA\".",
+          "id": "plain-words"
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't use em dashes, exclamation marks or jokes.",
+          "id": "no-dashes",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must-not",
+          "statement": "Don't tell people to panic, or not to, and don't predict. CAISO forecasts, Grid Watch reports.",
+          "id": "no-predictions",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "examples",
+      "for": "all",
+      "title": "Reasons, from getStatus on stored days",
+      "items": [
+        {
+          "title": "Normal",
+          "description": "\"Demand is 38,352 MW below forecast capacity, with a forecast peak of 32,412 MW at 7:05 pm PT.\""
+        },
+        {
+          "title": "Tight, from the numbers",
+          "description": "\"Demand is 930 MW below forecast capacity, less than the 2,674 MW reserve requirement.\""
+        },
+        {
+          "title": "Emergency",
+          "description": "\"EEA 3 in effect until 8:00 pm PT. Demand is 2,322 MW above forecast capacity.\""
+        },
+        {
+          "title": "Not like this",
+          "description": "\"Grid under severe strain!\", \"All systems go\", \"Critical load event detected\"."
+        }
+      ]
+    }
+  ]
+}

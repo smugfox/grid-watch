@@ -1,0 +1,142 @@
+{
+  "kind": "entry",
+  "id": "typography",
+  "name": "Typography",
+  "description": "One family, Archivo, at eight sizes. Every size sets its own line height and weight, and every number uses tabular figures.",
+  "metadata": {
+    "origin": {
+      "method": "extracted",
+      "author": "generated"
+    },
+    "status": {
+      "status": "stable"
+    },
+    "group": "foundation.typography"
+  },
+  "sections": [
+    {
+      "kind": "guidelines",
+      "for": "all",
+      "items": [
+        {
+          "level": "must",
+          "statement": "Use Archivo for everything, always with tabular figures.",
+          "id": "one-family",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Keep chart text at `text-axis`, 13px, on every screen. Nothing smaller.",
+          "id": "axis-floor",
+          "checks": [
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "must",
+          "statement": "Never break a number from its unit, or a time from \"pm PT\". Join them with non-breaking spaces.",
+          "id": "keep-together",
+          "checks": [
+            {
+              "kind": "programmatic",
+              "href": "../../tests/status.test.ts",
+              "role": "test",
+              "note": "formatPacificTime output is labeled."
+            },
+            {
+              "kind": "manual"
+            }
+          ]
+        },
+        {
+          "level": "should",
+          "statement": "Keep the reason to 46 characters a line on a phone and 70 at most on desktop.",
+          "id": "line-length"
+        },
+        {
+          "level": "should",
+          "statement": "Pair `text-glance` with `stretch-glance`, and `text-figure` with `stretch-figure`.",
+          "id": "stretch-pairs"
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "for": "all",
+      "title": "Sizes",
+      "context": "app.gridwatch.scale",
+      "items": [
+        {
+          "term": "text-glance",
+          "definition": "72px to 272px, fluid. 750, width 76%. The one number."
+        },
+        {
+          "term": "text-level",
+          "definition": "30px to 52px, fluid. 700. Normal, Tight, Emergency, Delayed."
+        },
+        {
+          "term": "text-figure",
+          "definition": "32px. 650, width 88%. Section numbers, such as the CO2 rate."
+        },
+        {
+          "term": "text-heading",
+          "definition": "22px. 700. Section titles."
+        },
+        {
+          "term": "text-reason",
+          "definition": "18px to 24px, fluid. 450. The status sentence."
+        },
+        {
+          "term": "text-body",
+          "definition": "16px. 400. Body, lists, controls."
+        },
+        {
+          "term": "text-small",
+          "definition": "14px. 400. Sources and times."
+        },
+        {
+          "term": "text-axis",
+          "definition": "13px. 450. Chart labels."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "for": "all",
+      "title": "The glance number",
+      "freeform": [
+        {
+          "title": "Size",
+          "body": "`clamp(4.5rem, min(26vw, 30vh), 17rem)`: about 101px on a 390px phone and 270px on a 1440 by 900 laptop. The unit and what it counts stack beside it at 17% of its size, with the last line on the number's baseline. It is never wider than its column."
+        },
+        {
+          "title": "Words beside it",
+          "body": "\"MW to spare\", \"MW over forecast capacity\" when demand is higher, or \"MW in use\" on days with no capacity forecast, with a line saying why. With no data at all it says \"No data\" at `text-level` size."
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "to": "font.sans"
+    },
+    {
+      "to": "text.glance"
+    },
+    {
+      "to": "text.level"
+    },
+    {
+      "to": "text.reason"
+    },
+    {
+      "to": "text.axis"
+    }
+  ]
+}
