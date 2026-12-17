@@ -35,8 +35,8 @@ export const replayDaysFileSchema = z.object({ days: z.array(replayDaySchema) })
 export type ReplayDayInfo = z.infer<typeof replayDaySchema>;
 
 /**
- * A day the replay picker offers: a stored day, today so far (built from live data),
- * or any other past day picked from the calendar (fetched from CAISO's history).
+ * A day with a label of its own in replay: a stored day or today so far. Any other past day
+ * from the calendar is fetched from CAISO's history, and its kind is "other".
  */
 export type ReplayDayChoice = { date: string; label: string; kind: ReplayDayInfo["kind"] | "today" | "other" };
 
@@ -50,11 +50,6 @@ export const dateLabel = (date: string) => dateFormat.format(new Date(`${date}T1
 /** Today's entry in the picker, labeled like the stored days: "Dec 17, 2026: today so far". */
 export function todayChoice(date: string): ReplayDayChoice {
   return { date, label: `${dateLabel(date)}: today so far`, kind: "today" };
-}
-
-/** A calendar pick that isn't one of the stored days. */
-export function otherChoice(date: string): ReplayDayChoice {
-  return { date, label: dateLabel(date), kind: "other" };
 }
 
 /** A real calendar date in CAISO's history, before `today` (Pacific). Today itself is today so far. */

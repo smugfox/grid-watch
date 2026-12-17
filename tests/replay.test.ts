@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alertsForDay, CURATED_ALERTS, isHistoryDate, otherChoice, REPLAY_DAYS } from "@/lib/grid/replay";
+import { alertsForDay, CURATED_ALERTS, dateLabel, isHistoryDate, REPLAY_DAYS } from "@/lib/grid/replay";
 
 describe("curated alerts", () => {
   it("parses with unique ids and every alert sourced", () => {
@@ -67,6 +67,6 @@ describe("isHistoryDate", () => {
 
 describe("day labels", () => {
   it("labels a calendar pick by its date", () => {
-    expect(otherChoice("2024-03-05")).toEqual({ date: "2024-03-05", label: "Mar 5, 2024", kind: "other" });
+    expect(dateLabel("2024-03-05")).toBe("Mar 5, 2024");
   });
 });

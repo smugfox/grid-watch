@@ -5,7 +5,6 @@ import type { ReplayDayChoice } from "@/lib/grid/replay";
 import { PlayPause } from "../icons/play-pause";
 import type { Stretch } from "../view";
 import { DayCalendar } from "./day-calendar";
-import { DayPicker } from "./day-picker";
 import { SpeedPicker, type Speed } from "./speed-picker";
 import { Timeline } from "./timeline";
 
@@ -39,11 +38,13 @@ export function ReplayControls(props: ReplayControlsProps) {
   const { start, now, playing, loading = false } = props;
   return (
     <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 bg-page text-ink tablet:grid-cols-[auto_minmax(0,1fr)_auto] desktop:grid-cols-[minmax(0,min(26vw,24rem))_auto_minmax(0,1fr)_auto] desktop:gap-x-6">
-      {/* The notable days, and a calendar for any other. */}
-      <div className="col-span-full flex min-w-0 gap-2 desktop:col-span-1">
-        <DayPicker days={props.days} date={props.date} onDate={props.onDate} className="grow" />
-        <DayCalendar date={props.date} today={props.today ?? null} onDate={props.onDate} />
-      </div>
+      <DayCalendar
+        date={props.date}
+        today={props.today ?? null}
+        days={props.days}
+        onDate={props.onDate}
+        className="col-span-full desktop:col-span-1"
+      />
       <Button
         aria-label={playing ? "Pause" : "Play"}
         isDisabled={loading}

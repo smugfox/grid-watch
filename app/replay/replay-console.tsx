@@ -8,7 +8,7 @@ import { CONTENT } from "@/components/section";
 import { Console } from "@/components/console/console";
 import type { LiveAnswer } from "@/app/live-console";
 import { pacificDate } from "@/lib/caiso/time";
-import { otherChoice, todayChoice, type ReplayDayInfo } from "@/lib/grid/replay";
+import { todayChoice, type ReplayDayInfo } from "@/lib/grid/replay";
 import { lastReading, openingMoment, viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
 
 const TICK = 250;
@@ -65,11 +65,8 @@ export function ReplayConsole({
   const request = useRef<AbortController>(null);
 
   const today = useToday() ?? todayFromServer ?? null;
-  // Today first, then a day picked from the calendar, so the list can name it, then the stored days.
-  const choices = useMemo(() => {
-    const listed = today ? [todayChoice(today), ...days] : days;
-    return listed.some((d) => d.date === date) ? listed : [...listed.slice(0, today ? 1 : 0), otherChoice(date), ...listed.slice(today ? 1 : 0)];
-  }, [today, days, date]);
+  // Days with a label of their own. Any other day is named by its date.
+  const choices = useMemo(() => (today ? [todayChoice(today), ...days] : days), [today, days]);
 
   const end = lastReading(stored);
   const playing = wantsPlay && now < end;
