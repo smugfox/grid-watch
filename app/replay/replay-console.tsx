@@ -8,7 +8,7 @@ import { CONTENT } from "@/components/section";
 import { Console } from "@/components/console/console";
 import type { LiveAnswer } from "@/app/live-console";
 import { pacificDate } from "@/lib/caiso/time";
-import { todayChoice, type ReplayDayInfo } from "@/lib/grid/replay";
+import { otherChoice, todayChoice, type ReplayDayInfo } from "@/lib/grid/replay";
 import { lastReading, openingMoment, viewAt, wholeDay, type StoredDay } from "@/lib/grid/view-at";
 
 const TICK = 250;
@@ -18,12 +18,15 @@ const STEP = 5 * 60_000;
 const noSubscribe = () => () => {};
 const useToday = () => useSyncExternalStore(noSubscribe, () => pacificDate(new Date()), () => null);
 
+/** A reason a day didn't load, written for people. Anything else shows the general message. */
+class DayError extends Error {}
+
 /** Today so far, from the same live data the Live tab uses. Alerts that ended earlier today aren't in it. */
 async function fetchToday(signal: AbortSignal): Promise<StoredDay> {
   const res = await fetch("/api/grid", { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const { day, alerts }: LiveAnswer = await res.json();
-  if (!day?.intervals.some((i) => i.demand !== null)) throw new Error("No readings yet today");
+  if (!day?.intervals.some((i) => i.demand !== null)) throw new DayError("CAISO has no readings yet today.");
   return { day, alerts: alerts?.current ?? [] };
 }
 
@@ -62,7 +65,11 @@ export function ReplayConsole({
   const request = useRef<AbortController>(null);
 
   const today = useToday() ?? todayFromServer ?? null;
-  const choices = useMemo(() => (today ? [todayChoice(today), ...days] : days), [today, days]);
+  // Today first, then a day picked from the calendar, so the list can name it, then the stored days.
+  const choices = useMemo(() => {
+    const listed = today ? [todayChoice(today), ...days] : days;
+    return listed.some((d) => d.date === date) ? listed : [...listed.slice(0, today ? 1 : 0), otherChoice(date), ...listed.slice(today ? 1 : 0)];
+  }, [today, days, date]);
 
   const end = lastReading(stored);
   const playing = wantsPlay && now < end;
@@ -96,23 +103,27 @@ export function ReplayConsole({
       if (next === today) {
         loaded = await fetchToday(controller.signal);
       } else {
-        const res = await fetch(`/api/replay/${next}`, { signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const { day, alerts }: StoredDay = await res.json();
-        loaded = { day, alerts };
+        // Stored days are prebuilt; any other comes from CAISO's history through our server.
+        const stored = days.some((d) => d.date === next);
+        const res = await fetch(`/api/${stored ? "replay" : "history"}/${next}`, { signal: controller.signal });
+        const body = await res.json();
+        // The API says why in plain words: no readings that day, or CAISO didn't answer.
+        if (!res.ok) throw new DayError(body.error ?? "That day didn't load. Try again.");
+        const { day, alerts, alertsKnown }: StoredDay = body;
+        loaded = { day, alerts, alertsKnown };
       }
       if (controller.signal.aborted) return;
       setStored(loaded);
       setNow(openingMoment(loaded));
       if (dayPath) window.history.replaceState(null, "", `${dayPath}/${next === today ? "today" : next}`);
-    } catch {
+    } catch (err) {
       if (controller.signal.aborted) return;
       setDate(current);
-      setError("That day didn't load. Try again.");
+      setError(err instanceof DayError ? err.message : "That day didn't load. Try again.");
     } finally {
       if (request.current === controller) setLoading(false);
     }
-  }, [current, dayPath, today]);
+  }, [current, dayPath, today, days]);
 
   const controls = (
     <ReplayControls
@@ -120,6 +131,7 @@ export function ReplayConsole({
       now={clock}
       days={choices}
       date={date}
+      today={today}
       stretches={wholeDay(stored).stretches}
       playing={playing}
       speed={speed}

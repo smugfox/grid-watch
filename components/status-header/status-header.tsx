@@ -238,6 +238,7 @@ export function DataStrip({ view }: { view: View | null }) {
     for (const r of d.missingReports) messages.push(`${REPORTS[r] ?? r} data from CAISO is missing.`);
     if (view.alertsMissing) messages.push("CAISO alerts didn't load, so an alert may be missing.");
   }
+  if (view.alertsUnknown) messages.push("CAISO's alert history isn't available for this day, so the level comes from the numbers alone.");
   if (messages.length === 0) return null;
   return (
     <div className="border-b border-line bg-page text-ink">

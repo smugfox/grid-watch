@@ -19,6 +19,7 @@ const inRange = (from: string, to: string) => (d: ReplayDayChoice) => d.date >= 
 /** Today first, when offered. Then stress days, starting with the heat wave. */
 const GROUPS: { title: string; match: (d: ReplayDayChoice) => boolean }[] = [
   { title: "Today", match: (d) => d.kind === "today" },
+  { title: "Picked from the calendar", match: (d) => d.kind === "other" },
   { title: "Heat wave, September 2022", match: inRange("2022-08-31", "2022-09-09") },
   { title: "Rotating outages, August 2020", match: inRange("2020-08-14", "2020-08-18") },
   { title: "Other stress days", match: (d) => d.kind === "stress" && d.date > "2022-09-09" },

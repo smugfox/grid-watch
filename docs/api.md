@@ -30,8 +30,11 @@ Past days for replay, read from committed files in `data/replay/`. `/api/replay`
 // /api/replay
 { days: { date: string; label: string; kind: "stress" | "normal" }[] }
 
-// /api/replay/{date}
-{ day: GridDay; alerts: Alert[]; label: string; kind: "stress" | "normal"; notes: string[] }
+// /api/replay/{date}: one of the stored days, prebuilt
+// /api/history/{date}: any day from 2018-04-10 to yesterday; stored days from the repo,
+//   others fetched from CAISO's history the first time and cached for good
+{ day: GridDay; alerts: Alert[]; label: string; kind: "stress" | "normal" | "other"; notes: string[];
+  alertsKnown: boolean } // false outside the stored days: CAISO publishes no alert history we can read
 ```
 
 Replay computes status in the client for the simulated time with the same `getStatus(day, alerts, now)` used live, so live and replay behave the same.
@@ -105,6 +108,6 @@ type Alert = {
 ## The page
 
 - `/` is live. The server draws the first view from `getLiveGrid`; the page then asks `/api/grid` every minute and builds a `View` with `liveView` (`lib/grid/view-at.ts`). Status is worked out again in the browser against the clock, so a page that stops getting answers turns delayed.
-- `/replay/{date}` is replay, prerendered for every stored day. `/replay` opens `/replay/today`, which replays today so far from the live data, and stops at the latest reading. With no readings yet it opens Sep 6, 2022. The clock runs in the browser, and `viewAt` decides what is known at each moment.
+- `/replay/{date}` is replay, prerendered for every stored day, and rendered on request for any other day back to April 10, 2018. The calendar beside the day list picks those. `/replay` opens `/replay/today`, which replays today so far from the live data, and stops at the latest reading. With no readings yet it opens Sep 6, 2022. The clock runs in the browser, and `viewAt` decides what is known at each moment.
 - Moments for the event log come from `getMoments` (`lib/grid/moments.ts`), and the evening ramp from `eveningRamp` (`lib/grid/ramp.ts`).
 - **Two peak numbers exist.** The 5-minute peak (from intervals) is lower than CAISO's instantaneous record. We only serve the 5-minute values.

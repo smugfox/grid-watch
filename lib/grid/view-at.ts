@@ -10,7 +10,8 @@ import { dayLevels, getMoments, type DayLevels } from "./moments";
 import type { Alert, GridDay, Interval } from "./types";
 import type { View } from "./view";
 
-export type StoredDay = { day: GridDay; alerts: Alert[] };
+/** A day to replay. `alertsKnown: false` marks a day without alert history. */
+export type StoredDay = { day: GridDay; alerts: Alert[]; alertsKnown?: boolean };
 
 const wholeDays = new WeakMap<StoredDay, DayLevels>();
 
@@ -76,6 +77,7 @@ export function viewAt(
     alerts: activeFirst(alerts, status.activeAlerts),
     alertsInDay: mode === "replay" ? stored.alerts.length : alerts.length,
     longestReasons: mode === "replay" ? whole.longestReasons : undefined,
+    ...(stored.alertsKnown === false && { alertsUnknown: true }),
     moments: getMoments(day, alerts, now, whole.changes),
   };
 }

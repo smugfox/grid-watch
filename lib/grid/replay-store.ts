@@ -6,15 +6,21 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
-import { alertsForDay, REPLAY_DAYS, type StoredReplayDay } from "./replay";
+import { fetchHistoryDay } from "./history";
+import { alertsForDay, dateLabel, REPLAY_DAYS, type ReplayDayChoice, type StoredReplayDay } from "./replay";
 import type { Alert, GridDay } from "./types";
 
 export type ReplayDayResponse = {
   day: GridDay;
   alerts: Alert[];
   label: string;
-  kind: "stress" | "normal";
+  kind: ReplayDayChoice["kind"];
   notes: string[];
+  /**
+   * True for the stored days: their alerts were gathered by hand (normal days were picked
+   * to have none). False for other days: CAISO publishes no alert history we can read.
+   */
+  alertsKnown: boolean;
 };
 
 export async function getReplayDay(date: string): Promise<ReplayDayResponse | null> {
@@ -30,5 +36,17 @@ export async function getReplayDay(date: string): Promise<ReplayDayResponse | nu
   }
   const { notes, intervals, source, dstGap, missingReports } = stored;
   const day: GridDay = { date, intervals, source, dstGap, missingReports };
-  return { day, alerts: alertsForDay(date), label: info.label, kind: info.kind, notes };
+  return { day, alerts: alertsForDay(date), label: info.label, kind: info.kind, notes, alertsKnown: true };
+}
+
+/**
+ * A stored day, or any other past day from CAISO's history. Check the date with
+ * `isHistoryDate` first. Null if CAISO has no readings for it; throws if CAISO fails.
+ */
+export async function getAnyDay(date: string): Promise<ReplayDayResponse | null> {
+  const stored = await getReplayDay(date);
+  if (stored) return stored;
+  const day = await fetchHistoryDay(date);
+  if (!day) return null;
+  return { day, alerts: alertsForDay(date), label: dateLabel(date), kind: "other", notes: [], alertsKnown: false };
 }

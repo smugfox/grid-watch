@@ -19,6 +19,8 @@ export type View = {
   longestReasons?: string[];
   /** Live only: CAISO's alerts API failed, so an alert may be missing. Not the same as no alerts. */
   alertsMissing?: boolean;
+  /** Replay only: a day without alert history, so the level comes from the numbers alone. */
+  alertsUnknown?: boolean;
   /** Notable moments up to `now`, oldest first. */
   moments: Moment[];
 };

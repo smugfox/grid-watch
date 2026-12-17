@@ -34,14 +34,34 @@ export const replayDaySchema = z.object({
 export const replayDaysFileSchema = z.object({ days: z.array(replayDaySchema) });
 export type ReplayDayInfo = z.infer<typeof replayDaySchema>;
 
-/** A day the replay picker offers: a stored day, or today so far (built from live data). */
-export type ReplayDayChoice = { date: string; label: string; kind: ReplayDayInfo["kind"] | "today" };
+/**
+ * A day the replay picker offers: a stored day, today so far (built from live data),
+ * or any other past day picked from the calendar (fetched from CAISO's history).
+ */
+export type ReplayDayChoice = { date: string; label: string; kind: ReplayDayInfo["kind"] | "today" | "other" };
 
-const dateLabel = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+/** The first day CAISO's Today's Outlook history has. */
+export const FIRST_HISTORY_DAY = "2018-04-10";
+
+const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+/** "2026-12-17" -> "Dec 17, 2026" */
+export const dateLabel = (date: string) => dateFormat.format(new Date(`${date}T12:00:00Z`));
 
 /** Today's entry in the picker, labeled like the stored days: "Dec 17, 2026: today so far". */
 export function todayChoice(date: string): ReplayDayChoice {
-  return { date, label: `${dateLabel.format(new Date(`${date}T12:00:00Z`))}: today so far`, kind: "today" };
+  return { date, label: `${dateLabel(date)}: today so far`, kind: "today" };
+}
+
+/** A calendar pick that isn't one of the stored days. */
+export function otherChoice(date: string): ReplayDayChoice {
+  return { date, label: dateLabel(date), kind: "other" };
+}
+
+/** A real calendar date in CAISO's history, before `today` (Pacific). Today itself is today so far. */
+export function isHistoryDate(date: string, today: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const d = new Date(`${date}T12:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(date) && date >= FIRST_HISTORY_DAY && date < today;
 }
 
 /** What the backfill writes to data/replay/{date}.json. */

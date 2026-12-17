@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alertsForDay, CURATED_ALERTS, REPLAY_DAYS } from "@/lib/grid/replay";
+import { alertsForDay, CURATED_ALERTS, isHistoryDate, otherChoice, REPLAY_DAYS } from "@/lib/grid/replay";
 
 describe("curated alerts", () => {
   it("parses with unique ids and every alert sourced", () => {
@@ -45,5 +45,28 @@ describe("replay days", () => {
 
   it("has 30 normal days for calibration", () => {
     expect(REPLAY_DAYS.filter((d) => d.kind === "normal")).toHaveLength(30);
+  });
+});
+
+describe("isHistoryDate", () => {
+  it("takes real past days in CAISO's history, not today or later", () => {
+    expect(isHistoryDate("2024-03-05", "2026-12-17")).toBe(true);
+    expect(isHistoryDate("2018-04-10", "2026-12-17")).toBe(true);
+    expect(isHistoryDate("2018-04-09", "2026-12-17")).toBe(false);
+    expect(isHistoryDate("2026-12-16", "2026-12-17")).toBe(true);
+    expect(isHistoryDate("2026-12-17", "2026-12-17")).toBe(false);
+    expect(isHistoryDate("2026-12-18", "2026-12-17")).toBe(false);
+  });
+
+  it("rejects things that aren't dates", () => {
+    for (const bad of ["2023-02-30", "2023-13-01", "20230101", "today", "../etc", "2023-1-01"]) {
+      expect(isHistoryDate(bad, "2026-12-17")).toBe(false);
+    }
+  });
+});
+
+describe("day labels", () => {
+  it("labels a calendar pick by its date", () => {
+    expect(otherChoice("2024-03-05")).toEqual({ date: "2024-03-05", label: "Mar 5, 2024", kind: "other" });
   });
 });
