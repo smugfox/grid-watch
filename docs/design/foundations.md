@@ -270,3 +270,9 @@ The page always says it is not an official CAISO product.
 - **Delayed (simulated):** "CAISO data is 25 minutes behind. Last update 2:35 pm PT."
 
 **Not like this:** "Grid under severe strain!", "All systems go", "Critical load event detected".
+
+## 10. Favicon
+
+The chart, as small as it gets: power use dips at midday, climbs in the evening, and ends at the "now" point. White on an ink square, so it holds on light and dark tabs. It uses no yellow or red, because those mean tight and emergency.
+
+The source is `app/icon.svg`. `app/favicon.ico` (16, 32 and 48px) and `app/apple-icon.png` (180px) are made from it. Change all three together.
