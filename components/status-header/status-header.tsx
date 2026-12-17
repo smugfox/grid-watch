@@ -63,50 +63,63 @@ export function StatusHeader({ view }: { view: View | null }) {
       <div className={`${CONTENT} grid gap-x-6 gap-y-6 py-6 desktop:grid-cols-12`}>
         <div className="@container min-w-0 desktop:col-span-8">
           <p className="flex items-center gap-2 text-level">
-            <StatusIcon level={level} className="size-[1.1em] shrink-0" />
+            <StatusIcon level={level} className="-ml-1 size-[1.1em] shrink-0" />
             {WORDS[level]}
           </p>
           {value === null ? (
             <p className="my-4 text-level">No data</p>
           ) : (
-            <p className={`${GLANCE} mt-2 ${level === "delayed" ? "font-regular" : ""}`} style={GLANCE_SIZE}>
+            <p
+              className={`${GLANCE} mt-1 -ml-[0.03em] flex gap-[0.07em] [align-items:last_baseline] ${level === "delayed" ? "font-regular" : ""}`}
+              style={GLANCE_SIZE}
+            >
               {num(Math.abs(value))}
-              <span className="ml-1 text-[0.25em] tracking-[0]">MW</span>
+              {/* The unit and what it counts, stacked so the last line sits on the number's baseline. */}
+              <span className="text-[max(0.17em,1rem)] leading-[1.05] tracking-[0]">
+                {captionFor(headroom).map((l) => (
+                  <span key={l} className="block">
+                    {l}{" "}
+                  </span>
+                ))}
+              </span>
             </p>
           )}
-          <p className="mt-3 font-strong">
-            {headroom === null
-              ? "demand. No capacity forecast for this day."
-              : `${headroom >= 0 ? "below" : "above"} forecast capacity`}
-            {status.dataDelayed && asOf && `, at ${time(asOf)}`}
-          </p>
           <Steady
-            text={helpFor(value, headroom)}
-            others={mode === "replay" && headroom !== null ? [helpFor(1, 1), helpFor(1, -1)] : []}
-          />
-          <p>
-            <a href="#guide" className="underline">
-              How to read this page
-            </a>
-          </p>
-          <Steady
-            className="mt-3 text-reason"
+            className="mt-4 text-reason"
             text={keepTogether(status.reason)}
             others={view.longestReasons?.map(keepTogether)}
           />
-          {asOf && (
-            <p className="mt-3 text-small">
-              Source: CAISO Today&apos;s Outlook, {mode === "replay" && `${day(asOf)}, `}
-              {time(asOf)}
-            </p>
-          )}
+          <Steady
+            className="mt-2"
+            text={helpFor(value, headroom)}
+            others={mode === "replay" && headroom !== null ? [helpFor(1, 1), helpFor(1, -1)] : []}
+          />
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-small">
+            {asOf && (
+              <span>
+                Source: CAISO Today&apos;s Outlook, {mode === "replay" && `${day(asOf)}, `}
+                {time(asOf)}
+              </span>
+            )}
+            <a href="#guide" className="underline underline-offset-2">
+              How to read this page
+            </a>
+          </p>
         </div>
         <div className="flex min-w-0 flex-col gap-6 border-t border-current pt-4 desktop:col-span-4 desktop:border-t-0 desktop:border-l desktop:pt-0 desktop:pl-6">
           <ActiveAlerts alerts={status.activeAlerts} mode={mode} keepRoom={mode === "replay" && view.alertsInDay > 0} />
-          <div>
-            <h2 className="font-strong">Forecast peak, rest of the day</h2>
-            <p>{peak ? `${mw(peak.value)}, ${time(peak.t)}` : "No forecast left for this day"}</p>
-          </div>
+          <dl className="grid grid-cols-2 gap-x-4 border-t border-current pt-3">
+            <Fact
+              name={mode === "live" && !status.dataDelayed ? "In use now" : "In use"}
+              value={current?.demand ?? null}
+              note={asOf && time(asOf)}
+            />
+            <Fact
+              name="Forecast peak"
+              value={peak?.value ?? null}
+              note={peak ? time(peak.t) : "None left for this day"}
+            />
+          </dl>
         </div>
       </div>
     </section>
@@ -130,12 +143,30 @@ function Steady({ text, others = [], className = "" }: { text: string; others?: 
   );
 }
 
+function Fact({ name, value, note }: { name: string; value: number | null; note: string | null }) {
+  return (
+    <div className="min-w-0">
+      <dt className="text-small">{name}</dt>
+      <dd>
+        <span className="block text-heading">{value === null ? "No data" : mw(value)}</span>
+        <span className="text-small">{note}</span>
+      </dd>
+    </div>
+  );
+}
+
+/** What the number counts. The exact wording, "below forecast capacity", is in the reason. */
+function captionFor(headroom: number | null): [string, string] {
+  if (headroom === null) return ["MW", "in use"];
+  return headroom >= 0 ? ["MW", "to spare"] : ["MW over", "forecast capacity"];
+}
+
 /** What the big number means, for someone who has never seen one. */
 function helpFor(value: number | null, headroom: number | null): string {
   if (value === null) return "";
-  if (headroom === null) return "The power in use at this moment.";
+  if (headroom === null) return "CAISO has no capacity forecast for this day, so this is the power in use.";
   return headroom >= 0
-    ? "The power left to spare. The smaller this gets, the closer the grid is to running short."
+    ? "The smaller this number gets, the closer the grid is to running short."
     : "More power is in use than CAISO expected to have. Here, bigger is worse.";
 }
 

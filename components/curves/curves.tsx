@@ -6,12 +6,12 @@ import { LoadingBlock, NoData, Section } from "../section";
 import { fillsScreen, type View } from "../view";
 import { eveningRamp } from "./ramp";
 
-const RAMP_OPACITY = 0.1;
-const HEIGHT = "h-[260px] desktop:h-[340px]";
+const RAMP_OPACITY = 0.18;
+const HEIGHT = "h-[280px] desktop:h-[400px]";
 const demandForecast = (iv: Interval) => iv.demandForecastHA ?? iv.demandForecastDA;
 
 const HELP =
-  "The top line is the power CAISO expects to have. The thick line is the power in use. The closer they get, the less there is to spare.";
+  "The top line is the power CAISO expects to have. The thick line is the power in use. The gap between them is the power to spare.";
 const HELP_NO_CAPACITY =
   "The thick line is the power in use. The thin line is what is left to cover after solar and wind.";
 
@@ -48,6 +48,15 @@ export function Curves({ view }: { view: View | null }) {
   const hasCapacity = iv.some((i) => i.raCapacity !== null);
   const hasNetForecast = iv.some((i) => i.netDemandForecast !== null);
   const ramp = eveningRamp(iv, asOf);
+  // The ramp is drawn as the climb itself: the area between net demand and where the climb began.
+  const netAt = (i: Interval) => (Date.parse(i.t) <= Date.parse(asOf) ? i.netDemand : i.netDemandForecast);
+  const climb = ramp ? iv.filter((i) => i.t >= ramp.from && i.t <= ramp.to && netAt(i) !== null) : [];
+  const rampFloor = climb.length > 0 ? (netAt(climb[0]) ?? 0) : 0;
+  const nowInTheWay = ramp !== null && asOf >= ramp.to && s.x(asOf) - s.x(ramp.to) < 12;
+  const spare = status.headroom;
+  const highestSoFar = Math.max(
+    ...iv.filter((i) => i.t <= asOf).flatMap((i) => [i.raCapacity ?? -Infinity, i.demand ?? -Infinity]),
+  );
   const rows = Math.min(3, view.alertsInDay);
   const demandDash = { strokeWidth: "var(--stroke-width-forecast)", strokeDasharray: "var(--dash-forecast)" };
   const netDash = {
@@ -108,17 +117,33 @@ export function Curves({ view }: { view: View | null }) {
               </PlotLabel>
             )}
             {ramp && (
-              <PlotLabel x={(s.x(ramp.from) + s.x(ramp.to)) / 2} y={100} className="hidden tablet:block">
-                Ramp
+              <PlotLabel
+                x={s.x(ramp.to)}
+                y={s.y(rampFloor)}
+                place={nowInTheWay ? "below" : "middle"}
+                align={nowInTheWay ? "right" : "left"}
+                className={`hidden tablet:block ${nowInTheWay ? "" : "pl-2"}`}
+              >
+                Evening ramp
               </PlotLabel>
+            )}
+            {spare !== null && current.demand !== null && current.raCapacity !== null && (
+              <Spare
+                x={s.x(asOf)}
+                top={s.y(Math.max(current.demand, current.raCapacity))}
+                bottom={s.y(Math.min(current.demand, current.raCapacity))}
+                clear={s.y(highestSoFar)}
+              >
+                {mw(Math.abs(spare))} {spare >= 0 ? "to spare" : "over"}
+              </Spare>
             )}
           </>
         }
       >
         {ramp && (
           <path
-            d={`M${s.x(ramp.from) * 10} 0V1000H${s.x(ramp.to) * 10}V0Z`}
-            fill="currentColor"
+            d={bandPath(climb, (i) => [netAt(i) ?? 0, rampFloor], s)}
+            fill={color("net-demand")}
             fillOpacity={RAMP_OPACITY}
           />
         )}
@@ -187,7 +212,7 @@ export function Curves({ view }: { view: View | null }) {
           </>
         )}
         <Key name="Evening ramp">
-          <path d="M0 2H32V14H0Z" fill="currentColor" fillOpacity={RAMP_OPACITY} />
+          <path d="M0 14L32 2V14Z" fill={color("net-demand")} fillOpacity={RAMP_OPACITY * 2} />
         </Key>
       </ul>
       {!hasCapacity && <p className="text-small">No capacity or net demand forecast for this day.</p>}
@@ -226,6 +251,46 @@ export function Curves({ view }: { view: View | null }) {
         </div>
       )}
     </Section>
+  );
+}
+
+/**
+ * The big number, drawn where it comes from: the gap between demand and
+ * capacity at this moment. When the gap is too small to hold the text, the
+ * text moves up to `clear`, above every line drawn so far.
+ */
+function Spare({
+  x,
+  top,
+  bottom,
+  clear,
+  children,
+}: {
+  x: number;
+  top: number;
+  bottom: number;
+  clear: number;
+  children: React.ReactNode;
+}) {
+  const roomy = bottom - top > 25;
+  return (
+    <>
+      <div
+        className="absolute w-3 -translate-x-1/2 border-y-2 border-current"
+        style={{ left: `${x}%`, top: `${top}%`, height: `${bottom - top}%` }}
+      >
+        <div className="mx-auto h-full w-1 bg-current" />
+      </div>
+      <PlotLabel
+        x={x}
+        y={roomy ? (top + bottom) / 2 : clear}
+        place={roomy ? "middle" : "above"}
+        align={x > 30 ? "right" : "left"}
+        className="px-2 font-strong tablet:px-3 tablet:text-body"
+      >
+        {children}
+      </PlotLabel>
+    </>
   );
 }
 
